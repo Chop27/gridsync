@@ -1,6 +1,6 @@
 {
-  "version": "2026.7.21",
-  "last_updated": "2026-07-21",
+  "version": "2026.8.25.1",
+  "last_updated": "2026-08-25T05:04:45Z",
   "series": {
     "f1": {
       "name": "Formula 1",
@@ -8,38 +8,6 @@
       "logo": "f1.png",
       "color": "#E10600",
       "events": [
-        {
-          "round": 11,
-          "name": "Hungarian Grand Prix",
-          "track": "Hungaroring",
-          "location": "Budapest, Hungary",
-          "flag": "🇭🇺",
-          "start_date": "2026-07-24",
-          "end_date": "2026-07-26",
-          "sessions": {
-            "practice1": { "start": "2026-07-24T11:30:00Z", "end": "2026-07-24T12:30:00Z" },
-            "practice2": { "start": "2026-07-24T15:00:00Z", "end": "2026-07-24T16:00:00Z" },
-            "practice3": { "start": "2026-07-25T10:30:00Z", "end": "2026-07-25T11:30:00Z" },
-            "qualifying": { "start": "2026-07-25T14:00:00Z", "end": "2026-07-25T15:00:00Z" },
-            "race": { "start": "2026-07-26T13:00:00Z", "end": null }
-          }
-        },
-        {
-          "round": 12,
-          "name": "Dutch Grand Prix",
-          "track": "Circuit Zandvoort",
-          "location": "Zandvoort, Netherlands",
-          "flag": "🇳🇱",
-          "start_date": "2026-08-21",
-          "end_date": "2026-08-23",
-          "sessions": {
-            "practice1": { "start": "2026-08-21T10:30:00Z", "end": "2026-08-21T11:30:00Z" },
-            "sprint_qualifying": { "start": "2026-08-21T14:30:00Z", "end": "2026-08-21T15:14:00Z" },
-            "sprint": { "start": "2026-08-22T10:00:00Z", "end": null },
-            "qualifying": { "start": "2026-08-22T14:00:00Z", "end": "2026-08-22T15:00:00Z" },
-            "race": { "start": "2026-08-23T13:00:00Z", "end": null }
-          }
-        },
         {
           "round": 13,
           "name": "Italian Grand Prix",
@@ -55,6 +23,38 @@
             "qualifying": { "start": "2026-09-05T14:00:00Z", "end": "2026-09-05T15:00:00Z" },
             "race": { "start": "2026-09-06T13:00:00Z", "end": null }
           }
+        },
+        {
+          "round": 14,
+          "name": "Spanish Grand Prix",
+          "track": "Circuito de Madring",
+          "location": "Madrid, Spain",
+          "flag": "🇪🇸",
+          "start_date": "2026-09-11",
+          "end_date": "2026-09-13",
+          "sessions": {
+            "practice1": { "start": "2026-09-11T11:30:00Z", "end": "2026-09-11T12:30:00Z" },
+            "practice2": { "start": "2026-09-11T15:00:00Z", "end": "2026-09-11T16:00:00Z" },
+            "practice3": { "start": "2026-09-12T10:30:00Z", "end": "2026-09-12T11:30:00Z" },
+            "qualifying": { "start": "2026-09-12T14:00:00Z", "end": "2026-09-12T15:00:00Z" },
+            "race": { "start": "2026-09-13T13:00:00Z", "end": null }
+          }
+        },
+        {
+          "round": 15,
+          "name": "Azerbaijan Grand Prix",
+          "track": "Baku City Circuit",
+          "location": "Baku, Azerbaijan",
+          "flag": "🇦🇿",
+          "start_date": "2026-09-24",
+          "end_date": "2026-09-26",
+          "sessions": {
+            "practice1": { "start": "2026-09-24T08:30:00Z", "end": "2026-09-24T09:30:00Z" },
+            "practice2": { "start": "2026-09-24T12:00:00Z", "end": "2026-09-24T13:00:00Z" },
+            "practice3": { "start": "2026-09-25T08:30:00Z", "end": "2026-09-25T09:30:00Z" },
+            "qualifying": { "start": "2026-09-25T12:00:00Z", "end": "2026-09-25T13:00:00Z" },
+            "race": { "start": "2026-09-26T11:00:00Z", "end": null }
+          }
         }
       ]
     },
@@ -64,21 +64,6 @@
       "logo": "f2.png",
       "color": "#004267",
       "events": [
-        {
-          "round": 9,
-          "name": "Budapest F2",
-          "track": "Hungaroring",
-          "location": "Budapest, Hungary",
-          "flag": "🇭🇺",
-          "start_date": "2026-07-24",
-          "end_date": "2026-07-26",
-          "sessions": {
-            "free_practice": { "start": "2026-07-24T09:05:00Z", "end": "2026-07-24T09:35:00Z" },
-            "qualifying": { "start": "2026-07-24T13:53:00Z", "end": "2026-07-24T14:23:00Z" },
-            "sprint_race": { "start": "2026-07-25T12:10:00Z", "end": null },
-            "feature_race": { "start": "2026-07-26T08:15:00Z", "end": null }
-          }
-        },
         {
           "round": 10,
           "name": "Monza F2",
@@ -108,6 +93,16 @@
             "sprint_race": { "start": "2026-09-12T12:15:00Z", "end": null },
             "feature_race": { "start": "2026-09-13T07:45:00Z", "end": null }
           }
+        },
+        {
+          "round": 12,
+          "name": "Baku F2",
+          "track": "Baku City Circuit",
+          "location": "Baku, Azerbaijan",
+          "flag": "🇦🇿",
+          "start_date": "2026-09-24",
+          "end_date": "2026-09-26",
+          "sessions": {}
         }
       ]
     },
@@ -118,21 +113,6 @@
       "color": "#676767",
       "events": [
         {
-          "round": 7,
-          "name": "Budapest F3",
-          "track": "Hungaroring",
-          "location": "Budapest, Hungary",
-          "flag": "🇭🇺",
-          "start_date": "2026-07-24",
-          "end_date": "2026-07-26",
-          "sessions": {
-            "free_practice": { "start": "2026-07-24T07:55:00Z", "end": "2026-07-24T08:25:00Z" },
-            "qualifying": { "start": "2026-07-24T13:00:00Z", "end": "2026-07-24T13:30:00Z" },
-            "sprint_race": { "start": "2026-07-25T08:05:00Z", "end": null },
-            "feature_race": { "start": "2026-07-26T06:30:00Z", "end": null }
-          }
-        },
-        {
           "round": 8,
           "name": "Monza F3",
           "track": "Autodromo Nazionale Monza",
@@ -141,10 +121,11 @@
           "start_date": "2026-09-04",
           "end_date": "2026-09-06",
           "sessions": {
-            "free_practice": { "start": "2026-09-04T07:55:00Z", "end": "2026-09-04T08:25:00Z" },
-            "qualifying": { "start": "2026-09-04T13:00:00Z", "end": "2026-09-04T13:30:00Z" },
-            "sprint_race": { "start": "2026-09-05T08:05:00Z", "end": null },
-            "feature_race": { "start": "2026-09-06T06:15:00Z", "end": null }
+            "free_practice": { "start": "2026-09-04T04:35:00Z", "end": "2026-09-04T05:20:00Z" },
+            "qualifying1": { "start": "2026-09-04T10:00:00Z", "end": "2026-09-04T10:10:00Z" },
+            "qualifying2": { "start": "2026-09-04T10:20:00Z", "end": "2026-09-04T10:30:00Z" },
+            "sprint_race": { "start": "2026-09-05T05:30:00Z", "end": null },
+            "feature_race": { "start": "2026-09-06T04:15:00Z", "end": null }
           }
         },
         {
@@ -156,10 +137,12 @@
           "start_date": "2026-09-11",
           "end_date": "2026-09-13",
           "sessions": {
-            "free_practice": { "start": "2026-09-11T07:55:00Z", "end": "2026-09-11T08:25:00Z" },
-            "qualifying": { "start": "2026-09-11T13:00:00Z", "end": "2026-09-11T13:30:00Z" },
-            "sprint_race": { "start": "2026-09-12T08:05:00Z", "end": null },
-            "feature_race": { "start": "2026-09-13T06:15:00Z", "end": null }
+            "free_practice": { "start": "2026-09-11T06:05:00Z", "end": "2026-09-11T06:40:00Z" },
+            "qualifying1": { "start": "2026-09-11T14:25:00Z", "end": "2026-09-11T14:45:00Z" },
+            "qualifying2": { "start": "2026-09-11T14:55:00Z", "end": "2026-09-11T15:15:00Z" },
+            "sprint_race": { "start": "2026-09-12T07:05:00Z", "end": null },
+            "feature_race": { "start": "2026-09-12T14:00:00Z", "end": null },
+            "race2": { "start": "2026-09-13T05:55:00Z", "end": null }
           }
         }
       ]
@@ -171,35 +154,19 @@
       "color": "#E0E0E0",
       "events": [
         {
-          "round": 10,
-          "name": "WRC Secto Rally Finland",
-          "track": "Varies",
-          "location": "Jyväskylä, Finland",
-          "flag": "🇫🇮",
-          "start_date": "2026-07-30",
-          "end_date": "2026-08-02",
-          "sessions": {
-            "shakedown": { "start": "2026-07-30T07:00:00Z", "end": "2026-07-30T10:00:00Z" },
-            "day1": { "start": "2026-07-30T16:00:00Z", "end": null },
-            "day2": { "start": "2026-07-31T07:00:00Z", "end": null },
-            "day3": { "start": "2026-08-01T07:00:00Z", "end": null },
-            "power_stage": { "start": "2026-08-02T07:00:00Z", "end": null }
-          }
-        },
-        {
           "round": 11,
           "name": "WRC ueno Rally del Paraguay",
           "track": "Varies",
-          "location": "Asunción, Paraguay",
+          "location": "Encarnación, Paraguay",
           "flag": "🇵🇾",
           "start_date": "2026-08-27",
           "end_date": "2026-08-30",
           "sessions": {
-            "shakedown": { "start": "2026-08-27T14:00:00Z", "end": "2026-08-27T17:00:00Z" },
+            "shakedown": { "start": "2026-08-27T14:01:00Z", "end": "2026-08-27T17:01:00Z" },
             "day1": { "start": "2026-08-27T22:00:00Z", "end": null },
-            "day2": { "start": "2026-08-28T13:00:00Z", "end": null },
-            "day3": { "start": "2026-08-29T13:00:00Z", "end": null },
-            "power_stage": { "start": "2026-08-30T13:00:00Z", "end": null }
+            "day2": { "start": "2026-08-28T12:03:00Z", "end": null },
+            "day3": { "start": "2026-08-29T11:19:00Z", "end": null },
+            "power_stage": { "start": "2026-08-30T17:15:00Z", "end": null }
           }
         },
         {
@@ -211,12 +178,22 @@
           "start_date": "2026-09-10",
           "end_date": "2026-09-13",
           "sessions": {
-            "shakedown": { "start": "2026-09-10T09:00:00Z", "end": "2026-09-10T12:00:00Z" },
-            "day1": { "start": "2026-09-10T12:00:00Z", "end": null },
-            "day2": { "start": "2026-09-11T12:00:00Z", "end": null },
-            "day3": { "start": "2026-09-12T12:00:00Z", "end": null },
-            "power_stage": { "start": "2026-09-13T12:00:00Z", "end": null }
+            "shakedown": { "start": "2026-09-10T12:01:00Z", "end": "2026-09-10T15:01:00Z" },
+            "day1": { "start": "2026-09-10T22:00:00Z", "end": null },
+            "day2": { "start": "2026-09-11T11:53:00Z", "end": null },
+            "day3": { "start": "2026-09-12T12:08:00Z", "end": null },
+            "power_stage": { "start": "2026-09-13T16:15:00Z", "end": null }
           }
+        },
+        {
+          "round": 13,
+          "name": "WRC Rally Italia Sardegna",
+          "track": "Varies",
+          "location": "Alghero, Italy",
+          "flag": "🇮🇹",
+          "start_date": "2026-10-01",
+          "end_date": "2026-10-04",
+          "sessions": {}
         }
       ]
     },
@@ -238,8 +215,8 @@
             "practice1": { "start": "2026-09-04T16:30:00Z", "end": "2026-09-04T18:00:00Z" },
             "practice2": { "start": "2026-09-04T21:00:00Z", "end": "2026-09-04T22:30:00Z" },
             "practice3": { "start": "2026-09-05T16:00:00Z", "end": "2026-09-05T17:00:00Z" },
-            "qualifying": { "start": "2026-09-05T20:00:00Z", "end": "2026-09-05T20:40:00Z" },
-            "race": { "start": "2026-09-06T18:00:00Z", "end": "2026-09-07T00:00:00Z" }
+            "qualifying": { "start": "2026-09-05T20:00:00Z", "end": "2026-09-05T21:10:00Z" },
+            "race": { "start": "2026-09-06T18:00:00Z", "end": null }
           }
         },
         {
@@ -251,21 +228,24 @@
           "start_date": "2026-09-25",
           "end_date": "2026-09-27",
           "sessions": {
-            "qualifying": { "start": "2026-09-26T04:30:00Z", "end": "2026-09-26T05:30:00Z" },
+            "practice1": { "start": "2026-09-25T01:15:00Z", "end": "2026-09-25T02:45:00Z" },
+            "practice2": { "start": "2026-09-25T05:30:00Z", "end": "2026-09-25T07:00:00Z" },
+            "practice3": { "start": "2026-09-26T00:50:00Z", "end": "2026-09-26T01:50:00Z" },
+            "qualifying": { "start": "2026-09-26T05:20:00Z", "end": "2026-09-26T06:30:00Z" },
             "race": { "start": "2026-09-27T02:00:00Z", "end": "2026-09-27T08:00:00Z" }
           }
         },
         {
           "round": 8,
-          "name": "8 Hours of Bahrain",
-          "track": "Bahrain International Circuit",
-          "location": "Sakhir, Bahrain",
-          "flag": "🇧🇭",
-          "start_date": "2026-11-05",
-          "end_date": "2026-11-07",
+          "name": "6 Hours of Barcelona",
+          "track": "Circuit de Barcelona-Catalunya",
+          "location": "Barcelona, Spain",
+          "flag": "🇪🇸",
+          "start_date": "2026-10-16",
+          "end_date": "2026-10-18",
           "sessions": {
-            "qualifying": { "start": "2026-11-06T17:30:00Z", "end": "2026-11-06T18:10:00Z" },
-            "race": { "start": "2026-11-07T11:00:00Z", "end": "2026-11-07T19:00:00Z" }
+            "qualifying": { "start": "2026-10-17T09:50:00Z", "end": "2026-10-17T11:05:00Z" },
+            "race": { "start": "2026-10-18T10:00:00Z", "end": "2026-10-18T16:00:00Z" }
           }
         }
       ]
@@ -277,42 +257,45 @@
       "color": "#0072BC",
       "events": [
         {
-          "round": 12,
-          "name": "Grand Prix of Portland",
-          "track": "Portland International Raceway",
-          "location": "Portland, USA",
+          "round": 16,
+          "name": "Snap-on Makers and Fixers 250",
+          "track": "Milwaukee Mile",
+          "location": "West Allis, USA",
           "flag": "🇺🇸",
-          "start_date": "2026-08-08",
-          "end_date": "2026-08-09",
+          "start_date": "2026-08-28",
+          "end_date": "2026-08-29",
           "sessions": {
-            "qualifying": { "start": "2026-08-08T20:00:00Z", "end": "2026-08-08T21:00:00Z" },
-            "race": { "start": "2026-08-09T17:00:00Z", "end": null }
+            "practice": { "start": "2026-08-28T22:00:00Z", "end": null },
+            "qualifying": { "start": "2026-08-29T15:00:00Z", "end": null },
+            "race": { "start": "2026-08-29T18:30:00Z", "end": null }
           }
         },
         {
-          "round": 13,
-          "name": "Indy at Markham",
-          "track": "Streets of Markham",
-          "location": "Markham, Canada",
-          "flag": "🇨🇦",
-          "start_date": "2026-08-15",
-          "end_date": "2026-08-16",
+          "round": 17,
+          "name": "Snap-on Milwaukee Mile 250",
+          "track": "Milwaukee Mile",
+          "location": "West Allis, USA",
+          "flag": "🇺🇸",
+          "start_date": "2026-08-30",
+          "end_date": "2026-08-30",
           "sessions": {
-            "qualifying": { "start": "2026-08-15T19:00:00Z", "end": "2026-08-15T20:00:00Z" },
-            "race": { "start": "2026-08-16T17:00:00Z", "end": null }
+            "race": { "start": "2026-08-30T17:00:00Z", "end": null }
           }
         },
         {
-          "round": 14,
-          "name": "Washington D.C. Grand Prix",
-          "track": "Streets of Washington",
-          "location": "Washington, D.C., USA",
+          "round": 18,
+          "name": "INDYCAR Grand Prix of Monterey",
+          "track": "WeatherTech Raceway Laguna Seca",
+          "location": "Monterey, USA",
           "flag": "🇺🇸",
-          "start_date": "2026-08-22",
-          "end_date": "2026-08-23",
+          "start_date": "2026-09-04",
+          "end_date": "2026-09-06",
           "sessions": {
-            "qualifying": { "start": "2026-08-22T19:00:00Z", "end": "2026-08-22T20:00:00Z" },
-            "race": { "start": "2026-08-23T17:00:00Z", "end": null }
+            "practice1": { "start": "2026-09-04T21:00:00Z", "end": null },
+            "practice2": { "start": "2026-09-05T17:00:00Z", "end": null },
+            "qualifying": { "start": "2026-09-05T20:30:00Z", "end": null },
+            "practice3": { "start": "2026-09-06T00:00:00Z", "end": null },
+            "race": { "start": "2026-09-06T18:30:00Z", "end": null }
           }
         }
       ]
@@ -324,42 +307,42 @@
       "color": "#FFD700",
       "events": [
         {
-          "round": 22,
-          "name": "Brickyard 400",
-          "track": "Indianapolis Motor Speedway",
-          "location": "Indianapolis, USA",
+          "round": 26,
+          "name": "Coke Zero Sugar 400",
+          "track": "Daytona International Speedway",
+          "location": "Daytona Beach, USA",
           "flag": "🇺🇸",
-          "start_date": "2026-07-25",
-          "end_date": "2026-07-26",
+          "start_date": "2026-08-28",
+          "end_date": "2026-08-29",
           "sessions": {
-            "qualifying": { "start": "2026-07-25T18:00:00Z", "end": "2026-07-25T18:40:00Z" },
-            "race": { "start": "2026-07-26T18:00:00Z", "end": null }
+            "qualifying": { "start": "2026-08-28T20:00:00Z", "end": "2026-08-28T21:30:00Z" },
+            "race": { "start": "2026-08-29T23:30:00Z", "end": null }
           }
         },
         {
-          "round": 23,
-          "name": "Iowa 250",
-          "track": "Iowa Speedway",
-          "location": "Newton, USA",
+          "round": 27,
+          "name": "Cook Out Southern 500",
+          "track": "Darlington Raceway",
+          "location": "Darlington, USA",
           "flag": "🇺🇸",
-          "start_date": "2026-08-08",
-          "end_date": "2026-08-09",
+          "start_date": "2026-09-05",
+          "end_date": "2026-09-06",
           "sessions": {
-            "qualifying": { "start": "2026-08-08T19:30:00Z", "end": "2026-08-08T20:10:00Z" },
-            "race": { "start": "2026-08-09T19:30:00Z", "end": null }
+            "qualifying": { "start": "2026-09-06T01:10:00Z", "end": "2026-09-06T01:50:00Z" },
+            "race": { "start": "2026-09-07T01:00:00Z", "end": null }
           }
         },
         {
-          "round": 24,
-          "name": "Cook Out 400",
-          "track": "Richmond Raceway",
-          "location": "Richmond, USA",
+          "round": 28,
+          "name": "Enjoy Illinois 300",
+          "track": "World Wide Technology Raceway",
+          "location": "Madison, USA",
           "flag": "🇺🇸",
-          "start_date": "2026-08-15",
-          "end_date": "2026-08-15",
+          "start_date": "2026-09-12",
+          "end_date": "2026-09-13",
           "sessions": {
-            "qualifying": { "start": "2026-08-15T22:00:00Z", "end": "2026-08-15T22:40:00Z" },
-            "race": { "start": "2026-08-15T23:00:00Z", "end": null }
+            "qualifying": { "start": "2026-09-13T01:40:00Z", "end": "2026-09-13T02:20:00Z" },
+            "race": { "start": "2026-09-13T19:00:00Z", "end": null }
           }
         }
       ]
@@ -370,34 +353,6 @@
       "logo": "imsa.png",
       "color": "#E51B24",
       "events": [
-        {
-          "round": 8,
-          "name": "SportsCar Endurance Grand Prix at Road America",
-          "track": "Road America",
-          "location": "Elkhart Lake, USA",
-          "flag": "🇺🇸",
-          "start_date": "2026-07-30",
-          "end_date": "2026-08-02",
-          "sessions": {
-            "practice1": { "start": "2026-07-30T19:00:00Z", "end": "2026-07-30T20:30:00Z" },
-            "practice2": { "start": "2026-08-01T14:05:00Z", "end": "2026-08-01T15:35:00Z" },
-            "qualifying": { "start": "2026-08-01T21:40:00Z", "end": "2026-08-01T22:15:00Z" },
-            "race": { "start": "2026-08-02T18:10:00Z", "end": null }
-          }
-        },
-        {
-          "round": 9,
-          "name": "GT Challenge at VIR",
-          "track": "Virginia International Raceway",
-          "location": "Alton, USA",
-          "flag": "🇺🇸",
-          "start_date": "2026-08-20",
-          "end_date": "2026-08-22",
-          "sessions": {
-            "qualifying": { "start": "2026-08-21T17:00:00Z", "end": "2026-08-21T17:35:00Z" },
-            "race": { "start": "2026-08-22T18:10:00Z", "end": null }
-          }
-        },
         {
           "round": 10,
           "name": "Battle On The Bricks",
@@ -410,6 +365,19 @@
             "qualifying": { "start": "2026-09-19T17:00:00Z", "end": "2026-09-19T17:35:00Z" },
             "race": { "start": "2026-09-20T15:40:00Z", "end": null }
           }
+        },
+        {
+          "round": 11,
+          "name": "Motul Petit Le Mans",
+          "track": "Michelin Raceway Road Atlanta",
+          "location": "Braselton, USA",
+          "flag": "🇺🇸",
+          "start_date": "2026-10-01",
+          "end_date": "2026-10-03",
+          "sessions": {
+            "qualifying": { "start": "2026-10-02T18:15:00Z", "end": "2026-10-02T19:35:00Z" },
+            "race": { "start": "2026-10-03T16:05:00Z", "end": "2026-10-04T02:10:00Z" }
+          }
         }
       ]
     },
@@ -420,36 +388,6 @@
       "color": "#EE3123",
       "events": [
         {
-          "round": 9,
-          "name": "Perth Super 440",
-          "track": "Wanneroo Raceway",
-          "location": "Perth, Australia",
-          "flag": "🇦🇺",
-          "start_date": "2026-07-31",
-          "end_date": "2026-08-02",
-          "sessions": {
-            "qualifying1": { "start": "2026-08-01T03:00:00Z", "end": "2026-08-01T03:44:00Z" },
-            "race1": { "start": "2026-08-01T06:00:00Z", "end": null },
-            "qualifying2": { "start": "2026-08-02T03:00:00Z", "end": "2026-08-02T03:44:00Z" },
-            "race2": { "start": "2026-08-02T06:00:00Z", "end": null }
-          }
-        },
-        {
-          "round": 10,
-          "name": "Ipswich Super 440",
-          "track": "Queensland Raceway",
-          "location": "Ipswich, Australia",
-          "flag": "🇦🇺",
-          "start_date": "2026-08-21",
-          "end_date": "2026-08-23",
-          "sessions": {
-            "qualifying1": { "start": "2026-08-22T02:00:00Z", "end": "2026-08-22T02:44:00Z" },
-            "race1": { "start": "2026-08-22T05:00:00Z", "end": null },
-            "qualifying2": { "start": "2026-08-23T02:00:00Z", "end": "2026-08-23T02:44:00Z" },
-            "race2": { "start": "2026-08-23T05:00:00Z", "end": null }
-          }
-        },
-        {
           "round": 11,
           "name": "500 At The Bend",
           "track": "The Bend Motorsport Park",
@@ -458,11 +396,36 @@
           "start_date": "2026-09-11",
           "end_date": "2026-09-13",
           "sessions": {
-            "qualifying1": { "start": "2026-09-12T03:00:00Z", "end": "2026-09-12T03:44:00Z" },
-            "race1": { "start": "2026-09-12T06:00:00Z", "end": null },
-            "qualifying2": { "start": "2026-09-13T03:00:00Z", "end": "2026-09-13T03:44:00Z" },
-            "race2": { "start": "2026-09-13T06:00:00Z", "end": null }
+            "practice1": { "start": "2026-09-11T01:55:00Z", "end": "2026-09-11T02:25:00Z" },
+            "practice2": { "start": "2026-09-11T04:15:00Z", "end": "2026-09-11T04:45:00Z" },
+            "practice3": { "start": "2026-09-11T06:10:00Z", "end": "2026-09-11T06:40:00Z" },
+            "practice4": { "start": "2026-09-12T00:20:00Z", "end": "2026-09-12T01:00:00Z" },
+            "practice5": { "start": "2026-09-12T02:30:00Z", "end": "2026-09-12T03:10:00Z" },
+            "qualifying": { "start": "2026-09-12T05:15:00Z", "end": "2026-09-12T05:45:00Z" },
+            "top_qualifying": { "start": "2026-09-12T07:30:00Z", "end": "2026-09-12T08:00:00Z" },
+            "warmup": { "start": "2026-09-13T00:45:00Z", "end": "2026-09-13T01:05:00Z" },
+            "race": { "start": "2026-09-13T04:15:00Z", "end": null }
           }
+        },
+        {
+          "round": 12,
+          "name": "Bathurst 1000",
+          "track": "Mount Panorama Circuit",
+          "location": "Bathurst, Australia",
+          "flag": "🇦🇺",
+          "start_date": "2026-10-08",
+          "end_date": "2026-10-11",
+          "sessions": {}
+        },
+        {
+          "round": 13,
+          "name": "Gold Coast 500",
+          "track": "Surfers Paradise Street Circuit",
+          "location": "Gold Coast, Australia",
+          "flag": "🇦🇺",
+          "start_date": "2026-10-23",
+          "end_date": "2026-10-25",
+          "sessions": {}
         }
       ]
     },
@@ -473,52 +436,34 @@
       "color": "#0012FF",
       "events": [
         {
-          "round": 6,
-          "name": "BTCC Thruxton",
-          "track": "Thruxton Circuit",
-          "location": "Thruxton, UK",
+          "round": 9,
+          "name": "BTCC Croft",
+          "track": "Croft Circuit",
+          "location": "Croft, UK",
           "flag": "🇬🇧",
-          "start_date": "2026-07-25",
-          "end_date": "2026-07-26",
-          "sessions": {
-            "qualifying": { "start": "2026-07-25T13:00:00Z", "end": "2026-07-25T13:35:00Z" },
-            "qualifying_race": { "start": "2026-07-25T14:05:00Z", "end": null },
-            "race1": { "start": "2026-07-26T10:30:00Z", "end": null },
-            "race2": { "start": "2026-07-26T13:30:00Z", "end": null },
-            "race3": { "start": "2026-07-26T16:20:00Z", "end": null }
-          }
+          "start_date": "2026-09-05",
+          "end_date": "2026-09-06",
+          "sessions": {}
         },
         {
-          "round": 7,
-          "name": "BTCC Knockhill",
-          "track": "Knockhill Racing Circuit",
-          "location": "Knockhill, UK",
+          "round": 10,
+          "name": "BTCC Silverstone",
+          "track": "Silverstone Circuit",
+          "location": "Silverstone, UK",
           "flag": "🇬🇧",
-          "start_date": "2026-08-08",
-          "end_date": "2026-08-09",
-          "sessions": {
-            "qualifying": { "start": "2026-08-08T13:00:00Z", "end": "2026-08-08T13:35:00Z" },
-            "qualifying_race": { "start": "2026-08-08T14:05:00Z", "end": null },
-            "race1": { "start": "2026-08-09T10:30:00Z", "end": null },
-            "race2": { "start": "2026-08-09T13:30:00Z", "end": null },
-            "race3": { "start": "2026-08-09T16:20:00Z", "end": null }
-          }
+          "start_date": "2026-09-26",
+          "end_date": "2026-09-27",
+          "sessions": {}
         },
         {
-          "round": 8,
-          "name": "BTCC Donington Park GP",
-          "track": "Donington Park Grand Prix Circuit",
-          "location": "Castle Donington, UK",
+          "round": 11,
+          "name": "BTCC Brands Hatch GP",
+          "track": "Brands Hatch Grand Prix Circuit",
+          "location": "Brands Hatch, UK",
           "flag": "🇬🇧",
-          "start_date": "2026-08-22",
-          "end_date": "2026-08-23",
-          "sessions": {
-            "qualifying": { "start": "2026-08-22T13:00:00Z", "end": "2026-08-22T13:35:00Z" },
-            "qualifying_race": { "start": "2026-08-22T14:05:00Z", "end": null },
-            "race1": { "start": "2026-08-23T10:30:00Z", "end": null },
-            "race2": { "start": "2026-08-23T13:30:00Z", "end": null },
-            "race3": { "start": "2026-08-23T16:20:00Z", "end": null }
-          }
+          "start_date": "2026-10-10",
+          "end_date": "2026-10-11",
+          "sessions": {}
         }
       ]
     },
@@ -529,20 +474,6 @@
       "color": "#E31E12",
       "events": [
         {
-          "round": 6,
-          "name": "GTWCE Magny-Cours",
-          "track": "Circuit de Nevers Magny-Cours",
-          "location": "Magny-Cours, France",
-          "flag": "🇫🇷",
-          "start_date": "2026-07-31",
-          "end_date": "2026-08-02",
-          "sessions": {
-            "qualifying": { "start": "2026-08-01T13:00:00Z", "end": "2026-08-01T13:40:00Z" },
-            "race1": { "start": "2026-08-01T15:30:00Z", "end": "2026-08-01T16:30:00Z" },
-            "race2": { "start": "2026-08-02T10:30:00Z", "end": "2026-08-02T11:30:00Z" }
-          }
-        },
-        {
           "round": 7,
           "name": "GTWCE Nürburgring",
           "track": "Nürburgring",
@@ -551,9 +482,10 @@
           "start_date": "2026-08-28",
           "end_date": "2026-08-30",
           "sessions": {
-            "qualifying": { "start": "2026-08-29T13:00:00Z", "end": "2026-08-29T13:40:00Z" },
-            "race1": { "start": "2026-08-29T15:30:00Z", "end": "2026-08-29T16:30:00Z" },
-            "race2": { "start": "2026-08-30T10:30:00Z", "end": "2026-08-30T11:30:00Z" }
+            "practice1": { "start": "2026-08-29T08:50:00Z", "end": "2026-08-29T10:20:00Z" },
+            "practice2": { "start": "2026-08-29T14:15:00Z", "end": "2026-08-29T15:45:00Z" },
+            "qualifying": { "start": "2026-08-30T08:05:00Z", "end": "2026-08-30T09:15:00Z" },
+            "race": { "start": "2026-08-30T13:00:00Z", "end": "2026-08-30T16:00:00Z" }
           }
         },
         {
@@ -565,9 +497,29 @@
           "start_date": "2026-09-18",
           "end_date": "2026-09-20",
           "sessions": {
-            "qualifying": { "start": "2026-09-19T13:00:00Z", "end": "2026-09-19T13:40:00Z" },
-            "race1": { "start": "2026-09-19T15:30:00Z", "end": "2026-09-19T16:30:00Z" },
-            "race2": { "start": "2026-09-20T10:30:00Z", "end": "2026-09-20T11:30:00Z" }
+            "practice1": { "start": "2026-09-18T07:00:00Z", "end": "2026-09-18T08:20:00Z" },
+            "practice2": { "start": "2026-09-18T11:50:00Z", "end": "2026-09-18T13:10:00Z" },
+            "qualifying1": { "start": "2026-09-19T07:50:00Z", "end": "2026-09-19T08:15:00Z" },
+            "race1": { "start": "2026-09-19T12:45:00Z", "end": "2026-09-19T13:45:00Z" },
+            "qualifying2": { "start": "2026-09-20T08:35:00Z", "end": "2026-09-20T09:00:00Z" },
+            "race2": { "start": "2026-09-20T12:15:00Z", "end": "2026-09-20T13:15:00Z" }
+          }
+        },
+        {
+          "round": 9,
+          "name": "GTWCE Barcelona",
+          "track": "Circuit de Barcelona-Catalunya",
+          "location": "Montmeló, Spain",
+          "flag": "🇪🇸",
+          "start_date": "2026-10-02",
+          "end_date": "2026-10-04",
+          "sessions": {
+            "practice1": { "start": "2026-10-02T07:00:00Z", "end": "2026-10-02T08:20:00Z" },
+            "practice2": { "start": "2026-10-02T11:55:00Z", "end": "2026-10-02T13:15:00Z" },
+            "qualifying1": { "start": "2026-10-03T07:45:00Z", "end": "2026-10-03T08:10:00Z" },
+            "race1": { "start": "2026-10-03T12:00:00Z", "end": "2026-10-03T13:00:00Z" },
+            "qualifying2": { "start": "2026-10-04T09:10:00Z", "end": "2026-10-04T09:35:00Z" },
+            "race2": { "start": "2026-10-04T14:00:00Z", "end": "2026-10-04T15:00:00Z" }
           }
         }
       ]
@@ -578,19 +530,6 @@
       "logo": "elms.png",
       "color": "#FF5F00",
       "events": [
-        {
-          "round": 4,
-          "name": "4 Hours of Spa-Francorchamps",
-          "track": "Circuit de Spa-Francorchamps",
-          "location": "Spa, Belgium",
-          "flag": "🇧🇪",
-          "start_date": "2026-08-21",
-          "end_date": "2026-08-23",
-          "sessions": {
-            "qualifying": { "start": "2026-08-22T14:00:00Z", "end": "2026-08-22T15:00:00Z" },
-            "race": { "start": "2026-08-23T10:00:00Z", "end": "2026-08-23T14:00:00Z" }
-          }
-        },
         {
           "round": 5,
           "name": "4 Hours of Silverstone",
@@ -626,21 +565,8 @@
       "color": "#067748",
       "events": [
         {
-          "round": 7,
-          "name": "NLS 7 – KW 6h ADAC Ruhr-Pokal-Rennen",
-          "track": "Nürburgring Nordschleife",
-          "location": "Nürburg, Germany",
-          "flag": "🇩🇪",
-          "start_date": "2026-08-01",
-          "end_date": "2026-08-01",
-          "sessions": {
-            "qualifying": { "start": "2026-08-01T06:30:00Z", "end": "2026-08-01T08:00:00Z" },
-            "race": { "start": "2026-08-01T10:00:00Z", "end": "2026-08-01T16:00:00Z" }
-          }
-        },
-        {
           "round": 8,
-          "name": "NLS 8 – 65. ADAC Reinoldus-Langstreckenrennen",
+          "name": "65. ADAC Reinoldus-Langstreckenrennen",
           "track": "Nürburgring Nordschleife",
           "location": "Nürburg, Germany",
           "flag": "🇩🇪",
@@ -653,7 +579,7 @@
         },
         {
           "round": 9,
-          "name": "NLS 9 – 66. ADAC ACAS Cup",
+          "name": "66. ADAC ACAS Cup",
           "track": "Nürburgring Nordschleife",
           "location": "Nürburg, Germany",
           "flag": "🇩🇪",
@@ -662,6 +588,19 @@
           "sessions": {
             "qualifying": { "start": "2026-09-13T06:30:00Z", "end": "2026-09-13T08:00:00Z" },
             "race": { "start": "2026-09-13T10:00:00Z", "end": "2026-09-13T14:00:00Z" }
+          }
+        },
+        {
+          "round": 10,
+          "name": "2. NLS Sportwarte-Trophy",
+          "track": "Nürburgring Nordschleife",
+          "location": "Nürburg, Germany",
+          "flag": "🇩🇪",
+          "start_date": "2026-10-10",
+          "end_date": "2026-10-10",
+          "sessions": {
+            "qualifying": { "start": "2026-10-10T06:30:00Z", "end": "2026-10-10T08:00:00Z" },
+            "race": { "start": "2026-10-10T10:00:00Z", "end": "2026-10-10T14:00:00Z" }
           }
         }
       ]
