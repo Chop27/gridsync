@@ -1,0 +1,5 @@
+# Schedule backup written by the updater before it replaces the live file
+*.bak
+
+__pycache__/
+*.py[cod]
