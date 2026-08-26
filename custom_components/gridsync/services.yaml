@@ -1,0 +1,6 @@
+refresh_schedule:
+  name: Refresh schedule
+  description: >-
+    Fetch the motorsport schedule from the remote URL immediately, instead of
+    waiting for the weekly refresh. A schedule that fails validation is
+    rejected and the copy currently in use is kept.

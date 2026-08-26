@@ -1,25 +1,72 @@
 """Data coordinator for GridSync Motorsport Tracker."""
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
 from datetime import datetime, timezone, timedelta, date
 from typing import Any
 
+import aiohttp
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .const import (
     DOMAIN,
     CONF_SERIES,
     CONF_DAYS_FILTER,
+    CONF_REMOTE_ENABLED,
+    CONF_REMOTE_URL,
+    DEFAULT_REMOTE_URL,
+    FETCH_HOUR,
+    FETCH_TIMEOUT_SECONDS,
+    FETCH_WEEKDAY,
     SCHEDULE_FILE,
+    STORAGE_KEY,
+    STORAGE_VERSION,
     UPDATE_INTERVAL_HOURS,
 )
+from .schedule_validation import validate_schedule
 
 _LOGGER = logging.getLogger(__name__)
+
+
+def _weekly_anchor(now_local: datetime) -> datetime:
+    """Most recent FETCH_WEEKDAY at FETCH_HOUR, at or before now (local time).
+
+    Anchoring to a weekday rather than counting hours means a restart never
+    re-triggers a fetch, and a window missed while HA was down is picked up on
+    the next update tick instead of being skipped.
+    """
+    days_since = (now_local.weekday() - FETCH_WEEKDAY) % 7
+    anchor = (now_local - timedelta(days=days_since)).replace(
+        hour=FETCH_HOUR, minute=0, second=0, microsecond=0
+    )
+    if anchor > now_local:
+        anchor -= timedelta(days=7)
+    return anchor
+
+
+def _schedule_timestamp(schedule: dict | None) -> datetime | None:
+    """Parse a schedule's last_updated into an aware datetime, or None."""
+    if not isinstance(schedule, dict):
+        return None
+    raw = schedule.get("last_updated")
+    if not isinstance(raw, str) or not raw:
+        return None
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed
 
 
 class GridSyncCoordinator(DataUpdateCoordinator):
@@ -35,6 +82,27 @@ class GridSyncCoordinator(DataUpdateCoordinator):
         )
         self.entry = entry
         self._schedule_data: dict = {}
+        self._store = Store(hass, STORAGE_VERSION, STORAGE_KEY)
+        self._cache: dict | None = None
+        self._cache_loaded = False
+        self._bundled: dict | None = None
+
+    @property
+    def remote_enabled(self) -> bool:
+        """Whether the schedule is refreshed from the remote URL."""
+        return self.entry.options.get(
+            CONF_REMOTE_ENABLED, self.entry.data.get(CONF_REMOTE_ENABLED, True)
+        )
+
+    @property
+    def remote_url(self) -> str:
+        """URL the schedule is fetched from."""
+        return (
+            self.entry.options.get(
+                CONF_REMOTE_URL, self.entry.data.get(CONF_REMOTE_URL, "")
+            )
+            or DEFAULT_REMOTE_URL
+        )
 
     @property
     def selected_series(self) -> list[str]:
@@ -55,24 +123,195 @@ class GridSyncCoordinator(DataUpdateCoordinator):
             return 0
 
     async def _async_update_data(self) -> dict[str, Any]:
-        """Fetch and process schedule data."""
+        """Refresh the schedule if it's due, then process whichever copy is newest."""
         try:
-            schedule = await self.hass.async_add_executor_job(self._load_schedule)
+            if not self._cache_loaded:
+                self._cache = await self._store.async_load()
+                self._cache_loaded = True
+
+            # Re-read every cycle rather than caching, so a hand-placed file is
+            # picked up on the next tick without needing an integration reload —
+            # how this behaved before the remote fetch existed.
+            self._bundled = await self.hass.async_add_executor_job(
+                self._load_bundled
+            )
+
+            if self.remote_enabled and self._fetch_is_due():
+                # Never fatal: a failed refresh leaves the previous copy in place.
+                await self.async_fetch_remote()
+
+            schedule = self._active_schedule()
+            if schedule is None:
+                raise UpdateFailed("No usable GridSync schedule available")
             return self._process_schedule(schedule)
+        except UpdateFailed:
+            raise
         except Exception as err:
             raise UpdateFailed(f"Error loading GridSync schedule: {err}") from err
 
-    def _load_schedule(self) -> dict:
-        """Load the schedule JSON file from the integration directory."""
+    def _load_bundled(self) -> dict | None:
+        """Load the schedule shipped with the integration. Blocking — executor only."""
         schedule_path = os.path.join(os.path.dirname(__file__), SCHEDULE_FILE)
-        with open(schedule_path, encoding="utf-8") as f:
-            return json.load(f)
+        try:
+            with open(schedule_path, encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError) as err:
+            _LOGGER.warning("Bundled schedule is unreadable: %s", err)
+            return None
+
+    def _active_schedule(self) -> dict | None:
+        """Return whichever of the cached and bundled schedules is newer."""
+        cached = (self._cache or {}).get("schedule")
+        bundled = self._bundled
+
+        if cached is None:
+            return bundled
+        if bundled is None:
+            return cached
+
+        cached_at = _schedule_timestamp(cached)
+        bundled_at = _schedule_timestamp(bundled)
+
+        if cached_at is None:
+            return bundled if bundled_at is not None else cached
+        if bundled_at is None:
+            return cached
+        # A package upgrade can ship a seed newer than a long-stale cache.
+        return bundled if bundled_at > cached_at else cached
+
+    def _fetch_is_due(self) -> bool:
+        """True when no fetch has happened since the most recent weekly anchor."""
+        last_fetch = (self._cache or {}).get("last_fetch")
+        if not last_fetch:
+            return True
+        try:
+            last = datetime.fromisoformat(last_fetch)
+        except (ValueError, TypeError):
+            return True
+        return last < _weekly_anchor(dt_util.now())
+
+    async def async_fetch_remote(self, force: bool = False) -> bool:
+        """Fetch, validate and adopt the remote schedule.
+
+        Returns True when a new schedule was adopted. Never raises: every failure
+        path keeps whatever copy is already in use.
+        """
+        if not self.remote_enabled and not force:
+            return False
+
+        url = self.remote_url
+        headers = {}
+        etag = (self._cache or {}).get("etag")
+        if etag and not force:
+            headers["If-None-Match"] = etag
+
+        try:
+            session = async_get_clientsession(self.hass)
+            response = await session.get(
+                url,
+                headers=headers,
+                timeout=aiohttp.ClientTimeout(total=FETCH_TIMEOUT_SECONDS),
+            )
+            if response.status == 304:
+                _LOGGER.debug("Remote schedule unchanged (304)")
+                await self._async_record_fetch()
+                return False
+            if response.status != 200:
+                _LOGGER.warning(
+                    "Remote schedule fetch returned HTTP %s from %s",
+                    response.status,
+                    url,
+                )
+                return False
+            raw = await response.text()
+            new_etag = response.headers.get("ETag")
+        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+            _LOGGER.warning("Remote schedule fetch failed (%s) — keeping current copy", err)
+            return False
+
+        try:
+            payload = json.loads(raw)
+        except ValueError as err:
+            _LOGGER.warning("Remote schedule is not valid JSON (%s) — rejected", err)
+            return False
+
+        # Stale-but-valid is fine at runtime; structurally broken is not.
+        errors, _warnings = validate_schedule(payload, require_future_events=False)
+        if errors:
+            _LOGGER.warning(
+                "Remote schedule rejected — %d validation error(s), first: %s",
+                len(errors),
+                errors[0],
+            )
+            return False
+
+        current = self._active_schedule()
+        new_at = _schedule_timestamp(payload)
+        current_at = _schedule_timestamp(current) if current else None
+
+        if current is not None:
+            if payload == current:
+                # Reachable when the ETag misses — a forced refresh, or a changed
+                # validator over identical content. Nothing to adopt.
+                _LOGGER.debug("Remote schedule is identical to the copy in use")
+                await self._async_record_fetch(new_etag)
+                return False
+
+            if new_at and current_at and new_at <= current_at:
+                _LOGGER.warning(
+                    "Remote schedule is not newer than the copy in use "
+                    "(remote %s, in use %s) — keeping current copy. Content differs, "
+                    "so last_updated was probably not bumped when it was published",
+                    payload.get("last_updated"),
+                    current.get("last_updated"),
+                )
+                await self._async_record_fetch(new_etag)
+                return False
+
+        self._cache = {
+            "etag": new_etag,
+            "last_fetch": dt_util.now().isoformat(),
+            "schedule": payload,
+        }
+        await self._store.async_save(self._cache)
+        _LOGGER.info(
+            "Adopted remote schedule version %s (updated %s)",
+            payload.get("version"),
+            payload.get("last_updated"),
+        )
+        return True
+
+    async def _async_record_fetch(self, etag: str | None = None) -> None:
+        """Mark a successful check so the weekly anchor isn't retried every hour.
+
+        The validator is stored even when the payload wasn't adopted, so a copy
+        already judged not-newer answers 304 next week instead of downloading again.
+        """
+        if self._cache is None:
+            self._cache = {}
+        self._cache["last_fetch"] = dt_util.now().isoformat()
+        if etag:
+            self._cache["etag"] = etag
+        await self._store.async_save(self._cache)
 
     def _session_start_str(self, session_val: Any) -> str | None:
         """Extract start time string from session value — supports string or {start, end} dict."""
         if isinstance(session_val, dict):
             return session_val.get("start")
         return session_val
+
+    def _parse_session_start(self, session_val: Any) -> datetime | None:
+        """Parse a session start into an aware UTC datetime, or None if unusable."""
+        start_str = self._session_start_str(session_val)
+        if not start_str:
+            return None
+        try:
+            parsed = datetime.fromisoformat(start_str)
+        except (ValueError, TypeError):
+            return None
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed
 
     def _process_schedule(self, schedule: dict) -> dict[str, Any]:
         """Process schedule data and find next/current event for each selected series."""
@@ -86,66 +325,72 @@ class GridSyncCoordinator(DataUpdateCoordinator):
                 _LOGGER.warning("Series '%s' not found in schedule", series_id)
                 continue
 
-            event_data = self._find_event(series_data["events"], now, today)
+            # Malformed data for one series must not take the others offline.
+            try:
+                event_data = self._find_event(series_data["events"], now, today)
 
-            if event_data is None:
+                if event_data is None:
+                    result[series_id] = {
+                        "series_name": series_data["name"],
+                        "series_short": series_data["short_name"],
+                        "series_logo": series_data.get("logo", ""),
+                        "series_color": series_data.get("color", "#000000"),
+                        "event_name": "Season Complete",
+                        "track_name": "N/A",
+                        "location": "N/A",
+                        "flag": "",
+                        "round": 0,
+                        "start_date": "",
+                        "end_date": "",
+                        "sessions": {},
+                        "days_until": -1,
+                        "next_session": None,
+                        "next_session_time": None,
+                        "event_state": "complete",
+                    }
+                    continue
+
+                event, event_state = event_data
+                start_date_str = event["start_date"]
+                end_date_str = event["end_date"]
+                start_date = datetime.fromisoformat(start_date_str).date()
+                end_date = datetime.fromisoformat(end_date_str).date()
+
+                days_until = (start_date - today).days
+                if today > end_date:
+                    days_until = -1
+                elif today >= start_date:
+                    days_until = 0
+
+                if self.days_filter > 0 and days_until > self.days_filter:
+                    continue
+
+                next_session_name, next_session_time = self._find_next_session(
+                    event.get("sessions", {}), now
+                )
+
                 result[series_id] = {
                     "series_name": series_data["name"],
                     "series_short": series_data["short_name"],
                     "series_logo": series_data.get("logo", ""),
                     "series_color": series_data.get("color", "#000000"),
-                    "event_name": "Season Complete",
-                    "track_name": "N/A",
-                    "location": "N/A",
-                    "flag": "",
-                    "round": 0,
-                    "start_date": "",
-                    "end_date": "",
-                    "sessions": {},
-                    "days_until": -1,
-                    "next_session": None,
-                    "next_session_time": None,
-                    "event_state": "complete",
+                    "event_name": event["name"],
+                    "track_name": event["track"],
+                    "location": event["location"],
+                    "flag": event.get("flag", ""),
+                    "round": event["round"],
+                    "start_date": start_date_str,
+                    "end_date": end_date_str,
+                    "sessions": event.get("sessions", {}),
+                    "days_until": days_until,
+                    "next_session": next_session_name,
+                    "next_session_time": next_session_time,
+                    "event_state": event_state,
                 }
-                continue
-
-            event, event_state = event_data
-            start_date_str = event["start_date"]
-            end_date_str = event["end_date"]
-            start_date = datetime.fromisoformat(start_date_str).date()
-            end_date = datetime.fromisoformat(end_date_str).date()
-
-            days_until = (start_date - today).days
-            if today > end_date:
-                days_until = -1
-            elif today >= start_date:
-                days_until = 0
-
-            if self.days_filter > 0 and days_until > self.days_filter:
-                continue
-
-            next_session_name, next_session_time = self._find_next_session(
-                event.get("sessions", {}), now
-            )
-
-            result[series_id] = {
-                "series_name": series_data["name"],
-                "series_short": series_data["short_name"],
-                "series_logo": series_data.get("logo", ""),
-                "series_color": series_data.get("color", "#000000"),
-                "event_name": event["name"],
-                "track_name": event["track"],
-                "location": event["location"],
-                "flag": event.get("flag", ""),
-                "round": event["round"],
-                "start_date": start_date_str,
-                "end_date": end_date_str,
-                "sessions": event.get("sessions", {}),
-                "days_until": days_until,
-                "next_session": next_session_name,
-                "next_session_time": next_session_time,
-                "event_state": event_state,
-            }
+            except (KeyError, ValueError, TypeError, AttributeError) as err:
+                _LOGGER.warning(
+                    "Skipping series '%s' — malformed schedule data: %s", series_id, err
+                )
 
         return result
 
@@ -158,13 +403,16 @@ class GridSyncCoordinator(DataUpdateCoordinator):
             end = datetime.fromisoformat(event["end_date"]).date()
             if start <= today <= end:
                 sessions = event.get("sessions", {})
-                all_done = all(
-                    datetime.fromisoformat(
-                        self._session_start_str(v) or ""
-                    ).replace(tzinfo=timezone.utc) < now
-                    for v in sessions.values()
-                    if self._session_start_str(v)
-                ) if sessions else False
+                session_starts = [
+                    session_start
+                    for session_start in (
+                        self._parse_session_start(v) for v in sessions.values()
+                    )
+                    if session_start is not None
+                ]
+                all_done = bool(session_starts) and all(
+                    session_start < now for session_start in session_starts
+                )
 
                 if all_done:
                     if today <= end:
@@ -192,17 +440,9 @@ class GridSyncCoordinator(DataUpdateCoordinator):
 
         upcoming = []
         for session_name, session_val in sessions.items():
-            try:
-                start_str = self._session_start_str(session_val)
-                if not start_str:
-                    continue
-                session_dt = datetime.fromisoformat(start_str)
-                if session_dt.tzinfo is None:
-                    session_dt = session_dt.replace(tzinfo=timezone.utc)
-                if session_dt > now:
-                    upcoming.append((session_dt, session_name))
-            except (ValueError, TypeError, KeyError):
-                continue
+            session_dt = self._parse_session_start(session_val)
+            if session_dt is not None and session_dt > now:
+                upcoming.append((session_dt, session_name))
 
         if not upcoming:
             return None, None

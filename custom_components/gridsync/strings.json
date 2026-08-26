@@ -26,15 +26,25 @@
         "title": "GridSync Options",
         "data": {
           "series": "Motorsport Series",
-          "days_filter": "Show events within"
+          "days_filter": "Show events within",
+          "remote_enabled": "Update schedule automatically",
+          "remote_url": "Schedule URL"
         },
         "data_description": {
-          "days_filter": "Only show events starting within this many days. 0 = show all upcoming events."
+          "days_filter": "Only show events starting within this many days. 0 = show all upcoming events.",
+          "remote_enabled": "Fetch the latest schedule once a week. When off, only the schedule bundled with the integration is used.",
+          "remote_url": "Where the schedule is fetched from. Leave as-is unless you host your own copy."
         }
       }
     },
     "error": {
       "no_series_selected": "Please select at least one motorsport series."
+    }
+  },
+  "services": {
+    "refresh_schedule": {
+      "name": "Refresh schedule",
+      "description": "Fetch the motorsport schedule from the remote URL immediately, instead of waiting for the weekly refresh."
     }
   },
   "selector": {

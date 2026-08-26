@@ -1,16 +1,14 @@
 """GridSync Motorsport Tracker Integration."""
 from __future__ import annotations
 
-import logging
 from datetime import timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, ServiceCall
 
+from .const import SERVICE_REFRESH_SCHEDULE
 from .coordinator import GridSyncCoordinator
-
-_LOGGER = logging.getLogger(__name__)
 
 DOMAIN = "gridsync"
 PLATFORMS = [Platform.SENSOR]
@@ -26,30 +24,37 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     hass.data[DOMAIN][entry.entry_id] = coordinator
 
-    # Exclude all GridSync entities from the recorder database
-    try:
-        from homeassistant.components.recorder import DOMAIN as RECORDER_DOMAIN
-        from homeassistant.components.recorder.models import StatisticsShortTerm
-        if RECORDER_DOMAIN in hass.data:
-            recorder = hass.data[RECORDER_DOMAIN]
-            if hasattr(recorder, "async_add_entity_filter"):
-                recorder.async_add_entity_filter(
-                    lambda entity_id: not entity_id.startswith("sensor.gridsync_")
-                )
-    except (ImportError, Exception):
-        pass  # Recorder not available or filter not supported
-
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
 
+    _async_register_services(hass)
+
     return True
+
+
+def _async_register_services(hass: HomeAssistant) -> None:
+    """Register the refresh service once, regardless of entry count."""
+    if hass.services.has_service(DOMAIN, SERVICE_REFRESH_SCHEDULE):
+        return
+
+    async def _handle_refresh(_call: ServiceCall) -> None:
+        """Fetch the remote schedule now, bypassing the weekly anchor."""
+        for coordinator in hass.data.get(DOMAIN, {}).values():
+            await coordinator.async_fetch_remote(force=True)
+            # Not async_request_refresh(): that debounces, and a hand-invoked
+            # action should update the entities immediately.
+            await coordinator.async_refresh()
+
+    hass.services.async_register(DOMAIN, SERVICE_REFRESH_SCHEDULE, _handle_refresh)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
     if unload_ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         hass.data[DOMAIN].pop(entry.entry_id)
+        if not hass.data[DOMAIN]:
+            hass.services.async_remove(DOMAIN, SERVICE_REFRESH_SCHEDULE)
     return unload_ok
 
 

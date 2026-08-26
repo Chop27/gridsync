@@ -10,7 +10,15 @@ from homeassistant import config_entries
 from homeassistant.core import callback
 import homeassistant.helpers.config_validation as cv
 
-from .const import DOMAIN, CONF_SERIES, CONF_DAYS_FILTER, AVAILABLE_SERIES
+from .const import (
+    DOMAIN,
+    CONF_SERIES,
+    CONF_DAYS_FILTER,
+    CONF_REMOTE_ENABLED,
+    CONF_REMOTE_URL,
+    DEFAULT_REMOTE_URL,
+    AVAILABLE_SERIES,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -92,6 +100,10 @@ class GridSyncOptionsFlow(config_entries.OptionsFlow):
                     data={
                         CONF_SERIES: selected,
                         CONF_DAYS_FILTER: int(user_input.get(CONF_DAYS_FILTER, "0")),
+                        CONF_REMOTE_ENABLED: user_input.get(CONF_REMOTE_ENABLED, True),
+                        CONF_REMOTE_URL: (
+                            user_input.get(CONF_REMOTE_URL) or DEFAULT_REMOTE_URL
+                        ).strip(),
                     },
                 )
 
@@ -101,6 +113,12 @@ class GridSyncOptionsFlow(config_entries.OptionsFlow):
         current_days = self.config_entry.options.get(
             CONF_DAYS_FILTER, self.config_entry.data.get(CONF_DAYS_FILTER, 0),
         )
+        current_remote = self.config_entry.options.get(
+            CONF_REMOTE_ENABLED, self.config_entry.data.get(CONF_REMOTE_ENABLED, True),
+        )
+        current_url = self.config_entry.options.get(
+            CONF_REMOTE_URL, self.config_entry.data.get(CONF_REMOTE_URL, ""),
+        ) or DEFAULT_REMOTE_URL
 
         schema = vol.Schema(
             {
@@ -108,6 +126,8 @@ class GridSyncOptionsFlow(config_entries.OptionsFlow):
                     AVAILABLE_SERIES
                 ),
                 vol.Optional(CONF_DAYS_FILTER, default=str(int(current_days))): vol.In(DAYS_OPTIONS),
+                vol.Optional(CONF_REMOTE_ENABLED, default=current_remote): cv.boolean,
+                vol.Optional(CONF_REMOTE_URL, default=current_url): cv.string,
             }
         )
 

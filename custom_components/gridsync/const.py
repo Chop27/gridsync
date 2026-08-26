@@ -5,6 +5,30 @@ DOMAIN = "gridsync"
 # Config entry keys
 CONF_SERIES = "series"
 CONF_DAYS_FILTER = "days_filter"
+CONF_REMOTE_ENABLED = "remote_enabled"
+CONF_REMOTE_URL = "remote_url"
+
+# Where the schedule is published. The bundled copy in this directory is only a
+# seed — once a remote copy has been fetched and validated it takes over.
+DEFAULT_REMOTE_URL = (
+    "https://raw.githubusercontent.com/Chop27/gridsync/main"
+    "/custom_components/gridsync/motorsport_schedule.json"
+)
+
+# Cached remote schedule, kept in .storage — never written back into this
+# directory, which isn't reliably writable and gets replaced on upgrade.
+STORAGE_KEY = "gridsync.schedule"
+STORAGE_VERSION = 1
+
+# The schedule is regenerated at most weekly, so fetch on a weekly anchor rather
+# than a rolling interval: the first update tick at or after 05:00 local on
+# Tuesday. Monday=0. A missed window (HA down) fetches on the next tick instead.
+FETCH_WEEKDAY = 1
+FETCH_HOUR = 5
+
+FETCH_TIMEOUT_SECONDS = 30
+
+SERVICE_REFRESH_SCHEDULE = "refresh_schedule"
 
 # Master series registry — add new series here only
 SERIES = {
