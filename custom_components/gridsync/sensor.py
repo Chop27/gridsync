@@ -12,6 +12,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import slugify
 
 from . import DOMAIN
 from .const import (
@@ -83,6 +84,9 @@ class GridSyncSensor(CoordinatorEntity[GridSyncCoordinator], SensorEntity):
 
         self._attr_unique_id = f"gridsync_{series_id}_next_event"
         self._attr_name = f"GridSync {self._series_display}"
+        # The cards look for sensor.gridsync_*. Without this, Home Assistant puts the
+        # room and device in front of the name. Existing sensors keep their ID.
+        self.entity_id = f"sensor.gridsync_{slugify(self._series_display)}"
         self._attr_icon = "mdi:racing-helmet"
 
     @property
