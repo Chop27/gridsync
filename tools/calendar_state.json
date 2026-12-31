@@ -4582,11 +4582,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "provisional": "motorsportscalendar",
           "status": "confirmed",
-          "why": ""
+          "why": "",
+          "tz": "America/New_York",
+          "provisional": "motorsportscalendar"
         },
         "2027-5700": {
           "round": 1,
@@ -4602,11 +4602,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "provisional": "motorsportscalendar",
           "status": "confirmed",
-          "why": ""
+          "why": "",
+          "tz": "America/New_York",
+          "provisional": "motorsportscalendar"
         },
         "2027-5701": {
           "round": 2,
@@ -5415,12 +5415,12 @@
               "end": null
             }
           },
-          "tz": "Europe/Monaco",
           "origin": "wikipedia",
           "auto_round": false,
-          "provisional": "motorsportscalendar",
           "status": "confirmed",
-          "why": ""
+          "why": "",
+          "tz": "Europe/Monaco",
+          "provisional": "motorsportscalendar"
         },
         "2027-round2": {
           "round": 2,
@@ -5452,12 +5452,12 @@
               "end": null
             }
           },
-          "tz": "Europe/Stockholm",
           "origin": "wikipedia",
           "auto_round": false,
-          "provisional": "motorsportscalendar",
           "status": "confirmed",
-          "why": ""
+          "why": "",
+          "tz": "Europe/Stockholm",
+          "provisional": "motorsportscalendar"
         },
         "2027-round3": {
           "round": 3,
