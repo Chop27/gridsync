@@ -49,15 +49,12 @@ async def async_setup_entry(
 
     coordinator: GridSyncCoordinator = hass.data[DOMAIN][entry.entry_id]
 
-    # Remove entities for series that are no longer selected
+    # Remove entities for series that are no longer selected, or no longer offered
+    wanted = {f"gridsync_{s}_next_event" for s in coordinator.selected_series}
     entity_reg = er.async_get(hass)
     current_entities = er.async_entries_for_config_entry(entity_reg, entry.entry_id)
     for entity_entry in current_entities:
-        series_id = next(
-            (s for s in AVAILABLE_SERIES if f"gridsync_{s}" in entity_entry.unique_id),
-            None,
-        )
-        if series_id and series_id not in coordinator.selected_series:
+        if entity_entry.unique_id not in wanted:
             entity_reg.async_remove(entity_entry.entity_id)
 
     entities = []

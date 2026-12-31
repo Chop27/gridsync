@@ -19,6 +19,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     DOMAIN,
+    AVAILABLE_SERIES,
     CONF_SERIES,
     CONF_DAYS_FILTER,
     CONF_REMOTE_ENABLED,
@@ -90,10 +91,11 @@ class GridSyncCoordinator(DataUpdateCoordinator):
 
     @property
     def selected_series(self) -> list[str]:
-        """Always read fresh from options, falling back to data."""
-        return self.entry.options.get(
+        """Always read fresh from options, falling back to data. Retired series are skipped."""
+        chosen = self.entry.options.get(
             CONF_SERIES, self.entry.data.get(CONF_SERIES, [])
         )
+        return [s for s in chosen if s in AVAILABLE_SERIES]
 
     @property
     def days_filter(self) -> int:

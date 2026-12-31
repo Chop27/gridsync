@@ -2,11 +2,11 @@
 
 > **The schedule now updates itself.** `.github/workflows/update-calendar.yml` runs
 > `tools/update_calendar.py`: daily for the whole season, every 6 hours Friday to Sunday for the
-> next events. It covers F1, F2, F3, WEC, ELMS, IndyCar, NASCAR, WRC, IMSA, GTWCE, NLS, MotoGP, Moto2 and Moto3. IMSA and WRC dates
-> come from Wikipedia, because their sites refuse scripts; F2 and F3 do too until their own sites
-> publish the season. IMSA session times are typed into `tools/calendar_sync/imsa_sessions.json`
-> from IMSA's PDFs. Supercars and BTCC are no longer updated but must stay in the file,
-> because the validator requires all 16 series. Do not edit the JSON of an automated series by
+> next events. It covers F1, F2, F3, WEC, ELMS, IndyCar, NASCAR, WRC, IMSA, GTWCE, NLS, MotoGP, Moto2 and Moto3. The IMSA and
+> WRC sites refuse scripts, see the order of trust below. F2 and F3 dates come from Wikipedia until
+> their own sites publish the season. IMSA session times are typed into `tools/calendar_sync/imsa_sessions.json`
+> from IMSA's PDFs. Supercars and BTCC are no longer offered or updated, but
+> must stay in the file, empty: versions already installed require all 16 series. Do not edit the JSON of an automated series by
 > hand: the next run overwrites it. Fix the reader in `tools/calendar_sync/sources.py` instead,
 > and run `python -m unittest discover -s tools/tests`. `tools/calendar_state.json` holds the
 > whole season between runs.
@@ -14,7 +14,10 @@
 > Order of trust: the official site always wins, then motorsportscalendar.com, motorsport.com (not
 > read: it refuses scripts), ESPN, and Wikipedia last. motorsportscalendar.com and ESPN
 > (`tools/calendar_sync/others.py`) check dates and race times, and stand in only where the official
-> source has no times. Each published event may carry `status`: `confirmed`
+> source has no times. Two that agree with each other outvote a more trusted one, but never the
+> official site. IMSA and WRC have no
+> official source a script can read: motorsportscalendar.com decides which races there are and when,
+> and Wikipedia adds what it lacks (race day, place, round number), or stands in when it is down. Each published event may carry `status`: `confirmed`
 > (another source agrees), `provisional` (times from an unofficial source), `to_check` (contradicted
 > and nobody agrees), or nothing. A race of the next two weeks that is newly `to_check` fails the run
 > once, which makes GitHub send a mail. WEC and ELMS times are never taken from

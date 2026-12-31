@@ -149,6 +149,7 @@ def fill_gap(key: str, event: dict, old: dict | None, others: dict[str, list[dic
     if event["sessions"]:
         return
     held = (old or {}).get("provisional")
+    offers = []
     for source in unofficial.ORDER:
         if source in others:
             found = unofficial.stand_in(key, event, others[source], today)
@@ -157,8 +158,10 @@ def fill_gap(key: str, event: dict, old: dict | None, others: dict[str, list[dic
         else:
             found = None
         if found and not check_event({**event, **found}):
-            event.update(found, provisional=source)
-            return
+            offers.append((source, found))
+    if offers:
+        source, found = unofficial.choose(offers)
+        event.update(found, provisional=source)
 
 
 def merge_series(
@@ -250,6 +253,9 @@ def merge_series(
         else:
             log.append(f"{key} {event['name']}: missing from the official list, kept for now")
 
+    for slug in [s for s in stored if "-extra-" in s and s not in listed]:
+        del stored[slug]  # now listed under its own round, or gone
+
     # This year's past races stay: rounds are counted from the first one.
     for slug in [s for s, e in stored.items() if e["end_date"] < f"{today.year}-01-01"]:
         del stored[slug]
@@ -333,7 +339,8 @@ def upcoming(events: dict, today: date) -> list[dict]:
     for event in rows[:EVENTS_PUBLISHED]:
         row = _core(event)
         status = "to_check" if event.get("status") == "to_check" else (
-            "provisional" if event.get("provisional") else event.get("status"))
+            "provisional" if event.get("provisional") or event.get("origin") == "motorsportscalendar"
+            else event.get("status"))
         if status:
             row["status"] = status
         row["sessions"] = dict(sorted(row["sessions"].items(), key=lambda kv: kv[1]["start"]))

@@ -4,13 +4,13 @@
 [![HA Version](https://img.shields.io/badge/Home%20Assistant-2026.3.0%2B-blue)](https://www.home-assistant.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A Home Assistant integration that tracks upcoming motorsport events across 16 series with a companion Lovelace card suite — compact list, iOS-style glass widget, and a full schedule card.
+A Home Assistant integration that tracks upcoming motorsport events across 14 series with a companion Lovelace card suite — compact list, iOS-style glass widget, and a full schedule card.
 
 ---
 
 ## Features
 
-- 🏎️ **16 series** — F1, F2, F3, WEC, IndyCar, NASCAR, IMSA, WRC, NLS, Supercars, BTCC, GTWCE, ELMS, MotoGP, Moto2, Moto3
+- 🏎️ **14 series** — F1, F2, F3, WEC, IndyCar, NASCAR, IMSA, WRC, NLS, GTWCE, ELMS, MotoGP, Moto2, Moto3
 - 📅 **One sensor per series** — next event, track, location, dates, full session schedule
 - ⏱️ **Live session detection** — pulsing LIVE badge with accurate session end times
 - 🔢 **Days filter** — hide events beyond a configurable number of days
@@ -191,8 +191,6 @@ One sensor per selected series, e.g. `sensor.gridsync_formula_1`
 | `imsa` | IMSA WeatherTech SportsCar Championship | `#E51B24` |
 | `wrc` | World Rally Championship | `#FFFFFF` |
 | `nls` | Nürburgring Langstrecken-Serie | `#067748` |
-| `supercars` | Supercars Championship | `#EE3123` |
-| `btcc` | British Touring Car Championship | `#0012FF` |
 | `gtwce` | GT World Challenge Europe | `#E31E12` |
 | `elms` | European Le Mans Series | `#FF5F00` |
 | `motogp` | MotoGP World Championship | `#C8102E` |
@@ -203,7 +201,7 @@ One sensor per selected series, e.g. `sensor.gridsync_formula_1`
 
 ## Updating the Schedule
 
-The calendar updates itself daily from the official series sites. IMSA and WRC dates, and early F2 and F3 dates, come from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). motorsportscalendar.com and ESPN, in that order, are used to check dates and race times, and to fill in times the official source does not give. The steps below are only for a manual change.
+The calendar updates itself daily from the official series sites. IMSA and WRC dates come from motorsportscalendar.com, completed with Wikipedia; early F2 and F3 dates come from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). motorsportscalendar.com and ESPN, in that order, are used to check dates and race times, and to fill in times the official source does not give. The steps below are only for a manual change.
 
 The calendar lives in `custom_components/gridsync/motorsport_schedule.json`. To update:
 

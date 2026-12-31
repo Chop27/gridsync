@@ -29,7 +29,9 @@ FETCH_TIMEOUT_SECONDS = 30
 
 SERVICE_REFRESH_SCHEDULE = "refresh_schedule"
 
-# Master series registry — add new series here only
+# Master series registry — add new series here only.
+# Supercars and BTCC are out until their calendars can be read automatically. They stay in
+# motorsport_schedule.json, empty: installed versions up to 2026.12 reject a file without them.
 SERIES = {
     "f1":        { "name": "Formula 1",                               "short": "F1",        "color": "#E10600" },
     "f2":        { "name": "FIA Formula 2",                           "short": "F2",        "color": "#004267" },
@@ -40,8 +42,6 @@ SERIES = {
     "imsa":      { "name": "IMSA WeatherTech SportsCar Championship", "short": "IMSA",      "color": "#E51B24" },
     "wrc":       { "name": "World Rally Championship",                "short": "WRC",       "color": "#E0E0E0" },
     "nls":       { "name": "Nürburgring Langstrecken-Serie",          "short": "NLS",       "color": "#067748" },
-    "supercars": { "name": "Supercars Championship",                  "short": "Supercars", "color": "#EE3123" },
-    "btcc":      { "name": "British Touring Car Championship",        "short": "BTCC",      "color": "#0012FF" },
     "gtwce":     { "name": "GT World Challenge Europe",               "short": "GTWCE",     "color": "#E31E12" },
     "elms":      { "name": "European Le Mans Series",                 "short": "ELMS",      "color": "#FF5F00" },
     "motogp":    { "name": "MotoGP World Championship",                "short": "MotoGP",    "color": "#C8102E" },

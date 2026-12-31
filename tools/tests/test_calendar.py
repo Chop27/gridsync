@@ -310,6 +310,38 @@ class Others(unittest.TestCase):
             self.assertEqual((new["provisional"], new["sessions"]["race"]["start"][11:13]), (source, str(hour)))
             old = new
 
+    def lead(self, events, items, series="wrc"):
+        log = []
+        others.lead(series, events, items, NOW.date(), log)
+        return log
+
+    def test_without_official_source_wikipedia_gives_way(self):
+        def rally(start="2027-05-06", end="2027-05-09"):  # Thursday to Sunday
+            return {**event(start, end, None, "Rally Islas Canarias"), "origin": "wikipedia"}
+        same, moved = {"2027-round5": rally()}, {"2027-round5": rally()}
+        self.assertEqual(self.lead(same, [item("2027-05-05", name="WRC Rally Islas Canarias", url="x/1")]), [])
+        self.assertEqual(same, {"2027-round5": rally()})
+        self.lead(moved, [item("2027-05-19", name="WRC Rally Islas Canarias", url="x/1")])
+        self.assertEqual((moved["2027-round5"]["start_date"], moved["2027-round5"]["end_date"]), ("2027-05-20", "2027-05-23"))
+        self.assertEqual(len(moved), 1)
+
+    def test_season_or_race_that_wikipedia_does_not_have(self):
+        rows = [item("2027-05-05", name="WRC Safari Rally Kenya", url="x/a", circuit="Kenya"),
+                item("2027-06-02", name="WRC Rally Japan", url="x/b", circuit="Japan")]
+        events = {}
+        self.lead(events, rows)
+        self.assertEqual([(s, e["round"], e["start_date"], e["flag"]) for s, e in events.items()],
+                         [("2027-round1", 1, "2027-05-06", "🇰🇪"), ("2027-round2", 2, "2027-06-03", "🇯🇵")])
+        known = {"2027-round1": {**events["2027-round1"], "origin": "wikipedia"}}
+        self.lead(known, rows)
+        self.assertEqual(set(known), {"2027-round1", "2027-extra-b"})
+
+    def test_two_that_agree_outvote_the_most_trusted(self):
+        a, b, c = (event(race=f"2027-04-11T{t}:00Z") for t in ("18:00", "19:00", "19:05"))
+        self.assertEqual(others.choose([("first", a), ("second", b), ("third", c)])[0], "second")
+        self.assertEqual(others.choose([("first", a), ("second", b)])[0], "first")
+        self.assertEqual(others.choose([("first", b), ("second", a), ("third", c)])[0], "first")
+
     def test_no_stand_in_at_an_unlikely_hour_or_for_wec(self):
         early = [item(race="2027-04-11T11:00:00Z")]
         plain = {**event(race=None), "tz": "America/New_York"}

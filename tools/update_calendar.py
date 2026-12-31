@@ -44,22 +44,29 @@ def read_series(key: str, state: dict, now: datetime, full: bool) -> tuple[dict,
     notes: list[str] = []
     official: dict = {}
     missing_years: list[int] = []
+    years: list[int] = []
+    wiki_error: SourceError | None = None
     for year in (now.year, now.year + 1):
         has_events = any(e["start_date"][:4] == str(year) for _, e in stored.items() if e["end_date"] >= today)
         if year > now.year and now.month < 9 and not has_events:
             continue
         try:
             official.update(sources.READERS[key](key, year, only))
-        except NotPublished as err:
-            if has_events:
-                raise SourceError(f"{year} calendar disappeared: {err}") from err
-            missing_years.append(year)
         except SourceError as err:
-            # Before a site opens next season it answers in many ways. This season goes on.
-            if year == now.year or has_events:
+            absent = isinstance(err, NotPublished)
+            if key in others.NO_OFFICIAL:  # Wikipedia is the last resort: go on without it
+                if not absent:
+                    wiki_error = err
+                official.update(stored_base(stored, year, today))
+            elif absent and has_events:
+                raise SourceError(f"{year} calendar disappeared: {err}") from err
+            elif not absent and (year == now.year or has_events):
                 raise
-            notes.append(f"{key}: {year} not readable yet ({err})")
+            # Before a site opens next season it answers in many ways. This season goes on.
+            if not absent:
+                notes.append(f"{key}: {year} not readable ({err})")
             missing_years.append(year)
+        years.append(year)
     # A race never seen before is always read, whatever the scope.
     unread = [s for s, e in official.items() if e is None and s not in stored]
     if unread:
@@ -73,6 +80,12 @@ def read_series(key: str, state: dict, now: datetime, full: bool) -> tuple[dict,
                 if s in unread and e
             })
         official = {s: e for s, e in official.items() if e is not None or s in stored}
+    checks = read_others(key, official, stored, now, years, notes)
+    if key in others.NO_OFFICIAL:
+        if "motorsportscalendar" in checks:
+            others.lead(key, official, checks["motorsportscalendar"], now.date(), notes)
+        elif wiki_error:
+            raise wiki_error
     if not any(e is None or e["end_date"] >= today for e in official.values()):
         notes.append(f"{key}: {missing_years[-1] if missing_years else now.year} calendar not published yet")
     second = None
@@ -84,10 +97,28 @@ def read_series(key: str, state: dict, now: datetime, full: bool) -> tuple[dict,
             notes.append(f"{key}: second source unavailable ({err})")
     if full and key in sources.FIA:
         notes += fia_check(key, now, official, stored)
-    return official, second, read_others(key, official, stored, now, notes), notes
+    return official, second, checks, notes
 
 
-def read_others(key: str, official: dict, stored: dict, now: datetime, notes: list[str]) -> dict[str, list[dict]]:
+def stored_base(stored: dict, year: int, today: str) -> dict:
+    """Stored events of a season as a source would list them, without borrowed times."""
+    base = {}
+    for slug, event in stored.items():
+        if event["start_date"][:4] != str(year) or event["end_date"] < today:
+            continue
+        row = {k: copy.deepcopy(event[k]) for k in (*engine.PUBLIC_FIELDS, "tz")}
+        row["origin"] = event.get("origin", "wikipedia")
+        if event.get("provisional"):
+            row["sessions"] = {}
+        if event.get("auto_round"):
+            row["round"] = None
+        base[slug] = row
+    return base
+
+
+def read_others(
+    key: str, official: dict, stored: dict, now: datetime, years: list[int], notes: list[str],
+) -> dict[str, list[dict]]:
     """The unofficial calendars that cover a series. One that is down is left out."""
     today = now.date()
     ahead = sorted(
@@ -109,9 +140,17 @@ def read_others(key: str, official: dict, stored: dict, now: datetime, notes: li
     ):
         if key not in covered:
             continue
+        known = {int(e["start_date"][:4]) for e in ahead}
+        wanted_years = known | set(years) if key in others.NO_OFFICIAL else known
+        items: list[dict] = []
         try:
-            years = sorted({int(e["start_date"][:4]) for e in ahead})
-            found[source] = [item for year in years for item in read(year)]
+            for year in sorted(wanted_years):
+                try:
+                    items += read(year)
+                except SourceError:
+                    if year in known:
+                        raise  # otherwise simply not there yet
+            found[source] = items
         except (SourceError, ValueError, KeyError, TypeError) as err:
             notes.append(f"{key}: {source} unavailable ({err})")
     return {source: items for source, items in found.items() if items}

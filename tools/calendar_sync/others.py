@@ -12,7 +12,7 @@ import unicodedata
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from .common import UTC, SourceError, fetch, iso, parse_iso, venue
+from .common import UTC, SourceError, fetch, flag, iso, parse_iso, venue
 
 ESPN = {"f1": "f1", "indycar": "irl", "nascar": "nascar-premier"}
 MSC = {
@@ -25,6 +25,8 @@ ORDER = ("motorsportscalendar", "espn")
 MSC_HOST = "https://motorsportscalendar.com"
 # It reads these series' local times as Paris time, so they check, but never fill.
 PARIS_CLOCK = ("wec", "elms")
+# No official source can be read: motorsportscalendar.com leads, Wikipedia adds what it lacks.
+NO_OFFICIAL = ("wrc", "imsa")
 CHECK_DAYS = 14   # further out, times are often last year's
 FILL_DAYS = 60
 TOLERANCE = timedelta(minutes=10)  # broadcast start against green flag
@@ -108,7 +110,7 @@ def parse_msc_season(raw: str, year: int) -> list[dict]:
             raise SourceError(f"motorsportscalendar: date not recognised ({err})") from err
         items.append({
             "name": row["title"], "days": [day, day], "race": None, "sessions": {},
-            "url": row["href"], "read": False,
+            "url": row["href"], "read": False, "circuit": row.get("circuit") or "",
         })
     if not items:
         raise SourceError(f"motorsportscalendar: no {year} events listed")
@@ -216,6 +218,64 @@ def judge(series: str, event: dict, others: dict[str, list[dict]], today: date) 
     return ("to_check", "; ".join(against)) if against else (None, "")
 
 
+# --- Series without an official source ------------------------------------------------
+
+def _same_weekday(day: str, wanted: int) -> date:
+    """The first date from `day` on that falls on a weekday."""
+    first = date.fromisoformat(day)
+    return first + timedelta(days=(wanted - first.weekday()) % 7)
+
+
+def _new_event(series: str, item: dict, number: int | None) -> dict:
+    """An event known from motorsportscalendar.com alone. It gives the first day only."""
+    if series == "wrc":  # Thursday to Sunday
+        first = _same_weekday(item["days"][0], 3)
+        last, country = first + timedelta(days=3), flag(item["circuit"])
+    else:
+        first = date.fromisoformat(item["days"][0])
+        last = _same_weekday(item["days"][0], 6)
+        country = "🇨🇦" if "Canadian" in item["circuit"] else "🇺🇸"
+    name = item["name"].removeprefix("WRC ")
+    return {
+        "round": number, "name": name, "track": name if series == "wrc" else item["circuit"],
+        "location": item["circuit"], "flag": country,
+        "start_date": first.isoformat(), "end_date": last.isoformat(), "sessions": {},
+        "tz": None if series == "wrc" else "America/New_York", "origin": "motorsportscalendar",
+    }
+
+
+def lead(series: str, events: dict, items: list[dict], today: date, log: list[str]) -> None:
+    """Make Wikipedia's list (or the stored one) follow motorsportscalendar.com."""
+    used = []
+    listed = {e["start_date"][:4] for e in events.values() if e}
+    for event in events.values():
+        if not event or event["end_date"] < today.isoformat():
+            continue
+        item = find(event, items)
+        if item is None:
+            continue
+        used.append(item["url"])
+        if _gap(event, item) <= 4 and item["days"][0] <= event["end_date"]:
+            continue
+        first, last = (date.fromisoformat(event[f]) for f in ("start_date", "end_date"))
+        moved = _same_weekday(item["days"][0], first.weekday())
+        log.append(f"{series} {event['name']}: {moved} from motorsportscalendar, not {first}")
+        event.update(start_date=moved.isoformat(), end_date=(moved + (last - first)).isoformat(), sessions={})
+    rounds: dict[str, int] = {}
+    for item in sorted(items, key=lambda i: i["days"][0]):
+        if re.search(r"\b(roar|test|prologue)\b", item["name"].lower()):
+            continue
+        year = item["days"][0][:4]
+        rounds[year] = rounds.get(year, 0) + 1
+        if item["url"] in used or item["days"][1] < today.isoformat():
+            continue
+        if year in listed:  # a race Wikipedia does not have
+            last = max(e["round"] or 0 for e in events.values() if e and e["start_date"][:4] == year)
+            events[f"{year}-extra-{item['url'].rsplit('/', 1)[-1]}"] = _new_event(series, item, last + 1)
+        else:  # the same keys as Wikipedia's rounds, so that these can take over
+            events[f"{year}-round{rounds[year]}"] = _new_event(series, item, rounds[year])
+
+
 # --- Filling gaps ------------------------------------------------------------------
 
 def _zone(series: str, event: dict) -> str | None:
@@ -237,6 +297,21 @@ def _rally(item: dict, zone: ZoneInfo) -> dict[str, dict]:
         sessions[f"day{number}"] = {"start": start, "end": None}
     sessions["power_stage"] = {"start": item["stages"][-1], "end": None}
     return sessions
+
+
+def choose(offers: list[tuple[str, dict]]) -> tuple[str, dict]:
+    """The most trusted offer, unless at least two others agree with each other against it."""
+    def same(a: dict, b: dict) -> bool:
+        ours, theirs = main_race(a), main_race(b)
+        if not ours or not theirs:
+            return a["start_date"] == b["start_date"] and a["end_date"] == b["end_date"]
+        return abs(parse_iso(ours) - parse_iso(theirs)) <= TOLERANCE
+
+    def backers(offer: tuple[str, dict]) -> int:
+        return sum(same(offer[1], other) for _, other in offers)
+
+    best = max(offers, key=backers)  # the first of equals, so the order of trust decides a tie
+    return best if backers(best) >= 2 else offers[0]
 
 
 def stand_in(series: str, event: dict, items: list[dict], today: date) -> dict | None:
@@ -261,7 +336,7 @@ def stand_in(series: str, event: dict, items: list[dict], today: date) -> dict |
             return None
         # An official date names the race day; a time on another day is another race's.
         race_day = parse_iso(item["race"]).astimezone(zone).date().isoformat()
-        if event.get("origin") != "wikipedia" and race_day != event["end_date"]:
+        if not event.get("origin") and race_day != event["end_date"]:
             return None
     else:
         sessions = {}
@@ -271,7 +346,7 @@ def stand_in(series: str, event: dict, items: list[dict], today: date) -> dict |
     first, last = event["start_date"], event["end_date"]
     if first <= days[-1] <= last:
         first = min(first, days[0])
-    elif event.get("origin") == "wikipedia":  # the least trusted source gives way
+    elif event.get("origin"):  # not official: the timetable knows better
         length = date.fromisoformat(last) - date.fromisoformat(first) if series == "imsa" else timedelta(0)
         first, last = days[0], (date.fromisoformat(days[-1]) + length).isoformat()
     else:

@@ -82,6 +82,8 @@ FLAGS = {
     "Saudi Arabia": "🇸🇦", "Singapore": "🇸🇬", "Spain": "🇪🇸", "Turkey": "🇹🇷",
     "Türkiye": "🇹🇷", "UAE": "🇦🇪", "United Arab Emirates": "🇦🇪",
     "United Kingdom": "🇬🇧", "UK": "🇬🇧", "USA": "🇺🇸", "United States": "🇺🇸",
+    "Chile": "🇨🇱", "Croatia": "🇭🇷", "Estonia": "🇪🇪", "Finland": "🇫🇮", "Greece": "🇬🇷",
+    "Kenya": "🇰🇪", "Paraguay": "🇵🇾", "Sweden": "🇸🇪",
     "Las Vegas": "🇺🇸", "Miami": "🇺🇸",  # as formula1.com names them
 }
 

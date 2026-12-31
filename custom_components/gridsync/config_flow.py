@@ -110,6 +110,8 @@ class GridSyncOptionsFlow(config_entries.OptionsFlow):
         current_series = self.config_entry.options.get(
             CONF_SERIES, self.config_entry.data.get(CONF_SERIES, []),
         )
+        # A series that is no longer offered must not come back as a ticked default.
+        current_series = [s for s in current_series if s in AVAILABLE_SERIES]
         current_days = self.config_entry.options.get(
             CONF_DAYS_FILTER, self.config_entry.data.get(CONF_DAYS_FILTER, 0),
         )
