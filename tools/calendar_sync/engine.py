@@ -6,7 +6,8 @@
      "heartbeat": day}
 
 An event in the state may also carry `pending` (a different version seen once),
-`missing` (days it was absent from the official list) and `unconfirmed`.
+`missing` (days it was absent from the official list), `status` and `provisional`
+(the unofficial source its times come from).
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ import re
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from . import others as unofficial
 from .common import parse_iso
 
 EVENTS_PUBLISHED = 3
@@ -25,7 +27,7 @@ PUBLIC_FIELDS = (
     "round", "name", "track", "location", "flag", "start_date", "end_date", "sessions",
 )
 SUPPORT_SERIES = ("f2", "f3")  # race only on F1 weekends
-MAIN_RACES = ("race", "feature_race")
+MAIN_RACES = unofficial.MAIN_RACES
 
 
 def check_event(event: dict) -> list[str]:
@@ -82,10 +84,7 @@ def _only_adds(old: dict, new: dict) -> bool:
     )
 
 
-def _race(event: dict) -> str | None:
-    return next(
-        (event["sessions"][k]["start"] for k in MAIN_RACES if k in event["sessions"]), None
-    )
+_race = unofficial.main_race
 
 
 def second_agrees(event: dict, second: set | None) -> bool | None:
@@ -142,10 +141,32 @@ def hold_off_f1(key: str, official: dict, stored: dict, f1: dict, today: date, l
             log.append(f"{key} {event['name']}: {event['start_date']} is not an F1 weekend, please check")
 
 
+def fill_gap(key: str, event: dict, old: dict | None, others: dict[str, list[dict]], today: date) -> None:
+    """Give an event without official times those of another source, marked provisional.
+
+    When that source is down, times taken from it earlier stay.
+    """
+    if event["sessions"]:
+        return
+    held = (old or {}).get("provisional")
+    for source in unofficial.ORDER:
+        if source in others:
+            found = unofficial.stand_in(key, event, others[source], today)
+        elif source == held and old["start_date"] <= event["end_date"] and old["end_date"] >= event["start_date"]:
+            found = {k: old[k] for k in ("sessions", "start_date", "end_date", "tz")}
+        else:
+            found = None
+        if found and not check_event({**event, **found}):
+            event.update(found, provisional=source)
+            return
+
+
 def merge_series(
     key: str, state: dict, official: dict, second: set | None, now: datetime, log: list[str],
+    others: dict[str, list[dict]] | None = None,
 ) -> None:
     """Fold a successful read of the official source into the state."""
+    others = others or {}
     stored: dict = state.setdefault("events", {})
     today = now.date()
     listed = set(official)
@@ -175,31 +196,46 @@ def merge_series(
         event["auto_round"] = event["round"] is None
         if event["auto_round"]:
             event["round"] = old["round"] if old else 0
+        past = event["end_date"] < today.isoformat()
+        if not past:
+            fill_gap(key, event, old, others, today)
         problems = check_event(event)
         if problems:
             log.append(f"{label}: not accepted ({'; '.join(problems)})")
             continue
         soon = event["start_date"] <= (today + timedelta(days=SECOND_SOURCE_DAYS)).isoformat()
-        agrees = second_agrees(event, second) if soon and event["end_date"] >= today.isoformat() else None
-        event["unconfirmed"] = agrees is not True and bool(event["sessions"])
+        agrees = second_agrees(event, second) if soon and not past else None
+        verdict, why = (None, "") if past else unofficial.judge(key, event, others, today)
+        if agrees and verdict != "confirmed":
+            verdict, why = "confirmed", ""
+        elif agrees is False and verdict is None:
+            verdict, why = "to_check", "lightsouts has another race time"
+        agrees = soon and verdict == "confirmed"
+        event["status"] = verdict
+        event["why"] = why
         if old is None:
             stored[slug] = event
             log.append(f"{label}: added")
         elif _core(old) == _core(event):
             old.pop("pending", None)
-            old["unconfirmed"] = event["unconfirmed"]
-            old["tz"] = event["tz"]
+            for field in ("status", "why", "tz", "provisional"):
+                old.pop(field, None)
+                if field in event:
+                    old[field] = event[field]
         elif (
             _only_adds(old, event)
+            or (old.get("provisional") and event["sessions"] and not event.get("provisional"))
             or (agrees and _race(event) != _race(old))
             or _confirmed(old, _core(event), now)
         ):
             log.append(f"{label}: {describe(old, event)}")
+            if old.get("alerted"):
+                event["alerted"] = old["alerted"]
             stored[slug] = event
         else:
             log.append(f"{label}: change seen, waiting for a second look ({describe(old, event)})")
-        if agrees is False:
-            log.append(f"{label}: second source has another race time")
+        if verdict == "to_check":
+            log.append(f"{label}: TO CHECK, {why}")
 
     for slug in [s for s in stored if s not in listed]:
         event = stored[slug]
@@ -218,6 +254,22 @@ def merge_series(
     for slug in [s for s, e in stored.items() if e["end_date"] < f"{today.year}-01-01"]:
         del stored[slug]
     number_rounds(stored)
+
+
+def new_alerts(key: str, events: dict, now: datetime, log: list[str]) -> bool:
+    """Whether a race of the next two weeks is newly in doubt, on two reads hours apart."""
+    alert = False
+    limit = (now.date() + timedelta(days=SECOND_SOURCE_DAYS)).isoformat()
+    for event in events.values():
+        near = now.date().isoformat() <= event["end_date"] and event["start_date"] <= limit
+        if event.get("status") != "to_check" or not near:
+            event.pop("alerted", None)
+            continue
+        seen = event.setdefault("alerted", {"since": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "sent": False})
+        if not seen["sent"] and now - parse_iso(seen["since"]) >= CONFIRM_AFTER:
+            seen["sent"] = alert = True
+            log.append(f"ALERT {key} {event['name']}: {event['why']}")
+    return alert
 
 
 def _confirmed(old: dict, value, now: datetime) -> bool:
@@ -280,6 +332,10 @@ def upcoming(events: dict, today: date) -> list[dict]:
     result = []
     for event in rows[:EVENTS_PUBLISHED]:
         row = _core(event)
+        status = "to_check" if event.get("status") == "to_check" else (
+            "provisional" if event.get("provisional") else event.get("status"))
+        if status:
+            row["status"] = status
         row["sessions"] = dict(sorted(row["sessions"].items(), key=lambda kv: kv[1]["start"]))
         result.append(row)
     return result

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "custom_components" / "gridsync")]
 
 import update_calendar as uc  # noqa: E402
-from calendar_sync import engine, sources  # noqa: E402
+from calendar_sync import engine, others, sources  # noqa: E402
 from calendar_sync.common import NotPublished, SourceError  # noqa: E402
 
 NOW = datetime(2027, 4, 1, 6, tzinfo=timezone.utc)
@@ -242,6 +242,102 @@ class Engine(unittest.TestCase):
             self.assertEqual(self.state["events"]["a"]["sessions"]["race"]["start"], "2027-04-11T11:00:00Z")
 
 
+def item(day="2027-04-11", race=None, name="Imola", **extra):
+    return {"name": name, "days": [day, day], "race": race, "sessions": {}, "url": "", "read": False, **extra}
+
+
+class Others(unittest.TestCase):
+    """ESPN and motorsportscalendar.com: they check, and fill in only where nothing is official."""
+
+    def judge(self, items, key="wec", today=NOW, **kw):
+        return others.judge(key, event(**kw), {"espn": items}, today.date())[0]
+
+    def test_verdicts(self):
+        self.assertEqual(self.judge([item(race="2027-04-11T11:05:00Z")]), "confirmed")
+        self.assertEqual(self.judge([item(race="2027-04-11T15:00:00Z")]), "to_check")
+        self.assertEqual(self.judge([item("2027-05-30")]), "to_check")
+        self.assertIsNone(self.judge([item()]))
+        self.assertIsNone(self.judge([item(race="2027-04-11T15:00:00Z")], today=NOW - timedelta(days=60)))
+
+    def test_one_backer_outweighs_one_objection(self):
+        late, here = [item("2027-04-25")], [item()]
+        for backers, expected in ((here, None), ([item(race="2027-04-11T11:00:00Z")], "confirmed")):
+            got = others.judge("indycar", event(), {"espn": late, "motorsportscalendar": backers}, NOW.date())
+            self.assertEqual(got[0], expected)
+
+    def test_known_paris_clock_mistake_still_counts_as_agreement(self):
+        fuji = event("2027-04-09", "2027-04-11", "2027-04-11T02:00:00Z")
+        fuji["tz"] = "Asia/Tokyo"
+        same_clock = {"motorsportscalendar": [item(race="2027-04-11T09:00:00Z")]}
+        self.assertEqual(others.judge("wec", fuji, same_clock, NOW.date())[0], "confirmed")
+        self.assertEqual(others.judge("f1", fuji, same_clock, NOW.date())[0], "to_check")
+
+    def test_espn_midnight_is_not_a_time(self):
+        def row(when):
+            return {"name": "Race", "competitions": [{"date": when}]}
+        got = others.parse_espn(json.dumps({"events": [row("2027-07-18T04:00Z"), row("2027-11-21T04:30Z")]}))
+        self.assertEqual((got[0]["race"], got[0]["days"]), (None, ["2027-07-18", "2027-07-18"]))
+        self.assertEqual((got[1]["race"], got[1]["days"][0]), ("2027-11-21T04:30:00Z", "2027-11-20"))
+
+    def test_fills_only_a_gap_and_official_replaces_it(self):
+        sources_ = {"espn": [item(race="2027-04-11T11:00:00Z")]}
+
+        def go(state, race, checks, hours=0):
+            log = []
+            new = {"a": {**event(race=race), "tz": "America/New_York"}}
+            engine.merge_series("nascar", state, new, None, NOW + timedelta(hours=hours), log, checks)
+            return state["events"]["a"]
+        sources_["espn"][0]["race"] = "2027-04-11T18:00:00Z"
+        state = {}
+        got = go(state, None, sources_)
+        self.assertEqual((got["sessions"]["race"]["start"], got["provisional"]), ("2027-04-11T18:00:00Z", "espn"))
+        self.assertEqual(engine.upcoming(state["events"], NOW.date())[0]["status"], "provisional")
+        self.assertIn("race", go(state, None, {}, 6)["sessions"])  # the source is down
+        got = go(state, "2027-04-11T19:00:00Z", sources_, 7)  # official: used at once
+        self.assertEqual((got["sessions"]["race"]["start"], got.get("provisional")), ("2027-04-11T19:00:00Z", None))
+        self.assertEqual(got["status"], "to_check")
+
+    def test_order_of_the_stand_ins(self):
+        first, second = ([item(race=f"2027-04-11T{h}:00:00Z")] for h in (18, 19))
+        old = None
+        for checks, source, hour in (
+            ({"espn": second}, "espn", 19),
+            ({"espn": second, "motorsportscalendar": first}, "motorsportscalendar", 18),
+            ({"espn": second}, "motorsportscalendar", 18),  # the first is down: its time stays
+        ):
+            new = {**event(race=None), "tz": "America/New_York"}
+            engine.fill_gap("nascar", new, old, checks, NOW.date())
+            self.assertEqual((new["provisional"], new["sessions"]["race"]["start"][11:13]), (source, str(hour)))
+            old = new
+
+    def test_no_stand_in_at_an_unlikely_hour_or_for_wec(self):
+        early = [item(race="2027-04-11T11:00:00Z")]
+        plain = {**event(race=None), "tz": "America/New_York"}
+        self.assertIsNone(others.stand_in("nascar", plain, early, NOW.date()))
+        self.assertIsNone(others.stand_in("wec", event(race=None), early, NOW.date()))
+        friday = [item("2027-04-09", race="2027-04-09T23:00:00Z")]  # a support race that day
+        self.assertIsNone(others.stand_in("nascar", plain, friday, NOW.date()))
+
+    def test_rally_days(self):
+        stages = [f"2027-04-{d:02}T{h:02}:00:00Z" for d, h in
+                  ((8, 17), (9, 7), (9, 9), (9, 12), (10, 7), (10, 9), (11, 7), (11, 11))]
+        rally = {**event("2027-04-08", "2027-04-11", None), "flag": "🇮🇹"}
+        got = others.stand_in("wrc", rally, [item("2027-04-08", stages=stages)], NOW.date())["sessions"]
+        self.assertEqual(
+            {k: v["start"][8:13] for k, v in got.items()},
+            {"day1": "08T17", "day2": "09T07", "day3": "10T07", "power_stage": "11T11"})
+        self.assertIsNone(others.stand_in("wrc", rally, [item("2027-04-08", stages=stages[:5])], NOW.date()))
+
+    def test_alert_is_sent_once_after_a_second_look(self):
+        state, wrong = {}, {"espn": [item(race="2027-04-11T15:00:00Z")]}
+        sent = []
+        for hours in (0, 1, 6, 12):
+            now = NOW + timedelta(hours=hours)
+            engine.merge_series("f1", state, {"a": event()}, None, now, [], wrong)
+            sent.append(engine.new_alerts("f1", state["events"], now, []))
+        self.assertEqual(sent, [False, False, True, False])
+
+
 class Run(unittest.TestCase):
     def schedule(self):
         return {"version": "2027.4.1.1", "last_updated": "2027-04-01T00:00:00Z", "series": {
@@ -253,6 +349,7 @@ class Run(unittest.TestCase):
         table = {k: readers.get(k, missing) for k in sources.READERS}
         with mock.patch.object(sources, "READERS", table), \
                 mock.patch.object(sources, "read_second", lambda key: None), \
+                mock.patch.object(uc, "read_others", lambda *a: {}), \
                 mock.patch.object(sources, "read_fia", side_effect=NotPublished("none")):
             return uc.run(schedule or self.schedule(), state, now, True)
 
@@ -271,6 +368,15 @@ class Run(unittest.TestCase):
             later, _, alarm = self.run_with(state, {"wec": down}, NOW + timedelta(days=day), first)
             self.assertEqual(later, first)
             self.assertEqual(alarm, expected)
+
+    def test_unreadable_next_season_does_not_stop_this_one(self):
+        def read(key, year, only=None):
+            if year == 2028:
+                raise SourceError("HTTP 403")
+            return {"a": event("2027-10-09", "2027-10-10", None)}
+        new, log, alarm = self.run_with({}, {"wec": read}, datetime(2027, 9, 14, tzinfo=timezone.utc))
+        self.assertEqual(len(new["series"]["wec"]["events"]), 1)
+        self.assertFalse(alarm or any("could not be read" in line for line in log))
 
     def test_past_race_rolls_off_and_three_remain(self):
         rows = {str(n): event(f"2027-04-{d:02}", f"2027-04-{d:02}", None, f"R{n}") for n, d in enumerate((2, 9, 16, 23, 30), 1)}

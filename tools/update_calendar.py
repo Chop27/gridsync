@@ -5,7 +5,8 @@ Usage: python tools/update_calendar.py [--full] [--dry-run]
 Default: re-reads the next three events of each series. --full re-reads the season.
 Nothing is written unless the integration's own validator accepts the result; a series
 that fails keeps its previous data. Exits 1 when a series has been failing for three
-days, so that GitHub sends a mail; the calendar is still written in that case.
+days, or once when another source contradicts a race of the next two weeks, so that
+GitHub sends a mail; the calendar is still written in that case.
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = ROOT / "custom_components" / "gridsync"
 sys.path[:0] = [str(ROOT / "tools"), str(PACKAGE)]
 
-from calendar_sync import engine, sources  # noqa: E402
+from calendar_sync import engine, others, sources  # noqa: E402
 from calendar_sync.common import NotPublished, SourceError  # noqa: E402
 from const import SERIES  # noqa: E402,F401
 from schedule_validation import validate_schedule  # noqa: E402
@@ -33,8 +34,8 @@ ALARM_DAYS = 3
 HEARTBEAT_DAYS = 30
 
 
-def read_series(key: str, state: dict, now: datetime, full: bool) -> tuple[dict, set | None, list[str]]:
-    """Read one series from its official source, plus the second source."""
+def read_series(key: str, state: dict, now: datetime, full: bool) -> tuple[dict, set | None, dict, list[str]]:
+    """Read one series from its official source, plus the sources that check it."""
     stored = state.get("events", {})
     today = now.date().isoformat()
     ahead = sorted((e["start_date"], s) for s, e in stored.items() if e["end_date"] >= today)
@@ -52,6 +53,12 @@ def read_series(key: str, state: dict, now: datetime, full: bool) -> tuple[dict,
         except NotPublished as err:
             if has_events:
                 raise SourceError(f"{year} calendar disappeared: {err}") from err
+            missing_years.append(year)
+        except SourceError as err:
+            # Before a site opens next season it answers in many ways. This season goes on.
+            if year == now.year or has_events:
+                raise
+            notes.append(f"{key}: {year} not readable yet ({err})")
             missing_years.append(year)
     # A race never seen before is always read, whatever the scope.
     unread = [s for s, e in official.items() if e is None and s not in stored]
@@ -77,7 +84,37 @@ def read_series(key: str, state: dict, now: datetime, full: bool) -> tuple[dict,
             notes.append(f"{key}: second source unavailable ({err})")
     if full and key in sources.FIA:
         notes += fia_check(key, now, official, stored)
-    return official, second, notes
+    return official, second, read_others(key, official, stored, now, notes), notes
+
+
+def read_others(key: str, official: dict, stored: dict, now: datetime, notes: list[str]) -> dict[str, list[dict]]:
+    """The unofficial calendars that cover a series. One that is down is left out."""
+    today = now.date()
+    ahead = sorted(
+        (e for e in ((v or stored.get(s)) for s, v in official.items()) if e and e["end_date"] >= today.isoformat()),
+        key=lambda e: e["start_date"],
+    )
+    soon = (today + timedelta(days=others.CHECK_DAYS)).isoformat()
+    later = (today + timedelta(days=others.FILL_DAYS)).isoformat()
+    wanted = [
+        e for e in ahead[: engine.EVENTS_PUBLISHED + 1]
+        if e["start_date"] <= soon
+        or (e["start_date"] <= later and (not e["sessions"] or e.get("provisional")))
+    ]
+    found: dict[str, list[dict]] = {}
+    for source, covered, read in (
+        ("motorsportscalendar", others.MSC,
+         lambda y: others.read_msc(key, y, [e for e in wanted if e["start_date"][:4] == str(y)])),
+        ("espn", others.ESPN, lambda y: others.read_espn(key, y)),
+    ):
+        if key not in covered:
+            continue
+        try:
+            years = sorted({int(e["start_date"][:4]) for e in ahead})
+            found[source] = [item for year in years for item in read(year)]
+        except (SourceError, ValueError, KeyError, TypeError) as err:
+            notes.append(f"{key}: {source} unavailable ({err})")
+    return {source: items for source, items in found.items() if items}
 
 
 def fia_check(key: str, now: datetime, official: dict, stored: dict) -> list[str]:
@@ -147,14 +184,14 @@ def run(schedule: dict, state: dict, now: datetime, full: bool) -> tuple[dict, l
     for key, data, error in results:
         entry = state["series"][key]
         if data:
-            official, second, notes = data
+            official, second, checks, notes = data
             log += notes
             snapshot = copy.deepcopy(entry)
             try:
                 if key in engine.SUPPORT_SERIES:  # F1 comes first in READERS
                     f1 = state["series"]["f1"]["events"]
                     engine.hold_off_f1(key, official, entry["events"], f1, today, log)
-                engine.merge_series(key, entry, official, second, now, log)
+                engine.merge_series(key, entry, official, second, now, log, checks)
                 entry["failing_since"] = None
             except Exception as err:  # noqa: BLE001
                 state["series"][key] = entry = snapshot
@@ -164,6 +201,7 @@ def run(schedule: dict, state: dict, now: datetime, full: bool) -> tuple[dict, l
             log.append(f"{key}: could not be read, old data kept ({error})")
             since = datetime.fromisoformat(entry["failing_since"]).date()
             alarm |= (today - since).days >= ALARM_DAYS
+        alarm |= engine.new_alerts(key, state["series"][key]["events"], now, log)
     engine.cross_check(state, log)
     # GitHub stops schedules in repositories with no commits for 60 days.
     beat = state.get("heartbeat")

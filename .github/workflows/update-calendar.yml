@@ -45,6 +45,6 @@ jobs:
           git commit -m "Update race calendars"
           git pull --rebase
           git push
-      - name: Raise an alarm if a series has been unreadable for days
+      - name: Raise an alarm if a series is unreadable for days or a race is in doubt
         if: steps.read.outcome == 'failure'
         run: exit 1

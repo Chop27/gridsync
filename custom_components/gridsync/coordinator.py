@@ -387,6 +387,7 @@ class GridSyncCoordinator(DataUpdateCoordinator):
                     "round": event["round"],
                     "start_date": start_date_str,
                     "end_date": end_date_str,
+                    "calendar_status": event.get("status"),
                     "sessions": event.get("sessions", {}),
                     "days_until": days_until,
                     "next_session": next_session_name,

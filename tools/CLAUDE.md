@@ -9,7 +9,16 @@
 > because the validator requires all 16 series. Do not edit the JSON of an automated series by
 > hand: the next run overwrites it. Fix the reader in `tools/calendar_sync/sources.py` instead,
 > and run `python -m unittest discover -s tools/tests`. `tools/calendar_state.json` holds the
-> whole season between runs. The manual process below is kept for reference.
+> whole season between runs.
+>
+> Order of trust: the official site always wins, then motorsportscalendar.com, motorsport.com (not
+> read: it refuses scripts), ESPN, and Wikipedia last. motorsportscalendar.com and ESPN
+> (`tools/calendar_sync/others.py`) check dates and race times, and stand in only where the official
+> source has no times. Each published event may carry `status`: `confirmed`
+> (another source agrees), `provisional` (times from an unofficial source), `to_check` (contradicted
+> and nobody agrees), or nothing. A race of the next two weeks that is newly `to_check` fails the run
+> once, which makes GitHub send a mail. WEC and ELMS times are never taken from
+> motorsportscalendar.com: it reads their local times as Paris time. The manual process below is kept for reference.
 
 This is the single source of truth for the schedule-update *process*. There is no separate
 `update.md`; if one resurfaces in the repo, treat this file as authoritative and delete it.

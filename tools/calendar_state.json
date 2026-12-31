@@ -32,9 +32,11 @@
               "end": null
             }
           },
-          "tz": "Australia/Melbourne",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Australia/Melbourne"
         },
         "china": {
           "round": 5,
@@ -66,9 +68,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Shanghai",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Shanghai"
         },
         "japan": {
           "round": 4,
@@ -100,9 +104,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Tokyo",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Tokyo"
         },
         "miami": {
           "round": 6,
@@ -134,9 +140,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "canada": {
           "round": 7,
@@ -168,9 +176,11 @@
               "end": null
             }
           },
-          "tz": "America/Toronto",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Toronto"
         },
         "monaco": {
           "round": 8,
@@ -202,9 +212,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Monaco",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Monaco"
         },
         "barcelona-catalunya": {
           "round": 7,
@@ -236,9 +248,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "austria": {
           "round": 11,
@@ -270,9 +284,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Vienna",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Vienna"
         },
         "great-britain": {
           "round": 10,
@@ -304,9 +320,11 @@
               "end": null
             }
           },
-          "tz": "Europe/London",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/London"
         },
         "belgium": {
           "round": 12,
@@ -338,9 +356,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Brussels",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Brussels"
         },
         "hungary": {
           "round": 13,
@@ -372,9 +392,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Budapest",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Budapest"
         },
         "netherlands": {
           "round": 12,
@@ -406,9 +428,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Amsterdam",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Amsterdam"
         },
         "italy": {
           "round": 14,
@@ -440,9 +464,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "spain": {
           "round": 15,
@@ -474,9 +500,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "azerbaijan": {
           "round": 16,
@@ -508,9 +536,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Baku",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Baku"
         },
         "bahrain": {
           "round": 1,
@@ -542,9 +572,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Bahrain",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Bahrain"
         },
         "singapore": {
           "round": 18,
@@ -576,9 +608,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Singapore",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Singapore"
         },
         "united-states": {
           "round": 19,
@@ -610,9 +644,11 @@
               "end": null
             }
           },
-          "tz": "US/Central",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "US/Central"
         },
         "mexico": {
           "round": 20,
@@ -644,9 +680,11 @@
               "end": null
             }
           },
-          "tz": "America/Mexico_City",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Mexico_City"
         },
         "brazil": {
           "round": 21,
@@ -678,9 +716,11 @@
               "end": null
             }
           },
-          "tz": "America/Sao_Paulo",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Sao_Paulo"
         },
         "las-vegas": {
           "round": 22,
@@ -712,9 +752,11 @@
               "end": null
             }
           },
-          "tz": "America/Los_Angeles",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Los_Angeles"
         },
         "qatar": {
           "round": 23,
@@ -746,9 +788,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Qatar",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Qatar"
         },
         "united-arab-emirates": {
           "round": 24,
@@ -780,9 +824,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Dubai",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Dubai"
         },
         "saudi-arabia": {
           "round": 2,
@@ -814,9 +860,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Riyadh",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Riyadh"
         },
         "portugal": {
           "round": 9,
@@ -848,9 +896,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Lisbon",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Lisbon"
         },
         "turkey": {
           "round": 17,
@@ -882,9 +932,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Istanbul",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Istanbul"
         }
       },
       "failing_since": null
@@ -917,9 +969,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "baku": {
           "round": 12,
@@ -947,9 +1001,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Baku",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Baku"
         },
         "lusail": {
           "round": 13,
@@ -977,9 +1033,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Qatar",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Qatar"
         },
         "yas-marina": {
           "round": 14,
@@ -1007,9 +1065,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Dubai",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Dubai"
         },
         "melbourne": {
           "round": 1,
@@ -1037,9 +1097,11 @@
               "end": null
             }
           },
-          "tz": "Australia/Melbourne",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Australia/Melbourne"
         },
         "miami-gardens": {
           "round": 2,
@@ -1067,9 +1129,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "montreal": {
           "round": 3,
@@ -1097,9 +1161,11 @@
               "end": null
             }
           },
-          "tz": "America/Toronto",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Toronto"
         },
         "monte-carlo": {
           "round": 4,
@@ -1127,9 +1193,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Monaco",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Monaco"
         },
         "barcelona": {
           "round": 5,
@@ -1157,9 +1225,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "spielberg": {
           "round": 6,
@@ -1187,9 +1257,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Vienna",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Vienna"
         },
         "silverstone": {
           "round": 7,
@@ -1217,9 +1289,11 @@
               "end": null
             }
           },
-          "tz": "Europe/London",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/London"
         },
         "spa-francorchamps": {
           "round": 8,
@@ -1247,9 +1321,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Brussels",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Brussels"
         },
         "budapest": {
           "round": 9,
@@ -1277,9 +1353,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Budapest",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Budapest"
         },
         "monza": {
           "round": 10,
@@ -1307,9 +1385,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "2027-round1": {
           "round": 1,
@@ -1320,10 +1400,12 @@
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round2": {
           "round": 2,
@@ -1334,10 +1416,12 @@
           "start_date": "2027-03-19",
           "end_date": "2027-03-21",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round3": {
           "round": 3,
@@ -1348,10 +1432,12 @@
           "start_date": "2027-04-02",
           "end_date": "2027-04-04",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round4": {
           "round": 4,
@@ -1362,10 +1448,12 @@
           "start_date": "2027-05-21",
           "end_date": "2027-05-23",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round5": {
           "round": 5,
@@ -1376,10 +1464,12 @@
           "start_date": "2027-06-04",
           "end_date": "2027-06-06",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round6": {
           "round": 6,
@@ -1390,10 +1480,12 @@
           "start_date": "2027-07-02",
           "end_date": "2027-07-04",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round7": {
           "round": 7,
@@ -1404,10 +1496,12 @@
           "start_date": "2027-07-09",
           "end_date": "2027-07-11",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round8": {
           "round": 8,
@@ -1418,10 +1512,12 @@
           "start_date": "2027-09-03",
           "end_date": "2027-09-05",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round9": {
           "round": 9,
@@ -1432,10 +1528,12 @@
           "start_date": "2027-09-10",
           "end_date": "2027-09-12",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round10": {
           "round": 10,
@@ -1446,10 +1544,12 @@
           "start_date": "2027-09-24",
           "end_date": "2027-09-26",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round11": {
           "round": 11,
@@ -1460,10 +1560,12 @@
           "start_date": "2027-10-01",
           "end_date": "2027-10-03",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round12": {
           "round": 12,
@@ -1474,10 +1576,12 @@
           "start_date": "2027-10-29",
           "end_date": "2027-10-31",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round13": {
           "round": 13,
@@ -1488,10 +1592,12 @@
           "start_date": "2027-12-03",
           "end_date": "2027-12-05",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round14": {
           "round": 14,
@@ -1502,10 +1608,12 @@
           "start_date": "2027-12-10",
           "end_date": "2027-12-12",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         }
       },
       "failing_since": null
@@ -1538,9 +1646,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Brussels",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Brussels"
         },
         "budapest": {
           "round": 7,
@@ -1568,9 +1678,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Budapest",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Budapest"
         },
         "monza": {
           "round": 8,
@@ -1598,9 +1710,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "madrid": {
           "round": 9,
@@ -1628,9 +1742,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "melbourne": {
           "round": 1,
@@ -1658,9 +1774,11 @@
               "end": null
             }
           },
-          "tz": "Australia/Melbourne",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Australia/Melbourne"
         },
         "monte-carlo": {
           "round": 2,
@@ -1688,9 +1806,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Monaco",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Monaco"
         },
         "barcelona": {
           "round": 3,
@@ -1718,9 +1838,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "spielberg": {
           "round": 4,
@@ -1748,9 +1870,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Vienna",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Vienna"
         },
         "silverstone": {
           "round": 5,
@@ -1778,9 +1902,11 @@
               "end": null
             }
           },
-          "tz": "Europe/London",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/London"
         },
         "2027-round1": {
           "round": 1,
@@ -1791,10 +1917,12 @@
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round2": {
           "round": 2,
@@ -1805,10 +1933,12 @@
           "start_date": "2027-03-19",
           "end_date": "2027-03-21",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round3": {
           "round": 3,
@@ -1819,10 +1949,12 @@
           "start_date": "2027-04-02",
           "end_date": "2027-04-04",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round4": {
           "round": 4,
@@ -1833,10 +1965,12 @@
           "start_date": "2027-05-21",
           "end_date": "2027-05-23",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round5": {
           "round": 5,
@@ -1847,10 +1981,12 @@
           "start_date": "2027-06-04",
           "end_date": "2027-06-06",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round6": {
           "round": 6,
@@ -1861,10 +1997,12 @@
           "start_date": "2027-07-02",
           "end_date": "2027-07-04",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round7": {
           "round": 7,
@@ -1875,10 +2013,12 @@
           "start_date": "2027-07-09",
           "end_date": "2027-07-11",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round8": {
           "round": 8,
@@ -1889,10 +2029,12 @@
           "start_date": "2027-09-03",
           "end_date": "2027-09-05",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round9": {
           "round": 9,
@@ -1903,10 +2045,12 @@
           "start_date": "2027-09-10",
           "end_date": "2027-09-12",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round10": {
           "round": 10,
@@ -1917,10 +2061,12 @@
           "start_date": "2027-10-01",
           "end_date": "2027-10-03",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         }
       },
       "failing_since": null
@@ -1961,9 +2107,11 @@
               "end": "2026-04-19T17:00:00Z"
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "totalenergies-6-hours-of-spa-francorchamps-2026": {
           "round": 2,
@@ -1999,9 +2147,11 @@
               "end": "2026-05-09T18:00:00Z"
             }
           },
-          "tz": "Europe/Brussels",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Brussels"
         },
         "24-hours-of-le-mans-2026": {
           "round": 3,
@@ -2045,9 +2195,11 @@
               "end": "2026-06-14T14:00:00Z"
             }
           },
-          "tz": "Europe/Paris",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "rolex-6-hours-of-sao-paulo-2026": {
           "round": 4,
@@ -2083,9 +2235,11 @@
               "end": "2026-07-12T20:30:00Z"
             }
           },
-          "tz": "America/Sao_Paulo",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Sao_Paulo"
         },
         "lone-star-le-mans-2026": {
           "round": 5,
@@ -2121,9 +2275,11 @@
               "end": "2026-09-07T00:00:00Z"
             }
           },
-          "tz": "America/Chicago",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Chicago"
         },
         "6-hours-of-fuji-2026": {
           "round": 6,
@@ -2151,9 +2307,11 @@
               "end": "2026-09-27T08:00:00Z"
             }
           },
-          "tz": "Asia/Tokyo",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Tokyo"
         },
         "6-hours-of-barcelona-2026": {
           "round": 7,
@@ -2189,9 +2347,11 @@
               "end": "2026-10-18T16:00:00Z"
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "6-hours-of-monza-2026": {
           "round": 8,
@@ -2227,9 +2387,11 @@
               "end": "2026-11-08T16:00:00Z"
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "qatar-1812km-2027": {
           "round": 1,
@@ -2245,9 +2407,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Qatar",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Qatar"
         },
         "6-hours-of-imola-2027": {
           "round": 2,
@@ -2263,9 +2427,11 @@
               "end": "2027-04-11T17:00:00Z"
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "6-hours-of-silverstone-2027": {
           "round": 3,
@@ -2281,9 +2447,11 @@
               "end": "2027-04-25T17:30:00Z"
             }
           },
-          "tz": "Europe/London",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/London"
         },
         "totalenergies-6-hours-of-spa-francorchamps-2027": {
           "round": 4,
@@ -2299,9 +2467,11 @@
               "end": "2027-05-15T18:00:00Z"
             }
           },
-          "tz": "Europe/Brussels",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Brussels"
         },
         "24-hours-of-le-mans-2027": {
           "round": 5,
@@ -2317,9 +2487,11 @@
               "end": "2027-06-13T14:00:00Z"
             }
           },
-          "tz": "Europe/Paris",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "rolex-6-hours-of-sao-paulo-2027": {
           "round": 6,
@@ -2335,9 +2507,11 @@
               "end": "2027-07-11T20:30:00Z"
             }
           },
-          "tz": "America/Sao_Paulo",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Sao_Paulo"
         },
         "lone-star-le-mans-2027": {
           "round": 7,
@@ -2353,9 +2527,11 @@
               "end": "2027-09-13T00:00:00Z"
             }
           },
-          "tz": "America/Chicago",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Chicago"
         },
         "6-hours-of-fuji-2027": {
           "round": 8,
@@ -2371,9 +2547,11 @@
               "end": "2027-09-26T08:00:00Z"
             }
           },
-          "tz": "Asia/Tokyo",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Tokyo"
         },
         "bapco-energies-8-hours-of-bahrain-2027": {
           "round": 9,
@@ -2389,9 +2567,11 @@
               "end": "2027-11-06T19:00:00Z"
             }
           },
-          "tz": "Asia/Bahrain",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Bahrain"
         }
       },
       "failing_since": null
@@ -2424,9 +2604,11 @@
               "end": "2026-04-12T14:00:00Z"
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "4-hours-of-le-castellet-2026": {
           "round": 2,
@@ -2454,9 +2636,11 @@
               "end": "2026-05-03T14:00:00Z"
             }
           },
-          "tz": "Europe/Paris",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "4-hours-of-imola-2026": {
           "round": 3,
@@ -2484,9 +2668,11 @@
               "end": "2026-07-05T15:00:00Z"
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "4-hours-of-spa-francorchamps-2026": {
           "round": 4,
@@ -2514,9 +2700,11 @@
               "end": "2026-08-23T15:00:00Z"
             }
           },
-          "tz": "Europe/Brussels",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Brussels"
         },
         "goodyear-4-hours-of-silverstone-2026": {
           "round": 5,
@@ -2544,9 +2732,11 @@
               "end": "2026-09-13T15:00:00Z"
             }
           },
-          "tz": "Europe/London",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/London"
         },
         "4-hours-of-portimao-2026": {
           "round": 6,
@@ -2574,9 +2764,11 @@
               "end": "2026-10-10T17:30:00Z"
             }
           },
-          "tz": "Europe/Lisbon",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Lisbon"
         },
         "4-hours-of-barcelona-2027": {
           "round": 1,
@@ -2592,9 +2784,11 @@
               "end": "2027-03-13T15:00:00Z"
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "4-hours-of-le-castellet-2027": {
           "round": 2,
@@ -2610,9 +2804,11 @@
               "end": "2027-05-01T19:00:00Z"
             }
           },
-          "tz": "Europe/Paris",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "4-hours-of-imola-2027": {
           "round": 3,
@@ -2628,9 +2824,11 @@
               "end": "2027-07-04T16:00:00Z"
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "4-hours-of-spa-francorchamps-2027": {
           "round": 4,
@@ -2646,9 +2844,11 @@
               "end": "2027-08-22T15:00:00Z"
             }
           },
-          "tz": "Europe/Brussels",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Brussels"
         },
         "goodyear-4-hours-of-silverstone-2027": {
           "round": 5,
@@ -2664,9 +2864,11 @@
               "end": "2027-09-05T16:00:00Z"
             }
           },
-          "tz": "Europe/London",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/London"
         },
         "4-hours-of-portimao-2027": {
           "round": 6,
@@ -2682,9 +2884,11 @@
               "end": "2027-10-16T17:30:00Z"
             }
           },
-          "tz": "Europe/Lisbon",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Lisbon"
         }
       },
       "failing_since": null
@@ -2705,9 +2909,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "Phoenix": {
           "round": 2,
@@ -2723,9 +2929,11 @@
               "end": null
             }
           },
-          "tz": "America/Phoenix",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Phoenix"
         },
         "Arlington": {
           "round": 3,
@@ -2741,9 +2949,11 @@
               "end": null
             }
           },
-          "tz": "America/Chicago",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "Barber": {
           "round": 4,
@@ -2759,9 +2969,11 @@
               "end": null
             }
           },
-          "tz": "America/Chicago",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "Long-Beach": {
           "round": 5,
@@ -2777,9 +2989,11 @@
               "end": null
             }
           },
-          "tz": "America/Los_Angeles",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Los_Angeles"
         },
         "Kansas": {
           "round": 6,
@@ -2795,9 +3009,11 @@
               "end": null
             }
           },
-          "tz": "America/Chicago",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "Indianapolis": {
           "round": 7,
@@ -2813,9 +3029,11 @@
               "end": null
             }
           },
-          "tz": "America/Indiana/Indianapolis",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Indiana/Indianapolis"
         },
         "Indianapolis-500": {
           "round": 8,
@@ -2831,9 +3049,11 @@
               "end": null
             }
           },
-          "tz": "America/Indiana/Indianapolis",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Indiana/Indianapolis"
         },
         "Detroit": {
           "round": 9,
@@ -2849,9 +3069,11 @@
               "end": null
             }
           },
-          "tz": "America/Detroit",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Detroit"
         },
         "WWTR": {
           "round": 10,
@@ -2867,9 +3089,11 @@
               "end": null
             }
           },
-          "tz": "America/Chicago",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "Road-America": {
           "round": 11,
@@ -2885,9 +3109,11 @@
               "end": null
             }
           },
-          "tz": "America/Chicago",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "Mid-Ohio": {
           "round": 12,
@@ -2903,9 +3129,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "Barcelona": {
           "round": 13,
@@ -2921,9 +3149,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "Portland": {
           "round": 14,
@@ -2939,9 +3169,11 @@
               "end": null
             }
           },
-          "tz": "America/Los_Angeles",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Los_Angeles"
         },
         "Markham": {
           "round": 15,
@@ -2957,9 +3189,11 @@
               "end": null
             }
           },
-          "tz": "America/Toronto",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Toronto"
         },
         "Milwaukee-Race1": {
           "round": 16,
@@ -2975,9 +3209,11 @@
               "end": null
             }
           },
-          "tz": "America/Chicago",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "Milwaukee-Race2": {
           "round": 17,
@@ -2993,9 +3229,11 @@
               "end": null
             }
           },
-          "tz": "America/Chicago",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "Laguna-Seca": {
           "round": 18,
@@ -3011,9 +3249,11 @@
               "end": null
             }
           },
-          "tz": "America/Los_Angeles",
           "auto_round": true,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Los_Angeles"
         }
       },
       "failing_since": null
@@ -3029,9 +3269,11 @@
           "start_date": "2027-04-15",
           "end_date": "2027-04-18",
           "sessions": {},
-          "tz": "Europe/Paris",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "260": {
           "round": 2,
@@ -3042,9 +3284,11 @@
           "start_date": "2027-05-01",
           "end_date": "2027-05-02",
           "sessions": {},
-          "tz": "Europe/London",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/London"
         },
         "266": {
           "round": 3,
@@ -3055,9 +3299,11 @@
           "start_date": "2027-05-21",
           "end_date": "2027-05-23",
           "sessions": {},
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "258": {
           "round": 4,
@@ -3068,9 +3314,11 @@
           "start_date": "2027-06-24",
           "end_date": "2027-06-27",
           "sessions": {},
-          "tz": "Europe/Brussels",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Brussels"
         },
         "261": {
           "round": 5,
@@ -3081,9 +3329,11 @@
           "start_date": "2027-07-16",
           "end_date": "2027-07-18",
           "sessions": {},
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "262": {
           "round": 6,
@@ -3094,9 +3344,11 @@
           "start_date": "2027-07-30",
           "end_date": "2027-08-01",
           "sessions": {},
-          "tz": "Europe/Paris",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "263": {
           "round": 7,
@@ -3107,9 +3359,11 @@
           "start_date": "2027-08-27",
           "end_date": "2027-08-29",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "264": {
           "round": 8,
@@ -3120,9 +3374,11 @@
           "start_date": "2027-09-17",
           "end_date": "2027-09-19",
           "sessions": {},
-          "tz": "Europe/Amsterdam",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Amsterdam"
         },
         "267": {
           "round": 9,
@@ -3133,9 +3389,11 @@
           "start_date": "2027-10-01",
           "end_date": "2027-10-03",
           "sessions": {},
-          "tz": "Europe/Budapest",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Budapest"
         },
         "265": {
           "round": 10,
@@ -3146,9 +3404,11 @@
           "start_date": "2027-10-22",
           "end_date": "2027-10-24",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         }
       },
       "failing_since": null
@@ -3164,9 +3424,11 @@
           "start_date": "2027-03-20",
           "end_date": "2027-03-20",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "2027-nls2": {
           "round": 2,
@@ -3177,9 +3439,11 @@
           "start_date": "2027-04-17",
           "end_date": "2027-04-17",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "2027-nls3": {
           "round": 3,
@@ -3190,9 +3454,11 @@
           "start_date": "2027-07-03",
           "end_date": "2027-07-03",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "2027-nls4": {
           "round": 4,
@@ -3203,9 +3469,11 @@
           "start_date": "2027-08-07",
           "end_date": "2027-08-07",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "2027-nls5": {
           "round": 5,
@@ -3216,9 +3484,11 @@
           "start_date": "2027-09-11",
           "end_date": "2027-09-11",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "2027-nls6": {
           "round": 6,
@@ -3229,9 +3499,11 @@
           "start_date": "2027-09-12",
           "end_date": "2027-09-12",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "2027-nls7": {
           "round": 7,
@@ -3242,9 +3514,11 @@
           "start_date": "2027-09-25",
           "end_date": "2027-09-25",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "2027-nls8": {
           "round": 8,
@@ -3255,9 +3529,11 @@
           "start_date": "2027-10-09",
           "end_date": "2027-10-09",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         }
       },
       "failing_since": null
@@ -3282,9 +3558,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5596": {
           "round": 1,
@@ -3324,9 +3602,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5597": {
           "round": 2,
@@ -3346,9 +3626,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5598": {
           "round": 3,
@@ -3372,9 +3654,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5599": {
           "round": 4,
@@ -3398,9 +3682,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5600": {
           "round": 5,
@@ -3424,9 +3710,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5603": {
           "round": 6,
@@ -3450,9 +3738,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5602": {
           "round": 7,
@@ -3476,9 +3766,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5604": {
           "round": 8,
@@ -3502,9 +3794,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5607": {
           "round": 9,
@@ -3528,9 +3822,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5605": {
           "round": 10,
@@ -3550,9 +3846,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5606": {
           "round": 11,
@@ -3576,9 +3874,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5621": {
           "round": 12,
@@ -3602,9 +3902,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5609": {
           "round": 0,
@@ -3628,9 +3930,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5610": {
           "round": 13,
@@ -3654,9 +3958,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5612": {
           "round": 15,
@@ -3680,9 +3986,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5614": {
           "round": 16,
@@ -3706,9 +4014,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5613": {
           "round": 17,
@@ -3732,9 +4042,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5617": {
           "round": 18,
@@ -3758,9 +4070,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5616": {
           "round": 19,
@@ -3784,9 +4098,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5615": {
           "round": 20,
@@ -3806,9 +4122,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5618": {
           "round": 21,
@@ -3832,9 +4150,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5619": {
           "round": 22,
@@ -3858,9 +4178,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5620": {
           "round": 23,
@@ -3884,9 +4206,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5622": {
           "round": 24,
@@ -3910,9 +4234,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5627": {
           "round": 25,
@@ -3936,9 +4262,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5623": {
           "round": 26,
@@ -3958,9 +4286,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5624": {
           "round": 27,
@@ -3984,9 +4314,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5625": {
           "round": 28,
@@ -4010,9 +4342,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5626": {
           "round": 29,
@@ -4036,9 +4370,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5628": {
           "round": 30,
@@ -4062,9 +4398,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5630": {
           "round": 31,
@@ -4088,9 +4426,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5629": {
           "round": 32,
@@ -4114,9 +4454,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5633": {
           "round": 33,
@@ -4140,9 +4482,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5631": {
           "round": 34,
@@ -4162,9 +4506,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5632": {
           "round": 35,
@@ -4188,9 +4534,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5601": {
           "round": 36,
@@ -4214,9 +4562,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5697": {
           "round": 0,
@@ -4226,10 +4576,17 @@
           "flag": "🇺🇸",
           "start_date": "2027-02-13",
           "end_date": "2027-02-13",
-          "sessions": {},
+          "sessions": {
+            "race": {
+              "start": "2027-02-14T01:00:00Z",
+              "end": null
+            }
+          },
           "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "provisional": "motorsportscalendar",
+          "status": "confirmed",
+          "why": ""
         },
         "2027-5700": {
           "round": 1,
@@ -4239,10 +4596,17 @@
           "flag": "🇺🇸",
           "start_date": "2027-02-18",
           "end_date": "2027-02-21",
-          "sessions": {},
+          "sessions": {
+            "race": {
+              "start": "2027-02-21T19:30:00Z",
+              "end": null
+            }
+          },
           "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "provisional": "motorsportscalendar",
+          "status": "confirmed",
+          "why": ""
         },
         "2027-5701": {
           "round": 2,
@@ -4253,9 +4617,11 @@
           "start_date": "2027-02-28",
           "end_date": "2027-02-28",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5702": {
           "round": 3,
@@ -4266,9 +4632,11 @@
           "start_date": "2027-03-07",
           "end_date": "2027-03-07",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5703": {
           "round": 4,
@@ -4279,9 +4647,11 @@
           "start_date": "2027-03-14",
           "end_date": "2027-03-14",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5704": {
           "round": 5,
@@ -4292,9 +4662,11 @@
           "start_date": "2027-03-21",
           "end_date": "2027-03-21",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5705": {
           "round": 6,
@@ -4305,9 +4677,11 @@
           "start_date": "2027-04-04",
           "end_date": "2027-04-04",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5707": {
           "round": 7,
@@ -4318,9 +4692,11 @@
           "start_date": "2027-04-11",
           "end_date": "2027-04-11",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5706": {
           "round": 8,
@@ -4331,9 +4707,11 @@
           "start_date": "2027-04-18",
           "end_date": "2027-04-18",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5709": {
           "round": 9,
@@ -4344,9 +4722,11 @@
           "start_date": "2027-04-25",
           "end_date": "2027-04-25",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5710": {
           "round": 10,
@@ -4357,9 +4737,11 @@
           "start_date": "2027-05-02",
           "end_date": "2027-05-02",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5708": {
           "round": 11,
@@ -4370,9 +4752,11 @@
           "start_date": "2027-05-09",
           "end_date": "2027-05-09",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5712": {
           "round": 12,
@@ -4383,9 +4767,11 @@
           "start_date": "2027-05-16",
           "end_date": "2027-05-16",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5721": {
           "round": 0,
@@ -4396,9 +4782,11 @@
           "start_date": "2027-05-23",
           "end_date": "2027-05-23",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5713": {
           "round": 13,
@@ -4409,9 +4797,11 @@
           "start_date": "2027-05-30",
           "end_date": "2027-05-30",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5714": {
           "round": 14,
@@ -4422,9 +4812,11 @@
           "start_date": "2027-06-06",
           "end_date": "2027-06-06",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5716": {
           "round": 15,
@@ -4435,9 +4827,11 @@
           "start_date": "2027-06-13",
           "end_date": "2027-06-13",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5715": {
           "round": 16,
@@ -4448,9 +4842,11 @@
           "start_date": "2027-06-20",
           "end_date": "2027-06-20",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5719": {
           "round": 17,
@@ -4461,9 +4857,11 @@
           "start_date": "2027-06-27",
           "end_date": "2027-06-27",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5723": {
           "round": 18,
@@ -4474,9 +4872,11 @@
           "start_date": "2027-07-04",
           "end_date": "2027-07-04",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5718": {
           "round": 19,
@@ -4487,9 +4887,11 @@
           "start_date": "2027-07-11",
           "end_date": "2027-07-11",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5720": {
           "round": 20,
@@ -4500,9 +4902,11 @@
           "start_date": "2027-07-18",
           "end_date": "2027-07-18",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5722": {
           "round": 21,
@@ -4513,9 +4917,11 @@
           "start_date": "2027-07-25",
           "end_date": "2027-07-25",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5717": {
           "round": 22,
@@ -4526,9 +4932,11 @@
           "start_date": "2027-08-01",
           "end_date": "2027-08-01",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5729": {
           "round": 23,
@@ -4539,9 +4947,11 @@
           "start_date": "2027-08-14",
           "end_date": "2027-08-14",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5728": {
           "round": 24,
@@ -4552,9 +4962,11 @@
           "start_date": "2027-08-22",
           "end_date": "2027-08-22",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5726": {
           "round": 25,
@@ -4565,9 +4977,11 @@
           "start_date": "2027-08-28",
           "end_date": "2027-08-28",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5727": {
           "round": 26,
@@ -4578,9 +4992,11 @@
           "start_date": "2027-09-05",
           "end_date": "2027-09-05",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5724": {
           "round": 27,
@@ -4591,9 +5007,11 @@
           "start_date": "2027-09-11",
           "end_date": "2027-09-11",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5711": {
           "round": 28,
@@ -4604,9 +5022,11 @@
           "start_date": "2027-09-19",
           "end_date": "2027-09-19",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5725": {
           "round": 29,
@@ -4617,9 +5037,11 @@
           "start_date": "2027-09-26",
           "end_date": "2027-09-26",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5730": {
           "round": 30,
@@ -4630,9 +5052,11 @@
           "start_date": "2027-10-03",
           "end_date": "2027-10-03",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5731": {
           "round": 31,
@@ -4643,9 +5067,11 @@
           "start_date": "2027-10-10",
           "end_date": "2027-10-10",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5732": {
           "round": 32,
@@ -4656,9 +5082,11 @@
           "start_date": "2027-10-17",
           "end_date": "2027-10-17",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5733": {
           "round": 33,
@@ -4669,9 +5097,11 @@
           "start_date": "2027-10-24",
           "end_date": "2027-10-24",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5734": {
           "round": 34,
@@ -4682,9 +5112,11 @@
           "start_date": "2027-10-31",
           "end_date": "2027-10-31",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5735": {
           "round": 35,
@@ -4695,9 +5127,11 @@
           "start_date": "2027-11-07",
           "end_date": "2027-11-07",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-5736": {
           "round": 36,
@@ -4708,9 +5142,11 @@
           "start_date": "2027-11-14",
           "end_date": "2027-11-14",
           "sessions": {},
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-5611": {
           "round": 14,
@@ -4730,9 +5166,11 @@
               "end": null
             }
           },
-          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         }
       },
       "failing_since": null
@@ -4748,10 +5186,12 @@
           "start_date": "2026-01-22",
           "end_date": "2026-01-25",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round2": {
           "round": 2,
@@ -4762,10 +5202,12 @@
           "start_date": "2026-02-12",
           "end_date": "2026-02-15",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round3": {
           "round": 3,
@@ -4776,10 +5218,12 @@
           "start_date": "2026-03-12",
           "end_date": "2026-03-15",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round4": {
           "round": 4,
@@ -4790,10 +5234,12 @@
           "start_date": "2026-04-09",
           "end_date": "2026-04-12",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round5": {
           "round": 5,
@@ -4804,10 +5250,12 @@
           "start_date": "2026-04-23",
           "end_date": "2026-04-26",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round6": {
           "round": 6,
@@ -4818,10 +5266,12 @@
           "start_date": "2026-05-07",
           "end_date": "2026-05-10",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round7": {
           "round": 7,
@@ -4832,10 +5282,12 @@
           "start_date": "2026-05-28",
           "end_date": "2026-05-31",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round8": {
           "round": 8,
@@ -4846,10 +5298,12 @@
           "start_date": "2026-06-25",
           "end_date": "2026-06-28",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round9": {
           "round": 9,
@@ -4860,10 +5314,12 @@
           "start_date": "2026-07-16",
           "end_date": "2026-07-19",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round10": {
           "round": 10,
@@ -4874,10 +5330,12 @@
           "start_date": "2026-07-30",
           "end_date": "2026-08-02",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round11": {
           "round": 11,
@@ -4888,10 +5346,12 @@
           "start_date": "2026-08-27",
           "end_date": "2026-08-30",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round12": {
           "round": 12,
@@ -4902,10 +5362,12 @@
           "start_date": "2026-09-10",
           "end_date": "2026-09-13",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2026-round13": {
           "round": 13,
@@ -4916,10 +5378,12 @@
           "start_date": "2026-10-01",
           "end_date": "2026-10-04",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": null
         },
         "2027-round1": {
           "round": 1,
@@ -4927,13 +5391,36 @@
           "track": "Rallye Automobile Monte Carlo",
           "location": "Gap, Provence-Alpes-Côte d'Azur, France",
           "flag": "🇲🇨",
-          "start_date": "2027-01-21",
+          "start_date": "2027-01-20",
           "end_date": "2027-01-24",
-          "sessions": {},
-          "tz": null,
+          "sessions": {
+            "shakedown": {
+              "start": "2027-01-20T13:01:00Z",
+              "end": null
+            },
+            "day1": {
+              "start": "2027-01-21T14:05:00Z",
+              "end": null
+            },
+            "day2": {
+              "start": "2027-01-22T08:25:00Z",
+              "end": null
+            },
+            "day3": {
+              "start": "2027-01-23T07:00:00Z",
+              "end": null
+            },
+            "power_stage": {
+              "start": "2027-01-24T12:15:00Z",
+              "end": null
+            }
+          },
+          "tz": "Europe/Monaco",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "provisional": "motorsportscalendar",
+          "status": "confirmed",
+          "why": ""
         },
         "2027-round2": {
           "round": 2,
@@ -4943,11 +5430,34 @@
           "flag": "🇸🇪",
           "start_date": "2027-02-18",
           "end_date": "2027-02-21",
-          "sessions": {},
-          "tz": null,
+          "sessions": {
+            "shakedown": {
+              "start": "2027-02-18T09:55:00Z",
+              "end": null
+            },
+            "day1": {
+              "start": "2027-02-18T18:05:00Z",
+              "end": null
+            },
+            "day2": {
+              "start": "2027-02-19T07:58:00Z",
+              "end": null
+            },
+            "day3": {
+              "start": "2027-02-20T09:20:00Z",
+              "end": null
+            },
+            "power_stage": {
+              "start": "2027-02-21T12:15:00Z",
+              "end": null
+            }
+          },
+          "tz": "Europe/Stockholm",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "provisional": "motorsportscalendar",
+          "status": "confirmed",
+          "why": ""
         },
         "2027-round3": {
           "round": 3,
@@ -4958,10 +5468,12 @@
           "start_date": "2027-03-18",
           "end_date": "2027-03-21",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round4": {
           "round": 4,
@@ -4972,10 +5484,12 @@
           "start_date": "2027-04-08",
           "end_date": "2027-04-11",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round5": {
           "round": 5,
@@ -4986,10 +5500,12 @@
           "start_date": "2027-05-06",
           "end_date": "2027-05-09",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round6": {
           "round": 6,
@@ -5000,10 +5516,12 @@
           "start_date": "2027-06-03",
           "end_date": "2027-06-06",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round7": {
           "round": 7,
@@ -5014,10 +5532,12 @@
           "start_date": "2027-06-24",
           "end_date": "2027-06-27",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round8": {
           "round": 8,
@@ -5028,10 +5548,12 @@
           "start_date": "2027-07-08",
           "end_date": "2027-07-11",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round9": {
           "round": 9,
@@ -5042,10 +5564,12 @@
           "start_date": "2027-07-22",
           "end_date": "2027-07-25",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round10": {
           "round": 10,
@@ -5056,10 +5580,12 @@
           "start_date": "2027-07-29",
           "end_date": "2027-08-01",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round11": {
           "round": 11,
@@ -5070,10 +5596,12 @@
           "start_date": "2027-08-26",
           "end_date": "2027-08-29",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round12": {
           "round": 12,
@@ -5084,10 +5612,12 @@
           "start_date": "2027-09-30",
           "end_date": "2027-10-03",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round13": {
           "round": 13,
@@ -5098,10 +5628,12 @@
           "start_date": "2027-10-21",
           "end_date": "2027-10-24",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round14": {
           "round": 14,
@@ -5112,10 +5644,12 @@
           "start_date": "2027-11-04",
           "end_date": "2027-11-07",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         },
         "2027-round15": {
           "round": 15,
@@ -5126,10 +5660,12 @@
           "start_date": "2027-11-25",
           "end_date": "2027-11-28",
           "sessions": {},
-          "tz": null,
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": null
         }
       },
       "failing_since": null
@@ -5145,10 +5681,12 @@
           "start_date": "2026-01-24",
           "end_date": "2026-01-25",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round2": {
           "round": 2,
@@ -5159,10 +5697,12 @@
           "start_date": "2026-03-21",
           "end_date": "2026-03-21",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round3": {
           "round": 3,
@@ -5173,10 +5713,12 @@
           "start_date": "2026-04-18",
           "end_date": "2026-04-18",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round4": {
           "round": 4,
@@ -5187,10 +5729,12 @@
           "start_date": "2026-05-03",
           "end_date": "2026-05-03",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round5": {
           "round": 5,
@@ -5201,10 +5745,12 @@
           "start_date": "2026-05-30",
           "end_date": "2026-05-30",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round6": {
           "round": 6,
@@ -5215,10 +5761,12 @@
           "start_date": "2026-06-28",
           "end_date": "2026-06-28",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round7": {
           "round": 7,
@@ -5229,10 +5777,12 @@
           "start_date": "2026-07-12",
           "end_date": "2026-07-12",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round8": {
           "round": 8,
@@ -5243,10 +5793,12 @@
           "start_date": "2026-08-02",
           "end_date": "2026-08-02",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round9": {
           "round": 9,
@@ -5257,10 +5809,12 @@
           "start_date": "2026-08-23",
           "end_date": "2026-08-23",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round10": {
           "round": 10,
@@ -5271,10 +5825,12 @@
           "start_date": "2026-09-20",
           "end_date": "2026-09-20",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2026-round11": {
           "round": 11,
@@ -5285,10 +5841,12 @@
           "start_date": "2026-10-03",
           "end_date": "2026-10-03",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round1": {
           "round": 1,
@@ -5320,10 +5878,12 @@
               "end": "2027-01-31T18:40:00Z"
             }
           },
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round2": {
           "round": 2,
@@ -5334,10 +5894,12 @@
           "start_date": "2027-03-20",
           "end_date": "2027-03-20",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round3": {
           "round": 3,
@@ -5348,10 +5910,12 @@
           "start_date": "2027-04-17",
           "end_date": "2027-04-17",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round4": {
           "round": 4,
@@ -5362,10 +5926,12 @@
           "start_date": "2027-05-02",
           "end_date": "2027-05-02",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round5": {
           "round": 5,
@@ -5376,10 +5942,12 @@
           "start_date": "2027-06-05",
           "end_date": "2027-06-05",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round6": {
           "round": 6,
@@ -5390,10 +5958,12 @@
           "start_date": "2027-06-27",
           "end_date": "2027-06-27",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round7": {
           "round": 7,
@@ -5404,10 +5974,12 @@
           "start_date": "2027-07-11",
           "end_date": "2027-07-11",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round8": {
           "round": 8,
@@ -5418,10 +5990,12 @@
           "start_date": "2027-08-08",
           "end_date": "2027-08-08",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round9": {
           "round": 9,
@@ -5432,10 +6006,12 @@
           "start_date": "2027-08-22",
           "end_date": "2027-08-22",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round10": {
           "round": 10,
@@ -5446,10 +6022,12 @@
           "start_date": "2027-09-19",
           "end_date": "2027-09-19",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-round11": {
           "round": 11,
@@ -5460,10 +6038,12 @@
           "start_date": "2027-10-09",
           "end_date": "2027-10-09",
           "sessions": {},
-          "tz": "America/New_York",
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         },
         "2027-roar": {
           "round": 0,
@@ -5471,7 +6051,6 @@
           "track": "Daytona International Speedway",
           "location": "Daytona Beach, Florida",
           "flag": "🇺🇸",
-          "tz": "America/New_York",
           "start_date": "2027-01-23",
           "end_date": "2027-01-24",
           "sessions": {
@@ -5498,7 +6077,10 @@
           },
           "origin": "wikipedia",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/New_York"
         }
       },
       "failing_since": null
@@ -5547,9 +6129,11 @@
               "end": "2026-03-01T03:50:00Z"
             }
           },
-          "tz": "Asia/Bangkok",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Bangkok"
         },
         "11588b5a-f76c-4c8e-ae06-acba82ff1303": {
           "round": 2,
@@ -5593,9 +6177,11 @@
               "end": "2026-03-22T13:50:00Z"
             }
           },
-          "tz": "America/Sao_Paulo",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Sao_Paulo"
         },
         "8c83648e-8ec9-40f1-9ba0-b0f19883e7d7": {
           "round": 3,
@@ -5639,9 +6225,11 @@
               "end": "2026-03-29T15:50:00Z"
             }
           },
-          "tz": "America/Chicago",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Chicago"
         },
         "a24be69b-8472-4aa4-9e83-d3610e0f1d98": {
           "round": 4,
@@ -5685,9 +6273,11 @@
               "end": "2026-04-26T07:50:00Z"
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "4237f175-c6a4-4d1e-b658-82962baf3fa3": {
           "round": 5,
@@ -5731,9 +6321,11 @@
               "end": "2026-05-10T07:50:00Z"
             }
           },
-          "tz": "Europe/Paris",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "200bf59d-3db2-4e17-a903-4be204fa3496": {
           "round": 6,
@@ -5777,9 +6369,11 @@
               "end": "2026-05-17T07:50:00Z"
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "bf2104f9-f5cc-4a99-a993-cb5d01bccd24": {
           "round": 7,
@@ -5823,9 +6417,11 @@
               "end": "2026-05-31T07:50:00Z"
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "a37708ab-914c-433f-83d4-e55d1b95ccc3": {
           "round": 8,
@@ -5869,9 +6465,11 @@
               "end": "2026-06-07T07:50:00Z"
             }
           },
-          "tz": "Europe/Budapest",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Budapest"
         },
         "c2018c5e-fb82-4058-b359-1b7d9769e703": {
           "round": 9,
@@ -5915,9 +6513,11 @@
               "end": "2026-06-21T07:50:00Z"
             }
           },
-          "tz": "Europe/Prague",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Prague"
         },
         "47c25c37-d307-4d45-b1ed-b1cb5e811975": {
           "round": 10,
@@ -5961,9 +6561,11 @@
               "end": "2026-06-28T07:50:00Z"
             }
           },
-          "tz": "Europe/Amsterdam",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Amsterdam"
         },
         "259be6f4-c23c-4dc2-bc42-7664842f6409": {
           "round": 11,
@@ -6007,9 +6609,11 @@
               "end": "2026-07-12T07:50:00Z"
             }
           },
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "41aa319a-8ec5-49d6-aa99-4e2059c88098": {
           "round": 12,
@@ -6053,9 +6657,11 @@
               "end": "2026-08-09T08:50:00Z"
             }
           },
-          "tz": "Europe/London",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/London"
         },
         "86abdbde-5e3d-45b1-a1f0-f74044a90eb3": {
           "round": 13,
@@ -6099,9 +6705,11 @@
               "end": "2026-08-30T07:50:00Z"
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "537f71f7-25ea-4cb2-a259-70b0da576cc6": {
           "round": 14,
@@ -6145,9 +6753,11 @@
               "end": "2026-09-13T07:50:00Z"
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "1d659e29-247a-402c-ba1e-33fa14670cbe": {
           "round": 15,
@@ -6191,9 +6801,11 @@
               "end": "2026-09-20T07:50:00Z"
             }
           },
-          "tz": "Europe/Vienna",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Vienna"
         },
         "a87453f0-3ed0-4469-993a-1486af92d879": {
           "round": 16,
@@ -6237,9 +6849,11 @@
               "end": "2026-10-04T00:55:00Z"
             }
           },
-          "tz": "Asia/Tokyo",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Tokyo"
         },
         "877c27e8-70e0-4847-bacf-2290d7cc903c": {
           "round": 17,
@@ -6283,9 +6897,11 @@
               "end": "2026-10-11T02:50:00Z"
             }
           },
-          "tz": "Asia/Makassar",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Makassar"
         },
         "66961f05-2454-4455-9d65-f99c49d25b17": {
           "round": 18,
@@ -6321,9 +6937,11 @@
               "end": null
             }
           },
-          "tz": "Australia/Melbourne",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Australia/Melbourne"
         },
         "d1aedfce-d7c8-4d4a-9532-99c82547baad": {
           "round": 19,
@@ -6367,9 +6985,11 @@
               "end": "2026-11-01T02:50:00Z"
             }
           },
-          "tz": "Asia/Kuala_Lumpur",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Kuala_Lumpur"
         },
         "3f3d3f5e-851c-42d2-887a-8ce8b41fa908": {
           "round": 20,
@@ -6413,9 +7033,11 @@
               "end": "2026-11-08T11:50:00Z"
             }
           },
-          "tz": "Asia/Qatar",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Qatar"
         },
         "c7f7626b-807f-4a6f-813e-7ad2c68302a3": {
           "round": 21,
@@ -6459,9 +7081,11 @@
               "end": "2026-11-22T09:10:00Z"
             }
           },
-          "tz": "Europe/Lisbon",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Lisbon"
         },
         "6ad2859f-51c4-459e-9714-338814e7537f": {
           "round": 22,
@@ -6505,9 +7129,11 @@
               "end": "2026-11-29T08:50:00Z"
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "8ab8c4e8-5069-499c-a330-42176595b117": {
           "round": 1,
@@ -6551,9 +7177,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Bangkok",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Bangkok"
         },
         "e1d60873-b02b-4f4b-bb8c-a7a6c5636d46": {
           "round": 2,
@@ -6564,9 +7192,11 @@
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
           "sessions": {},
-          "tz": "Asia/Qatar",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Qatar"
         },
         "bf5f3555-1a6a-4f3c-9855-eaaeaae5dec0": {
           "round": 3,
@@ -6577,9 +7207,11 @@
           "start_date": "2027-04-02",
           "end_date": "2027-04-04",
           "sessions": {},
-          "tz": "America/Sao_Paulo",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Sao_Paulo"
         },
         "c10a7ebf-311d-4ad4-9e70-5cdedb820d0e": {
           "round": 4,
@@ -6590,9 +7222,11 @@
           "start_date": "2027-04-09",
           "end_date": "2027-04-11",
           "sessions": {},
-          "tz": "America/Buenos_Aires",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Buenos_Aires"
         },
         "40e6cf1f-72ea-4d93-8e47-3bfbdbcb7482": {
           "round": 5,
@@ -6603,9 +7237,11 @@
           "start_date": "2027-04-23",
           "end_date": "2027-04-25",
           "sessions": {},
-          "tz": "America/Chicago",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "a86a970e-bcb1-4f61-a401-6a1d440537a3": {
           "round": 6,
@@ -6616,9 +7252,11 @@
           "start_date": "2027-05-07",
           "end_date": "2027-05-09",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "4a935298-8a46-4435-9bdb-2a6e0dfac50b": {
           "round": 7,
@@ -6629,9 +7267,11 @@
           "start_date": "2027-05-14",
           "end_date": "2027-05-16",
           "sessions": {},
-          "tz": "Europe/Paris",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "2dc1370c-ddde-46ad-aae0-556f6660b015": {
           "round": 8,
@@ -6642,9 +7282,11 @@
           "start_date": "2027-05-28",
           "end_date": "2027-05-30",
           "sessions": {},
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "87010858-4f81-4546-9cfb-2bc0684cc849": {
           "round": 9,
@@ -6655,9 +7297,11 @@
           "start_date": "2027-06-11",
           "end_date": "2027-06-13",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "42712efa-4a99-4af3-8869-66197fc5248c": {
           "round": 10,
@@ -6668,9 +7312,11 @@
           "start_date": "2027-06-25",
           "end_date": "2027-06-27",
           "sessions": {},
-          "tz": "Europe/Amsterdam",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Amsterdam"
         },
         "5c4fc7f1-eeca-4f47-b6ef-9187d17da865": {
           "round": 11,
@@ -6681,9 +7327,11 @@
           "start_date": "2027-07-09",
           "end_date": "2027-07-11",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "519574ff-f733-4630-bbc8-5c8ae7040d16": {
           "round": 12,
@@ -6694,9 +7342,11 @@
           "start_date": "2027-07-16",
           "end_date": "2027-07-18",
           "sessions": {},
-          "tz": "Europe/Prague",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Prague"
         },
         "adb67418-cf62-4369-b074-e998c2e0d951": {
           "round": 13,
@@ -6707,9 +7357,11 @@
           "start_date": "2027-08-13",
           "end_date": "2027-08-15",
           "sessions": {},
-          "tz": "Europe/London",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/London"
         },
         "4cbd9219-9732-4f03-9a45-e3dac1d669f4": {
           "round": 14,
@@ -6720,9 +7372,11 @@
           "start_date": "2027-08-27",
           "end_date": "2027-08-29",
           "sessions": {},
-          "tz": "Europe/Vienna",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Vienna"
         },
         "4e69f9e9-fb52-4549-ac1e-1177500d33f8": {
           "round": 15,
@@ -6733,9 +7387,11 @@
           "start_date": "2027-09-10",
           "end_date": "2027-09-12",
           "sessions": {},
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "f119aae5-3e39-4cf3-9801-9fdec5b5c651": {
           "round": 16,
@@ -6746,9 +7402,11 @@
           "start_date": "2027-09-17",
           "end_date": "2027-09-19",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "211e69f0-b521-4df4-95c8-7f890b878a2b": {
           "round": 17,
@@ -6759,9 +7417,11 @@
           "start_date": "2027-10-01",
           "end_date": "2027-10-03",
           "sessions": {},
-          "tz": "Europe/Lisbon",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Lisbon"
         },
         "8a664b84-83d8-4eee-9425-e2e9f8af4da5": {
           "round": 18,
@@ -6772,9 +7432,11 @@
           "start_date": "2027-10-15",
           "end_date": "2027-10-17",
           "sessions": {},
-          "tz": "Asia/Tokyo",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Tokyo"
         },
         "440d38d4-f8db-41fc-810d-a0eb6edcbe7f": {
           "round": 19,
@@ -6785,9 +7447,11 @@
           "start_date": "2027-10-22",
           "end_date": "2027-10-24",
           "sessions": {},
-          "tz": "Asia/Kuala_Lumpur",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Kuala_Lumpur"
         },
         "5eabdb09-9562-48c5-b570-95f45340662c": {
           "round": 20,
@@ -6798,9 +7462,11 @@
           "start_date": "2027-10-29",
           "end_date": "2027-10-31",
           "sessions": {},
-          "tz": "Asia/Makassar",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Makassar"
         },
         "de1c5927-dde4-4b23-ae70-7e2ab9320bf7": {
           "round": 21,
@@ -6811,9 +7477,11 @@
           "start_date": "2027-11-12",
           "end_date": "2027-11-14",
           "sessions": {},
-          "tz": "Australia/Adelaide",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Australia/Adelaide"
         },
         "196eecc2-c3c7-41d5-a472-fbe01d8515bb": {
           "round": 22,
@@ -6824,9 +7492,11 @@
           "start_date": "2027-11-26",
           "end_date": "2027-11-28",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         }
       },
       "failing_since": null
@@ -6867,9 +7537,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Bangkok",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Bangkok"
         },
         "11588b5a-f76c-4c8e-ae06-acba82ff1303": {
           "round": 2,
@@ -6905,9 +7577,11 @@
               "end": null
             }
           },
-          "tz": "America/Sao_Paulo",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Sao_Paulo"
         },
         "8c83648e-8ec9-40f1-9ba0-b0f19883e7d7": {
           "round": 3,
@@ -6943,9 +7617,11 @@
               "end": null
             }
           },
-          "tz": "America/Chicago",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Chicago"
         },
         "a24be69b-8472-4aa4-9e83-d3610e0f1d98": {
           "round": 4,
@@ -6981,9 +7657,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "4237f175-c6a4-4d1e-b658-82962baf3fa3": {
           "round": 5,
@@ -7019,9 +7697,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Paris",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "200bf59d-3db2-4e17-a903-4be204fa3496": {
           "round": 6,
@@ -7057,9 +7737,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "bf2104f9-f5cc-4a99-a993-cb5d01bccd24": {
           "round": 7,
@@ -7095,9 +7777,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "a37708ab-914c-433f-83d4-e55d1b95ccc3": {
           "round": 8,
@@ -7133,9 +7817,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Budapest",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Budapest"
         },
         "c2018c5e-fb82-4058-b359-1b7d9769e703": {
           "round": 9,
@@ -7171,9 +7857,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Prague",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Prague"
         },
         "47c25c37-d307-4d45-b1ed-b1cb5e811975": {
           "round": 10,
@@ -7209,9 +7897,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Amsterdam",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Amsterdam"
         },
         "259be6f4-c23c-4dc2-bc42-7664842f6409": {
           "round": 11,
@@ -7247,9 +7937,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "41aa319a-8ec5-49d6-aa99-4e2059c88098": {
           "round": 12,
@@ -7285,9 +7977,11 @@
               "end": null
             }
           },
-          "tz": "Europe/London",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/London"
         },
         "86abdbde-5e3d-45b1-a1f0-f74044a90eb3": {
           "round": 13,
@@ -7323,9 +8017,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "537f71f7-25ea-4cb2-a259-70b0da576cc6": {
           "round": 14,
@@ -7361,9 +8057,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "1d659e29-247a-402c-ba1e-33fa14670cbe": {
           "round": 15,
@@ -7399,9 +8097,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Vienna",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Vienna"
         },
         "a87453f0-3ed0-4469-993a-1486af92d879": {
           "round": 16,
@@ -7437,9 +8137,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Tokyo",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Tokyo"
         },
         "877c27e8-70e0-4847-bacf-2290d7cc903c": {
           "round": 17,
@@ -7475,9 +8177,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Makassar",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Makassar"
         },
         "66961f05-2454-4455-9d65-f99c49d25b17": {
           "round": 18,
@@ -7509,9 +8213,11 @@
               "end": "2026-10-24T03:20:00Z"
             }
           },
-          "tz": "Australia/Melbourne",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Australia/Melbourne"
         },
         "d1aedfce-d7c8-4d4a-9532-99c82547baad": {
           "round": 19,
@@ -7547,9 +8253,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Kuala_Lumpur",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Kuala_Lumpur"
         },
         "3f3d3f5e-851c-42d2-887a-8ce8b41fa908": {
           "round": 20,
@@ -7585,9 +8293,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Qatar",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Qatar"
         },
         "c7f7626b-807f-4a6f-813e-7ad2c68302a3": {
           "round": 21,
@@ -7623,9 +8333,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Lisbon",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Lisbon"
         },
         "6ad2859f-51c4-459e-9714-338814e7537f": {
           "round": 22,
@@ -7661,9 +8373,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "8ab8c4e8-5069-499c-a330-42176595b117": {
           "round": 1,
@@ -7699,9 +8413,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Bangkok",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Bangkok"
         },
         "e1d60873-b02b-4f4b-bb8c-a7a6c5636d46": {
           "round": 2,
@@ -7712,9 +8428,11 @@
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
           "sessions": {},
-          "tz": "Asia/Qatar",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Qatar"
         },
         "bf5f3555-1a6a-4f3c-9855-eaaeaae5dec0": {
           "round": 3,
@@ -7725,9 +8443,11 @@
           "start_date": "2027-04-02",
           "end_date": "2027-04-04",
           "sessions": {},
-          "tz": "America/Sao_Paulo",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Sao_Paulo"
         },
         "c10a7ebf-311d-4ad4-9e70-5cdedb820d0e": {
           "round": 4,
@@ -7738,9 +8458,11 @@
           "start_date": "2027-04-09",
           "end_date": "2027-04-11",
           "sessions": {},
-          "tz": "America/Buenos_Aires",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Buenos_Aires"
         },
         "40e6cf1f-72ea-4d93-8e47-3bfbdbcb7482": {
           "round": 5,
@@ -7751,9 +8473,11 @@
           "start_date": "2027-04-23",
           "end_date": "2027-04-25",
           "sessions": {},
-          "tz": "America/Chicago",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "a86a970e-bcb1-4f61-a401-6a1d440537a3": {
           "round": 6,
@@ -7764,9 +8488,11 @@
           "start_date": "2027-05-07",
           "end_date": "2027-05-09",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "4a935298-8a46-4435-9bdb-2a6e0dfac50b": {
           "round": 7,
@@ -7777,9 +8503,11 @@
           "start_date": "2027-05-14",
           "end_date": "2027-05-16",
           "sessions": {},
-          "tz": "Europe/Paris",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "2dc1370c-ddde-46ad-aae0-556f6660b015": {
           "round": 8,
@@ -7790,9 +8518,11 @@
           "start_date": "2027-05-28",
           "end_date": "2027-05-30",
           "sessions": {},
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "87010858-4f81-4546-9cfb-2bc0684cc849": {
           "round": 9,
@@ -7803,9 +8533,11 @@
           "start_date": "2027-06-11",
           "end_date": "2027-06-13",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "42712efa-4a99-4af3-8869-66197fc5248c": {
           "round": 10,
@@ -7816,9 +8548,11 @@
           "start_date": "2027-06-25",
           "end_date": "2027-06-27",
           "sessions": {},
-          "tz": "Europe/Amsterdam",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Amsterdam"
         },
         "5c4fc7f1-eeca-4f47-b6ef-9187d17da865": {
           "round": 11,
@@ -7829,9 +8563,11 @@
           "start_date": "2027-07-09",
           "end_date": "2027-07-11",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "519574ff-f733-4630-bbc8-5c8ae7040d16": {
           "round": 12,
@@ -7842,9 +8578,11 @@
           "start_date": "2027-07-16",
           "end_date": "2027-07-18",
           "sessions": {},
-          "tz": "Europe/Prague",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Prague"
         },
         "adb67418-cf62-4369-b074-e998c2e0d951": {
           "round": 13,
@@ -7855,9 +8593,11 @@
           "start_date": "2027-08-13",
           "end_date": "2027-08-15",
           "sessions": {},
-          "tz": "Europe/London",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/London"
         },
         "4cbd9219-9732-4f03-9a45-e3dac1d669f4": {
           "round": 14,
@@ -7868,9 +8608,11 @@
           "start_date": "2027-08-27",
           "end_date": "2027-08-29",
           "sessions": {},
-          "tz": "Europe/Vienna",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Vienna"
         },
         "4e69f9e9-fb52-4549-ac1e-1177500d33f8": {
           "round": 15,
@@ -7881,9 +8623,11 @@
           "start_date": "2027-09-10",
           "end_date": "2027-09-12",
           "sessions": {},
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "f119aae5-3e39-4cf3-9801-9fdec5b5c651": {
           "round": 16,
@@ -7894,9 +8638,11 @@
           "start_date": "2027-09-17",
           "end_date": "2027-09-19",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "211e69f0-b521-4df4-95c8-7f890b878a2b": {
           "round": 17,
@@ -7907,9 +8653,11 @@
           "start_date": "2027-10-01",
           "end_date": "2027-10-03",
           "sessions": {},
-          "tz": "Europe/Lisbon",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Lisbon"
         },
         "8a664b84-83d8-4eee-9425-e2e9f8af4da5": {
           "round": 18,
@@ -7920,9 +8668,11 @@
           "start_date": "2027-10-15",
           "end_date": "2027-10-17",
           "sessions": {},
-          "tz": "Asia/Tokyo",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Tokyo"
         },
         "440d38d4-f8db-41fc-810d-a0eb6edcbe7f": {
           "round": 19,
@@ -7933,9 +8683,11 @@
           "start_date": "2027-10-22",
           "end_date": "2027-10-24",
           "sessions": {},
-          "tz": "Asia/Kuala_Lumpur",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Kuala_Lumpur"
         },
         "5eabdb09-9562-48c5-b570-95f45340662c": {
           "round": 20,
@@ -7946,9 +8698,11 @@
           "start_date": "2027-10-29",
           "end_date": "2027-10-31",
           "sessions": {},
-          "tz": "Asia/Makassar",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Makassar"
         },
         "de1c5927-dde4-4b23-ae70-7e2ab9320bf7": {
           "round": 21,
@@ -7959,9 +8713,11 @@
           "start_date": "2027-11-12",
           "end_date": "2027-11-14",
           "sessions": {},
-          "tz": "Australia/Adelaide",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Australia/Adelaide"
         },
         "196eecc2-c3c7-41d5-a472-fbe01d8515bb": {
           "round": 22,
@@ -7972,9 +8728,11 @@
           "start_date": "2027-11-26",
           "end_date": "2027-11-28",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         }
       },
       "failing_since": null
@@ -8015,9 +8773,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Bangkok",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Bangkok"
         },
         "11588b5a-f76c-4c8e-ae06-acba82ff1303": {
           "round": 2,
@@ -8053,9 +8813,11 @@
               "end": null
             }
           },
-          "tz": "America/Sao_Paulo",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Sao_Paulo"
         },
         "8c83648e-8ec9-40f1-9ba0-b0f19883e7d7": {
           "round": 3,
@@ -8091,9 +8853,11 @@
               "end": null
             }
           },
-          "tz": "America/Chicago",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "America/Chicago"
         },
         "a24be69b-8472-4aa4-9e83-d3610e0f1d98": {
           "round": 4,
@@ -8129,9 +8893,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "4237f175-c6a4-4d1e-b658-82962baf3fa3": {
           "round": 5,
@@ -8167,9 +8933,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Paris",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "200bf59d-3db2-4e17-a903-4be204fa3496": {
           "round": 6,
@@ -8205,9 +8973,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "bf2104f9-f5cc-4a99-a993-cb5d01bccd24": {
           "round": 7,
@@ -8243,9 +9013,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "a37708ab-914c-433f-83d4-e55d1b95ccc3": {
           "round": 8,
@@ -8281,9 +9053,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Budapest",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Budapest"
         },
         "c2018c5e-fb82-4058-b359-1b7d9769e703": {
           "round": 9,
@@ -8319,9 +9093,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Prague",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Prague"
         },
         "47c25c37-d307-4d45-b1ed-b1cb5e811975": {
           "round": 10,
@@ -8357,9 +9133,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Amsterdam",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Amsterdam"
         },
         "259be6f4-c23c-4dc2-bc42-7664842f6409": {
           "round": 11,
@@ -8395,9 +9173,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "41aa319a-8ec5-49d6-aa99-4e2059c88098": {
           "round": 12,
@@ -8433,9 +9213,11 @@
               "end": null
             }
           },
-          "tz": "Europe/London",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/London"
         },
         "86abdbde-5e3d-45b1-a1f0-f74044a90eb3": {
           "round": 13,
@@ -8471,9 +9253,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "537f71f7-25ea-4cb2-a259-70b0da576cc6": {
           "round": 14,
@@ -8509,9 +9293,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "1d659e29-247a-402c-ba1e-33fa14670cbe": {
           "round": 15,
@@ -8547,9 +9333,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Vienna",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Vienna"
         },
         "a87453f0-3ed0-4469-993a-1486af92d879": {
           "round": 16,
@@ -8585,9 +9373,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Tokyo",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Tokyo"
         },
         "877c27e8-70e0-4847-bacf-2290d7cc903c": {
           "round": 17,
@@ -8623,9 +9413,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Makassar",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Makassar"
         },
         "66961f05-2454-4455-9d65-f99c49d25b17": {
           "round": 18,
@@ -8657,9 +9449,11 @@
               "end": "2026-10-24T02:25:00Z"
             }
           },
-          "tz": "Australia/Melbourne",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Australia/Melbourne"
         },
         "d1aedfce-d7c8-4d4a-9532-99c82547baad": {
           "round": 19,
@@ -8695,9 +9489,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Kuala_Lumpur",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Kuala_Lumpur"
         },
         "3f3d3f5e-851c-42d2-887a-8ce8b41fa908": {
           "round": 20,
@@ -8733,9 +9529,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Qatar",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Qatar"
         },
         "c7f7626b-807f-4a6f-813e-7ad2c68302a3": {
           "round": 21,
@@ -8771,9 +9569,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Lisbon",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Lisbon"
         },
         "6ad2859f-51c4-459e-9714-338814e7537f": {
           "round": 22,
@@ -8809,9 +9609,11 @@
               "end": null
             }
           },
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "8ab8c4e8-5069-499c-a330-42176595b117": {
           "round": 1,
@@ -8847,9 +9649,11 @@
               "end": null
             }
           },
-          "tz": "Asia/Bangkok",
           "auto_round": false,
-          "unconfirmed": true
+          "unconfirmed": true,
+          "status": null,
+          "why": "",
+          "tz": "Asia/Bangkok"
         },
         "e1d60873-b02b-4f4b-bb8c-a7a6c5636d46": {
           "round": 2,
@@ -8860,9 +9664,11 @@
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
           "sessions": {},
-          "tz": "Asia/Qatar",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Qatar"
         },
         "bf5f3555-1a6a-4f3c-9855-eaaeaae5dec0": {
           "round": 3,
@@ -8873,9 +9679,11 @@
           "start_date": "2027-04-02",
           "end_date": "2027-04-04",
           "sessions": {},
-          "tz": "America/Sao_Paulo",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Sao_Paulo"
         },
         "c10a7ebf-311d-4ad4-9e70-5cdedb820d0e": {
           "round": 4,
@@ -8886,9 +9694,11 @@
           "start_date": "2027-04-09",
           "end_date": "2027-04-11",
           "sessions": {},
-          "tz": "America/Buenos_Aires",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Buenos_Aires"
         },
         "40e6cf1f-72ea-4d93-8e47-3bfbdbcb7482": {
           "round": 5,
@@ -8899,9 +9709,11 @@
           "start_date": "2027-04-23",
           "end_date": "2027-04-25",
           "sessions": {},
-          "tz": "America/Chicago",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "America/Chicago"
         },
         "a86a970e-bcb1-4f61-a401-6a1d440537a3": {
           "round": 6,
@@ -8912,9 +9724,11 @@
           "start_date": "2027-05-07",
           "end_date": "2027-05-09",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "4a935298-8a46-4435-9bdb-2a6e0dfac50b": {
           "round": 7,
@@ -8925,9 +9739,11 @@
           "start_date": "2027-05-14",
           "end_date": "2027-05-16",
           "sessions": {},
-          "tz": "Europe/Paris",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Paris"
         },
         "2dc1370c-ddde-46ad-aae0-556f6660b015": {
           "round": 8,
@@ -8938,9 +9754,11 @@
           "start_date": "2027-05-28",
           "end_date": "2027-05-30",
           "sessions": {},
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "87010858-4f81-4546-9cfb-2bc0684cc849": {
           "round": 9,
@@ -8951,9 +9769,11 @@
           "start_date": "2027-06-11",
           "end_date": "2027-06-13",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "42712efa-4a99-4af3-8869-66197fc5248c": {
           "round": 10,
@@ -8964,9 +9784,11 @@
           "start_date": "2027-06-25",
           "end_date": "2027-06-27",
           "sessions": {},
-          "tz": "Europe/Amsterdam",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Amsterdam"
         },
         "5c4fc7f1-eeca-4f47-b6ef-9187d17da865": {
           "round": 11,
@@ -8977,9 +9799,11 @@
           "start_date": "2027-07-09",
           "end_date": "2027-07-11",
           "sessions": {},
-          "tz": "Europe/Berlin",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Berlin"
         },
         "519574ff-f733-4630-bbc8-5c8ae7040d16": {
           "round": 12,
@@ -8990,9 +9814,11 @@
           "start_date": "2027-07-16",
           "end_date": "2027-07-18",
           "sessions": {},
-          "tz": "Europe/Prague",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Prague"
         },
         "adb67418-cf62-4369-b074-e998c2e0d951": {
           "round": 13,
@@ -9003,9 +9829,11 @@
           "start_date": "2027-08-13",
           "end_date": "2027-08-15",
           "sessions": {},
-          "tz": "Europe/London",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/London"
         },
         "4cbd9219-9732-4f03-9a45-e3dac1d669f4": {
           "round": 14,
@@ -9016,9 +9844,11 @@
           "start_date": "2027-08-27",
           "end_date": "2027-08-29",
           "sessions": {},
-          "tz": "Europe/Vienna",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Vienna"
         },
         "4e69f9e9-fb52-4549-ac1e-1177500d33f8": {
           "round": 15,
@@ -9029,9 +9859,11 @@
           "start_date": "2027-09-10",
           "end_date": "2027-09-12",
           "sessions": {},
-          "tz": "Europe/Rome",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Rome"
         },
         "f119aae5-3e39-4cf3-9801-9fdec5b5c651": {
           "round": 16,
@@ -9042,9 +9874,11 @@
           "start_date": "2027-09-17",
           "end_date": "2027-09-19",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         },
         "211e69f0-b521-4df4-95c8-7f890b878a2b": {
           "round": 17,
@@ -9055,9 +9889,11 @@
           "start_date": "2027-10-01",
           "end_date": "2027-10-03",
           "sessions": {},
-          "tz": "Europe/Lisbon",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Lisbon"
         },
         "8a664b84-83d8-4eee-9425-e2e9f8af4da5": {
           "round": 18,
@@ -9068,9 +9904,11 @@
           "start_date": "2027-10-15",
           "end_date": "2027-10-17",
           "sessions": {},
-          "tz": "Asia/Tokyo",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Tokyo"
         },
         "440d38d4-f8db-41fc-810d-a0eb6edcbe7f": {
           "round": 19,
@@ -9081,9 +9919,11 @@
           "start_date": "2027-10-22",
           "end_date": "2027-10-24",
           "sessions": {},
-          "tz": "Asia/Kuala_Lumpur",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Kuala_Lumpur"
         },
         "5eabdb09-9562-48c5-b570-95f45340662c": {
           "round": 20,
@@ -9094,9 +9934,11 @@
           "start_date": "2027-10-29",
           "end_date": "2027-10-31",
           "sessions": {},
-          "tz": "Asia/Makassar",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Asia/Makassar"
         },
         "de1c5927-dde4-4b23-ae70-7e2ab9320bf7": {
           "round": 21,
@@ -9107,9 +9949,11 @@
           "start_date": "2027-11-12",
           "end_date": "2027-11-14",
           "sessions": {},
-          "tz": "Australia/Adelaide",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Australia/Adelaide"
         },
         "196eecc2-c3c7-41d5-a472-fbe01d8515bb": {
           "round": 22,
@@ -9120,9 +9964,11 @@
           "start_date": "2027-11-26",
           "end_date": "2027-11-28",
           "sessions": {},
-          "tz": "Europe/Madrid",
           "auto_round": false,
-          "unconfirmed": false
+          "unconfirmed": false,
+          "status": "confirmed",
+          "why": "",
+          "tz": "Europe/Madrid"
         }
       },
       "failing_since": null

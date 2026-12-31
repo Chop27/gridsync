@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.31.4",
-  "last_updated": "2026-12-31T03:57:40Z",
+  "version": "2026.12.31.5",
+  "last_updated": "2026-12-31T05:08:36Z",
   "series": {
     "f1": {
       "name": "Formula 1",
@@ -37,7 +37,8 @@
               "start": "2027-03-14T15:00:00Z",
               "end": null
             }
-          }
+          },
+          "status": "confirmed"
         },
         {
           "round": 2,
@@ -68,7 +69,8 @@
               "start": "2027-03-21T18:00:00Z",
               "end": null
             }
-          }
+          },
+          "status": "confirmed"
         },
         {
           "round": 3,
@@ -99,7 +101,8 @@
               "start": "2027-04-04T05:00:00Z",
               "end": null
             }
-          }
+          },
+          "status": "confirmed"
         }
       ]
     },
@@ -191,9 +194,31 @@
           "track": "Rallye Automobile Monte Carlo",
           "location": "Gap, Provence-Alpes-Côte d'Azur, France",
           "flag": "🇲🇨",
-          "start_date": "2027-01-21",
+          "start_date": "2027-01-20",
           "end_date": "2027-01-24",
-          "sessions": {}
+          "sessions": {
+            "shakedown": {
+              "start": "2027-01-20T13:01:00Z",
+              "end": null
+            },
+            "day1": {
+              "start": "2027-01-21T14:05:00Z",
+              "end": null
+            },
+            "day2": {
+              "start": "2027-01-22T08:25:00Z",
+              "end": null
+            },
+            "day3": {
+              "start": "2027-01-23T07:00:00Z",
+              "end": null
+            },
+            "power_stage": {
+              "start": "2027-01-24T12:15:00Z",
+              "end": null
+            }
+          },
+          "status": "provisional"
         },
         {
           "round": 2,
@@ -203,7 +228,29 @@
           "flag": "🇸🇪",
           "start_date": "2027-02-18",
           "end_date": "2027-02-21",
-          "sessions": {}
+          "sessions": {
+            "shakedown": {
+              "start": "2027-02-18T09:55:00Z",
+              "end": null
+            },
+            "day1": {
+              "start": "2027-02-18T18:05:00Z",
+              "end": null
+            },
+            "day2": {
+              "start": "2027-02-19T07:58:00Z",
+              "end": null
+            },
+            "day3": {
+              "start": "2027-02-20T09:20:00Z",
+              "end": null
+            },
+            "power_stage": {
+              "start": "2027-02-21T12:15:00Z",
+              "end": null
+            }
+          },
+          "status": "provisional"
         },
         {
           "round": 3,
@@ -213,7 +260,8 @@
           "flag": "🇰🇪",
           "start_date": "2027-03-18",
           "end_date": "2027-03-21",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         }
       ]
     },
@@ -289,7 +337,8 @@
               "start": "2027-03-07T17:00:00Z",
               "end": null
             }
-          }
+          },
+          "status": "confirmed"
         },
         {
           "round": 2,
@@ -304,7 +353,8 @@
               "start": "2027-03-14T02:00:00Z",
               "end": null
             }
-          }
+          },
+          "status": "confirmed"
         },
         {
           "round": 3,
@@ -319,7 +369,8 @@
               "start": "2027-03-21T16:30:00Z",
               "end": null
             }
-          }
+          },
+          "status": "confirmed"
         }
       ]
     },
@@ -337,7 +388,13 @@
           "flag": "🇺🇸",
           "start_date": "2027-02-13",
           "end_date": "2027-02-13",
-          "sessions": {}
+          "sessions": {
+            "race": {
+              "start": "2027-02-14T01:00:00Z",
+              "end": null
+            }
+          },
+          "status": "provisional"
         },
         {
           "round": 1,
@@ -347,7 +404,13 @@
           "flag": "🇺🇸",
           "start_date": "2027-02-18",
           "end_date": "2027-02-21",
-          "sessions": {}
+          "sessions": {
+            "race": {
+              "start": "2027-02-21T19:30:00Z",
+              "end": null
+            }
+          },
+          "status": "provisional"
         },
         {
           "round": 2,
@@ -357,7 +420,8 @@
           "flag": "🇺🇸",
           "start_date": "2027-02-28",
           "end_date": "2027-02-28",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         }
       ]
     },
@@ -396,7 +460,8 @@
               "start": "2027-01-24T19:30:00Z",
               "end": "2027-01-24T20:30:00Z"
             }
-          }
+          },
+          "status": "confirmed"
         },
         {
           "round": 1,
@@ -437,7 +502,8 @@
           "flag": "🇺🇸",
           "start_date": "2027-03-20",
           "end_date": "2027-03-20",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         }
       ]
     },
@@ -469,7 +535,8 @@
           "flag": "🇫🇷",
           "start_date": "2027-04-15",
           "end_date": "2027-04-18",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         },
         {
           "round": 2,
@@ -479,7 +546,8 @@
           "flag": "🇬🇧",
           "start_date": "2027-05-01",
           "end_date": "2027-05-02",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         },
         {
           "round": 3,
@@ -489,7 +557,8 @@
           "flag": "🇮🇹",
           "start_date": "2027-05-21",
           "end_date": "2027-05-23",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         }
       ]
     },
@@ -641,7 +710,8 @@
           "flag": "🇶🇦",
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         },
         {
           "round": 3,
@@ -651,7 +721,8 @@
           "flag": "🇧🇷",
           "start_date": "2027-04-02",
           "end_date": "2027-04-04",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         }
       ]
     },
@@ -704,7 +775,8 @@
           "flag": "🇶🇦",
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         },
         {
           "round": 3,
@@ -714,7 +786,8 @@
           "flag": "🇧🇷",
           "start_date": "2027-04-02",
           "end_date": "2027-04-04",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         }
       ]
     },
@@ -767,7 +840,8 @@
           "flag": "🇶🇦",
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         },
         {
           "round": 3,
@@ -777,7 +851,8 @@
           "flag": "🇧🇷",
           "start_date": "2027-04-02",
           "end_date": "2027-04-04",
-          "sessions": {}
+          "sessions": {},
+          "status": "confirmed"
         }
       ]
     }

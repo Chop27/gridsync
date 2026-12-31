@@ -158,6 +158,7 @@ One sensor per selected series, e.g. `sensor.gridsync_formula_1`
 | `start_date` | Event start `YYYY-MM-DD` |
 | `end_date` | Event end `YYYY-MM-DD` |
 | `sessions` | Dict of session name → `{start, end}` UTC ISO datetimes |
+| `calendar_status` | `confirmed` (a second source agrees), `provisional` (times not from an official source), `to_check` (sources disagree), or empty |
 | `days_until` | Days until event starts (0 = this weekend) |
 | `next_session` | Name of next upcoming session |
 | `next_session_time` | ISO datetime of next session |
@@ -202,7 +203,7 @@ One sensor per selected series, e.g. `sensor.gridsync_formula_1`
 
 ## Updating the Schedule
 
-The calendar updates itself daily from the official series sites. IMSA and WRC dates, and early F2 and F3 dates, come from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The steps below are only for a manual change.
+The calendar updates itself daily from the official series sites. IMSA and WRC dates, and early F2 and F3 dates, come from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). motorsportscalendar.com and ESPN, in that order, are used to check dates and race times, and to fill in times the official source does not give. The steps below are only for a manual change.
 
 The calendar lives in `custom_components/gridsync/motorsport_schedule.json`. To update:
 

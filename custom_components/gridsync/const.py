@@ -65,6 +65,7 @@ ATTR_FLAG = "flag"
 ATTR_START_DATE = "start_date"
 ATTR_END_DATE = "end_date"
 ATTR_ROUND = "round"
+ATTR_CALENDAR_STATUS = "calendar_status"  # confirmed, provisional, to_check or None
 ATTR_SESSIONS = "sessions"
 ATTR_DAYS_UNTIL = "days_until"
 ATTR_NEXT_SESSION = "next_session"
