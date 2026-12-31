@@ -253,9 +253,14 @@ def describe(old: dict, new: dict) -> str:
 
 
 def cross_check(state: dict, log: list[str]) -> None:
-    """Report F1, F2 and F3 sessions that claim the same track at the same time."""
+    """Report sessions of series sharing a weekend that claim the track at the same time."""
+    for group in (("f1", "f2", "f3"), ("motogp", "moto2", "moto3")):
+        _cross_check_group(group, state, log)
+
+
+def _cross_check_group(group: tuple[str, ...], state: dict, log: list[str]) -> None:
     spans = []
-    for key in ("f1", "f2", "f3"):
+    for key in group:
         for event in state["series"].get(key, {}).get("events", {}).values():
             for name, session in event["sessions"].items():
                 if session["end"]:

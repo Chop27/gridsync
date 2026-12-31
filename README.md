@@ -4,13 +4,13 @@
 [![HA Version](https://img.shields.io/badge/Home%20Assistant-2026.3.0%2B-blue)](https://www.home-assistant.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A Home Assistant integration that tracks upcoming motorsport events across 13 series with a companion Lovelace card suite — compact list, iOS-style glass widget, and a full schedule card.
+A Home Assistant integration that tracks upcoming motorsport events across 16 series with a companion Lovelace card suite — compact list, iOS-style glass widget, and a full schedule card.
 
 ---
 
 ## Features
 
-- 🏎️ **13 series** — F1, F2, F3, WEC, IndyCar, NASCAR, IMSA, WRC, NLS, Supercars, BTCC, GTWCE, ELMS
+- 🏎️ **16 series** — F1, F2, F3, WEC, IndyCar, NASCAR, IMSA, WRC, NLS, Supercars, BTCC, GTWCE, ELMS, MotoGP, Moto2, Moto3
 - 📅 **One sensor per series** — next event, track, location, dates, full session schedule
 - ⏱️ **Live session detection** — pulsing LIVE badge with accurate session end times
 - 🔢 **Days filter** — hide events beyond a configurable number of days
@@ -194,6 +194,9 @@ One sensor per selected series, e.g. `sensor.gridsync_formula_1`
 | `btcc` | British Touring Car Championship | `#0012FF` |
 | `gtwce` | GT World Challenge Europe | `#E31E12` |
 | `elms` | European Le Mans Series | `#FF5F00` |
+| `motogp` | MotoGP World Championship | `#C8102E` |
+| `moto2` | Moto2 World Championship | `#F58220` |
+| `moto3` | Moto3 World Championship | `#7B3FA0` |
 
 ---
 
@@ -287,7 +290,6 @@ automation:
 
 - [ ] Remote schedule updates — fetch `motorsport_schedule.json` from a hosted URL so calendars update automatically without touching the integration. Planned: GitHub-hosted JSON with hourly fetch and local file fallback for offline use.
 - [ ] Series logos
-- [ ] MotoGP
 - [ ] WorldSBK (Superbikes)
 - [ ] HACS official submission
 

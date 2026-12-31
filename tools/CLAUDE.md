@@ -2,11 +2,11 @@
 
 > **The schedule now updates itself.** `.github/workflows/update-calendar.yml` runs
 > `tools/update_calendar.py`: daily for the whole season, every 6 hours Friday to Sunday for the
-> next events. It covers F1, F2, F3, WEC, ELMS, IndyCar, NASCAR, WRC, IMSA, GTWCE and NLS. IMSA and WRC dates
+> next events. It covers F1, F2, F3, WEC, ELMS, IndyCar, NASCAR, WRC, IMSA, GTWCE, NLS, MotoGP, Moto2 and Moto3. IMSA and WRC dates
 > come from Wikipedia, because their sites refuse scripts; F2 and F3 do too until their own sites
 > publish the season. IMSA session times are typed into `tools/calendar_sync/imsa_sessions.json`
 > from IMSA's PDFs. Supercars and BTCC are no longer updated but must stay in the file,
-> because the validator requires all 13 series. Do not edit the JSON of an automated series by
+> because the validator requires all 16 series. Do not edit the JSON of an automated series by
 > hand: the next run overwrites it. Fix the reader in `tools/calendar_sync/sources.py` instead,
 > and run `python -m unittest discover -s tools/tests`. `tools/calendar_state.json` holds the
 > whole season between runs. The manual process below is kept for reference.
@@ -207,7 +207,10 @@ corrupted.
   "supercars": { "name": "Supercars Championship",                  "short_name": "Supercars", "logo": "supercars.png", "color": "#EE3123" },
   "btcc":      { "name": "British Touring Car Championship",        "short_name": "BTCC",      "logo": "btcc.png",      "color": "#0012FF" },
   "gtwce":     { "name": "GT World Challenge Europe",               "short_name": "GTWCE",     "logo": "gtwce.png",     "color": "#E31E12" },
-  "elms":      { "name": "European Le Mans Series",                 "short_name": "ELMS",      "logo": "elms.png",      "color": "#FF5F00" }
+  "elms":      { "name": "European Le Mans Series",                 "short_name": "ELMS",      "logo": "elms.png",      "color": "#FF5F00" },
+  "motogp":    { "name": "MotoGP World Championship",                "short_name": "MotoGP",    "logo": "motogp.png",    "color": "#C8102E" },
+  "moto2":     { "name": "Moto2 World Championship",                 "short_name": "Moto2",     "logo": "moto2.png",     "color": "#F58220" },
+  "moto3":     { "name": "Moto3 World Championship",                 "short_name": "Moto3",     "logo": "moto3.png",     "color": "#7B3FA0" }
 }
 ```
 

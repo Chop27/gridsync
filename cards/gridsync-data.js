@@ -22,6 +22,9 @@ window.GRIDSYNC_SERIES_META = {
   btcc:      { label: "BTCC",      color: "#0012FF", bg: "rgba(0,18,255,0.18)",      accent: "#3355FF" },
   gtwce:     { label: "GTWCE",     color: "#E31E12", bg: "rgba(227,30,18,0.18)",     accent: "#FF4444" },
   elms:      { label: "ELMS",      color: "#10004d", bg: "rgba(14, 1, 66, 0.18)",       accent: "#32285A" },
+  motogp:    { label: "MotoGP",    color: "#C8102E", bg: "rgba(200,16,46,0.18)",    accent: "#FF4D5E" },
+  moto2:     { label: "Moto2",     color: "#F58220", bg: "rgba(245,130,32,0.18)",   accent: "#FFA04D" },
+  moto3:     { label: "Moto3",     color: "#7B3FA0", bg: "rgba(123,63,160,0.18)",   accent: "#B07CD0" },
 };
 
 window.GRIDSYNC_SESSION_LABELS = {

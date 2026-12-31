@@ -44,6 +44,9 @@ SERIES = {
     "btcc":      { "name": "British Touring Car Championship",        "short": "BTCC",      "color": "#0012FF" },
     "gtwce":     { "name": "GT World Challenge Europe",               "short": "GTWCE",     "color": "#E31E12" },
     "elms":      { "name": "European Le Mans Series",                 "short": "ELMS",      "color": "#FF5F00" },
+    "motogp":    { "name": "MotoGP World Championship",                "short": "MotoGP",    "color": "#C8102E" },
+    "moto2":     { "name": "Moto2 World Championship",                 "short": "Moto2",     "color": "#F58220" },
+    "moto3":     { "name": "Moto3 World Championship",                 "short": "Moto3",     "color": "#7B3FA0" },
 }
 
 # Derived — backwards compatibility for existing code in coordinator.py, sensor.py, config_flow.py

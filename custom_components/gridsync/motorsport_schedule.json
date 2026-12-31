@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.31.3",
-  "last_updated": "2026-12-31T03:52:10Z",
+  "version": "2026.12.31.4",
+  "last_updated": "2026-12-31T03:57:40Z",
   "series": {
     "f1": {
       "name": "Formula 1",
@@ -580,6 +580,203 @@
           "flag": "🇩🇪",
           "start_date": "2027-07-03",
           "end_date": "2027-07-03",
+          "sessions": {}
+        }
+      ]
+    },
+    "motogp": {
+      "name": "MotoGP World Championship",
+      "short_name": "MotoGP",
+      "logo": "motogp.png",
+      "color": "#C8102E",
+      "events": [
+        {
+          "round": 1,
+          "name": "Grand Prix of Thailand",
+          "track": "Chang International Circuit",
+          "location": "Buriram, Thailand",
+          "flag": "🇹🇭",
+          "start_date": "2027-03-05",
+          "end_date": "2027-03-07",
+          "sessions": {
+            "practice1": {
+              "start": "2027-03-05T05:00:00Z",
+              "end": "2027-03-05T05:45:00Z"
+            },
+            "practice2": {
+              "start": "2027-03-05T08:15:00Z",
+              "end": "2027-03-05T08:45:00Z"
+            },
+            "sprint_qualifying": {
+              "start": "2027-03-05T09:00:00Z",
+              "end": "2027-03-05T09:15:00Z"
+            },
+            "practice3": {
+              "start": "2027-03-06T04:30:00Z",
+              "end": "2027-03-06T04:50:00Z"
+            },
+            "qualifying1": {
+              "start": "2027-03-06T05:00:00Z",
+              "end": "2027-03-06T05:15:00Z"
+            },
+            "qualifying2": {
+              "start": "2027-03-06T05:25:00Z",
+              "end": "2027-03-06T05:40:00Z"
+            },
+            "sprint": {
+              "start": "2027-03-06T09:00:00Z",
+              "end": null
+            },
+            "race": {
+              "start": "2027-03-07T08:00:00Z",
+              "end": null
+            }
+          }
+        },
+        {
+          "round": 2,
+          "name": "Grand Prix of Qatar",
+          "track": "Lusail International Circuit",
+          "location": "Lusail, Qatar",
+          "flag": "🇶🇦",
+          "start_date": "2027-03-12",
+          "end_date": "2027-03-14",
+          "sessions": {}
+        },
+        {
+          "round": 3,
+          "name": "Grand Prix of Brazil",
+          "track": "Autódromo Internacional de Goiânia – Ayrton Senna",
+          "location": "Goiânia, Brazil",
+          "flag": "🇧🇷",
+          "start_date": "2027-04-02",
+          "end_date": "2027-04-04",
+          "sessions": {}
+        }
+      ]
+    },
+    "moto2": {
+      "name": "Moto2 World Championship",
+      "short_name": "Moto2",
+      "logo": "moto2.png",
+      "color": "#F58220",
+      "events": [
+        {
+          "round": 1,
+          "name": "Grand Prix of Thailand",
+          "track": "Chang International Circuit",
+          "location": "Buriram, Thailand",
+          "flag": "🇹🇭",
+          "start_date": "2027-03-05",
+          "end_date": "2027-03-07",
+          "sessions": {
+            "practice1": {
+              "start": "2027-03-05T04:05:00Z",
+              "end": "2027-03-05T04:45:00Z"
+            },
+            "practice2": {
+              "start": "2027-03-05T07:20:00Z",
+              "end": "2027-03-05T08:00:00Z"
+            },
+            "practice3": {
+              "start": "2027-03-06T03:45:00Z",
+              "end": "2027-03-06T04:15:00Z"
+            },
+            "qualifying1": {
+              "start": "2027-03-06T07:40:00Z",
+              "end": "2027-03-06T07:55:00Z"
+            },
+            "qualifying2": {
+              "start": "2027-03-06T08:05:00Z",
+              "end": "2027-03-06T08:20:00Z"
+            },
+            "race": {
+              "start": "2027-03-07T06:20:00Z",
+              "end": null
+            }
+          }
+        },
+        {
+          "round": 2,
+          "name": "Grand Prix of Qatar",
+          "track": "Lusail International Circuit",
+          "location": "Lusail, Qatar",
+          "flag": "🇶🇦",
+          "start_date": "2027-03-12",
+          "end_date": "2027-03-14",
+          "sessions": {}
+        },
+        {
+          "round": 3,
+          "name": "Grand Prix of Brazil",
+          "track": "Autódromo Internacional de Goiânia – Ayrton Senna",
+          "location": "Goiânia, Brazil",
+          "flag": "🇧🇷",
+          "start_date": "2027-04-02",
+          "end_date": "2027-04-04",
+          "sessions": {}
+        }
+      ]
+    },
+    "moto3": {
+      "name": "Moto3 World Championship",
+      "short_name": "Moto3",
+      "logo": "moto3.png",
+      "color": "#7B3FA0",
+      "events": [
+        {
+          "round": 1,
+          "name": "Grand Prix of Thailand",
+          "track": "Chang International Circuit",
+          "location": "Buriram, Thailand",
+          "flag": "🇹🇭",
+          "start_date": "2027-03-05",
+          "end_date": "2027-03-07",
+          "sessions": {
+            "practice1": {
+              "start": "2027-03-05T03:15:00Z",
+              "end": "2027-03-05T03:50:00Z"
+            },
+            "practice2": {
+              "start": "2027-03-05T06:30:00Z",
+              "end": "2027-03-05T07:05:00Z"
+            },
+            "practice3": {
+              "start": "2027-03-06T03:00:00Z",
+              "end": "2027-03-06T03:30:00Z"
+            },
+            "qualifying1": {
+              "start": "2027-03-06T06:45:00Z",
+              "end": "2027-03-06T07:00:00Z"
+            },
+            "qualifying2": {
+              "start": "2027-03-06T07:10:00Z",
+              "end": "2027-03-06T07:25:00Z"
+            },
+            "race": {
+              "start": "2027-03-07T05:00:00Z",
+              "end": null
+            }
+          }
+        },
+        {
+          "round": 2,
+          "name": "Grand Prix of Qatar",
+          "track": "Lusail International Circuit",
+          "location": "Lusail, Qatar",
+          "flag": "🇶🇦",
+          "start_date": "2027-03-12",
+          "end_date": "2027-03-14",
+          "sessions": {}
+        },
+        {
+          "round": 3,
+          "name": "Grand Prix of Brazil",
+          "track": "Autódromo Internacional de Goiânia – Ayrton Senna",
+          "location": "Goiânia, Brazil",
+          "flag": "🇧🇷",
+          "start_date": "2027-04-02",
+          "end_date": "2027-04-04",
           "sessions": {}
         }
       ]

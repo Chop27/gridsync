@@ -10,9 +10,11 @@ from __future__ import annotations
 import html
 import json
 import re
+import threading
+import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, available_timezones
 
 from .common import (
     UTC, NotPublished, SourceError, fetch, flag, iso, month, page_text, venue,
@@ -600,17 +602,34 @@ def _wiki_day(text: str, year: int) -> date:
     raise SourceError(f"wikipedia: no date in {text!r}")
 
 
+_wiki_lock = threading.Lock()
+
+
 def read_wiki(series: str, year: int, only: set[str] | None = None) -> Events:
     """A season article's calendar table."""
     title, marker = WIKI[series]
     url = f"https://en.wikipedia.org/wiki/{title.format(year=year)}?action=raw"
     try:
-        raw = fetch(url)
+        raw = _fetch_wiki(url)
     except SourceError as err:
         if "HTTP 404" in str(err):
             raise NotPublished(str(err)) from err
         raise
     return parse_wiki(series, raw, year)
+
+
+def _fetch_wiki(url: str) -> str:
+    """One page at a time, and a pause when Wikipedia asks to slow down."""
+    with _wiki_lock:
+        for pause in (15, 30, 0):
+            time.sleep(1)
+            try:
+                return fetch(url)
+            except SourceError as err:
+                if "HTTP 429" not in str(err) or not pause:
+                    raise
+            time.sleep(pause)
+    raise AssertionError("unreachable")
 
 
 def parse_wiki(series: str, raw: str, year: int) -> Events:
@@ -688,11 +707,92 @@ def read_formula_or_wiki(series: str, year: int, only: set[str] | None = None) -
         return read_wiki(series, year, only)
 
 
+# --- MotoGP, Moto2 and Moto3: one feed, the one behind motogp.com's calendar -------
+
+MOTO_CLASSES = {"motogp": "MGP", "moto2": "MT2", "moto3": "MT3"}
+MOTO_SESSIONS = {
+    "FP": "practice", "FP1": "practice1", "FP2": "practice2", "FP3": "practice3",
+    "FP4": "practice4", "PR": "practice", "SPQ": "sprint_qualifying",
+    "Q1": "qualifying1", "Q2": "qualifying2", "SPR": "sprint", "WUP": "warmup", "RAC": "race",
+}
+# Towns the feed leaves empty or names after a district, by a word in the circuit's name.
+MOTO_TOWNS = {
+    "Chang": "Buriram", "Lusail": "Lusail", "Goi\u00e2nia": "Goi\u00e2nia", "G\u00e1lvez": "Buenos Aires",
+    "Americas": "Austin, Texas", "Barcelona": "Montmel\u00f3", "Sachsenring": "Hohenstein-Ernstthal",
+    "Brno": "Brno", "Silverstone": "Silverstone", "Misano": "Misano Adriatico",
+    "Arag\u00f3n": "Alca\u00f1iz", "Mandalika": "Mandalika", "Adelaide": "Adelaide",
+}
+_moto_lock = threading.Lock()
+_moto_pages: dict[int, str] = {}
+
+
+def read_moto(series: str, year: int, only: set[str] | None = None) -> Events:
+    """One Grand Prix class. The three share one download per run."""
+    with _moto_lock:
+        if year not in _moto_pages:
+            _moto_pages[year] = fetch(
+                f"https://api.motogp.pulselive.com/motogp/v1/events?seasonYear={year}"
+            )
+    return parse_moto(series, _moto_pages[year], year)
+
+
+def parse_moto(series: str, raw: str, year: int) -> Events:
+    """Events of one class. Sessions appear in the feed a few weeks before a round."""
+    zones = {z.lower(): z for z in available_timezones()}
+    events: Events = {}
+    for item in json.loads(raw):
+        if item.get("kind") != "GP":
+            continue
+        name = re.search(r"GRAND PRIX OF .*", item["name"].strip().upper())
+        if not name:
+            raise SourceError(f"{series}: unexpected event name {item['name']!r}")
+        title = " ".join(
+            w.lower() if w in ("OF", "THE", "AND") else w.capitalize() for w in name[0].split()
+        )
+        circuit = item["circuit"]
+        zone = zones.get(item["time_zone"].lower())
+        if not zone:
+            raise SourceError(f"{series} {title}: unknown time zone {item['time_zone']!r}")
+        days = [item["date_start"][:10], item["date_end"][:10]]
+        sessions: dict[str, dict] = {}
+        # A stopped race that is run again appears as RAC2; the first valid entry counts.
+        for row in sorted(item.get("broadcasts") or [], key=lambda r: r["shortname"]):
+            if row["type"] != "SESSION" or (row.get("category") or {}).get("acronym") != MOTO_CLASSES[series]:
+                continue
+            if "CANCEL" in (row.get("status") or ""):
+                continue
+            short = re.sub(r"^(RAC|SPR)\d$", r"\1", row["shortname"])
+            key = MOTO_SESSIONS.get(short)
+            if not key:
+                raise SourceError(f"{series} {title}: unknown session {row['shortname']!r}")
+            if key in sessions:
+                if short != row["shortname"]:
+                    continue
+                raise SourceError(f"{series} {title}: {key} is listed twice")
+            start, end = (datetime.fromisoformat(row[k]) for k in ("date_start", "date_end"))
+            if start.utcoffset() != start.replace(tzinfo=ZoneInfo(zone)).utcoffset():
+                raise SourceError(f"{series} {title}: {key} is not in the track's time zone")
+            sessions[key] = {"start": iso(start), "end": iso(end) if end > start else None}
+            days.append(row["date_start"][:10])
+        town = next((t for w, t in MOTO_TOWNS.items() if w in circuit["name"]), circuit["city"])
+        events[item["id"]] = {
+            "round": item["sequence"], "name": title, "track": circuit["name"],
+            "location": f"{town}, {circuit['country']}" if town else circuit["country"],
+            "flag": "".join(chr(0x1F1E6 + ord(c) - 65) for c in item["country"]),
+            "start_date": min(days), "end_date": max(days), "sessions": sessions, "tz": zone,
+        }
+        if "CANCEL" in (item.get("status") or ""):
+            events[item["id"]]["cancelled"] = True
+    if not events:
+        raise NotPublished(f"{series}: no {year} rounds in the feed")
+    return events
+
+
 READERS = {
     "f1": read_formula, "f2": read_formula_or_wiki, "f3": read_formula_or_wiki,
     "wec": read_aco, "elms": read_aco, "indycar": read_indycar,
     "gtwce": read_gtwce, "nls": read_nls, "nascar": read_nascar, "wrc": read_wiki,
-    "imsa": read_wiki,
+    "imsa": read_wiki, "motogp": read_moto, "moto2": read_moto, "moto3": read_moto,
 }
 
 # --- Second source: compared, never published -----------------------------------

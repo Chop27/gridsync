@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import sys
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -146,6 +147,37 @@ class Wiki(unittest.TestCase):
         official = {"b": {**bad, "origin": "wikipedia"}}
         engine.hold_off_f1("f2", official, {"b": good}, f1, today, log)
         self.assertEqual(official, {"b": None})  # the stored date stays
+
+
+class Moto(unittest.TestCase):
+    @staticmethod
+    def feed(offset="+0700", name="FP1"):
+        def row(short, start, end, cls="MGP", kind="SESSION"):
+            return {"type": kind, "shortname": short, "category": {"acronym": cls}, "status": "NOT-STARTED",
+                    "date_start": f"2027-03-{start}:00{offset}", "date_end": f"2027-03-{end}:00{offset}"}
+        return json.dumps([{"kind": "TEST"}, {
+            "kind": "GP", "id": "x", "name": "PT GRAND PRIX OF THAILAND ", "sequence": 1, "country": "TH",
+            "time_zone": "ASIA/BANGKOK", "status": "NOT-STARTED",
+            "date_start": "2027-03-05T08:00:00+07:00", "date_end": "2027-03-07T18:00:00+07:00",
+            "circuit": {"name": "Chang International Circuit", "city": "Tambon Isan", "country": "Thailand"},
+            "broadcasts": [row(name, "05T12:00", "05T12:45"), row("RAC", "07T15:00", "07T15:00"),
+                           row("RAC", "07T12:00", "07T12:00", "MT3"), row("SHOW", "07T16:00", "07T16:10", kind="MEDIA"),
+                           row("RAC1", "06T17:00", "06T17:00", "BWC")]}])
+
+    def test_each_class_gets_its_own_sessions(self):
+        got = sources.parse_moto("motogp", self.feed(), 2027)["x"]
+        self.assertEqual(got["sessions"], {
+            "practice1": {"start": "2027-03-05T05:00:00Z", "end": "2027-03-05T05:45:00Z"},
+            "race": {"start": "2027-03-07T08:00:00Z", "end": None}})
+        self.assertEqual((got["name"], got["location"], got["flag"]),
+                         ("Grand Prix of Thailand", "Buriram, Thailand", "🇹🇭"))
+        self.assertEqual(engine.check_event(got), [])
+        self.assertEqual(list(sources.parse_moto("moto3", self.feed(), 2027)["x"]["sessions"]), ["race"])
+
+    def test_refuses_what_it_does_not_understand(self):
+        for bad in (self.feed(offset="+0100"), self.feed(name="XYZ")):
+            with self.assertRaises(sources.SourceError):
+                sources.parse_moto("motogp", bad, 2027)
 
 
 class Engine(unittest.TestCase):
