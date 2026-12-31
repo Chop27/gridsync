@@ -887,7 +887,7 @@
           "unconfirmed": true
         }
       },
-      "failing_since": "2026-12-31"
+      "failing_since": null
     },
     "f2": {
       "events": {
@@ -6829,7 +6829,7 @@
           "unconfirmed": false
         }
       },
-      "failing_since": "2026-12-31"
+      "failing_since": null
     },
     "moto2": {
       "events": {
@@ -7977,7 +7977,7 @@
           "unconfirmed": false
         }
       },
-      "failing_since": "2026-12-31"
+      "failing_since": null
     },
     "moto3": {
       "events": {
@@ -9125,7 +9125,7 @@
           "unconfirmed": false
         }
       },
-      "failing_since": "2026-12-31"
+      "failing_since": null
     }
   },
   "heartbeat": "2026-12-31"
