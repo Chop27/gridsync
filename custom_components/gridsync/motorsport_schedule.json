@@ -1,6 +1,6 @@
 {
-  "version": "2026.9.30.1",
-  "last_updated": "2026-09-30T11:26:03Z",
+  "version": "2026.12.31.3",
+  "last_updated": "2026-12-31T03:52:10Z",
   "series": {
     "f1": {
       "name": "Formula 1",
@@ -9,51 +9,96 @@
       "color": "#E10600",
       "events": [
         {
-          "round": 16,
-          "name": "Bahrain Grand Prix in Malaysia",
-          "track": "Sepang International Circuit",
-          "location": "Sepang, Malaysia",
-          "flag": "🇲🇾",
-          "start_date": "2026-10-02",
-          "end_date": "2026-10-04",
+          "round": 1,
+          "name": "Bahrain Grand Prix",
+          "track": "Bahrain International Circuit",
+          "location": "Bahrain",
+          "flag": "🇧🇭",
+          "start_date": "2027-03-12",
+          "end_date": "2027-03-14",
           "sessions": {
-            "practice1": { "start": "2026-10-02T04:30:00Z", "end": "2026-10-02T05:30:00Z" },
-            "practice2": { "start": "2026-10-02T08:00:00Z", "end": "2026-10-02T09:00:00Z" },
-            "practice3": { "start": "2026-10-03T04:30:00Z", "end": "2026-10-03T05:30:00Z" },
-            "qualifying": { "start": "2026-10-03T08:00:00Z", "end": "2026-10-03T09:00:00Z" },
-            "race": { "start": "2026-10-04T07:00:00Z", "end": null }
+            "practice1": {
+              "start": "2027-03-12T11:30:00Z",
+              "end": "2027-03-12T12:30:00Z"
+            },
+            "sprint_qualifying": {
+              "start": "2027-03-12T15:30:00Z",
+              "end": "2027-03-12T16:14:00Z"
+            },
+            "sprint": {
+              "start": "2027-03-13T12:00:00Z",
+              "end": null
+            },
+            "qualifying": {
+              "start": "2027-03-13T16:00:00Z",
+              "end": "2027-03-13T17:00:00Z"
+            },
+            "race": {
+              "start": "2027-03-14T15:00:00Z",
+              "end": null
+            }
           }
         },
         {
-          "round": 17,
-          "name": "Singapore Grand Prix",
-          "track": "Marina Bay Street Circuit",
-          "location": "Singapore",
-          "flag": "🇸🇬",
-          "start_date": "2026-10-09",
-          "end_date": "2026-10-11",
+          "round": 2,
+          "name": "Saudi Arabian Grand Prix",
+          "track": "Jeddah Corniche Circuit",
+          "location": "Jeddah, Saudi Arabia",
+          "flag": "🇸🇦",
+          "start_date": "2027-03-19",
+          "end_date": "2027-03-21",
           "sessions": {
-            "practice1": { "start": "2026-10-09T08:30:00Z", "end": "2026-10-09T09:30:00Z" },
-            "sprint_qualifying": { "start": "2026-10-09T12:30:00Z", "end": "2026-10-09T13:14:00Z" },
-            "sprint": { "start": "2026-10-10T09:00:00Z", "end": null },
-            "qualifying": { "start": "2026-10-10T13:00:00Z", "end": "2026-10-10T14:00:00Z" },
-            "race": { "start": "2026-10-11T12:00:00Z", "end": null }
+            "practice1": {
+              "start": "2027-03-19T13:30:00Z",
+              "end": "2027-03-19T14:30:00Z"
+            },
+            "practice2": {
+              "start": "2027-03-19T17:00:00Z",
+              "end": "2027-03-19T18:00:00Z"
+            },
+            "practice3": {
+              "start": "2027-03-20T13:30:00Z",
+              "end": "2027-03-20T14:30:00Z"
+            },
+            "qualifying": {
+              "start": "2027-03-20T17:00:00Z",
+              "end": "2027-03-20T18:00:00Z"
+            },
+            "race": {
+              "start": "2027-03-21T18:00:00Z",
+              "end": null
+            }
           }
         },
         {
-          "round": 18,
-          "name": "United States Grand Prix",
-          "track": "Circuit of the Americas",
-          "location": "Austin, USA",
-          "flag": "🇺🇸",
-          "start_date": "2026-10-23",
-          "end_date": "2026-10-25",
+          "round": 3,
+          "name": "Australian Grand Prix",
+          "track": "Albert Park Grand Prix Circuit",
+          "location": "Melbourne, Australia",
+          "flag": "🇦🇺",
+          "start_date": "2027-04-02",
+          "end_date": "2027-04-04",
           "sessions": {
-            "practice1": { "start": "2026-10-23T17:30:00Z", "end": "2026-10-23T18:30:00Z" },
-            "practice2": { "start": "2026-10-23T21:00:00Z", "end": "2026-10-23T22:00:00Z" },
-            "practice3": { "start": "2026-10-24T17:30:00Z", "end": "2026-10-24T18:30:00Z" },
-            "qualifying": { "start": "2026-10-24T21:00:00Z", "end": "2026-10-24T22:00:00Z" },
-            "race": { "start": "2026-10-25T20:00:00Z", "end": null }
+            "practice1": {
+              "start": "2027-04-02T01:30:00Z",
+              "end": "2027-04-02T02:30:00Z"
+            },
+            "sprint_qualifying": {
+              "start": "2027-04-02T05:30:00Z",
+              "end": "2027-04-02T06:14:00Z"
+            },
+            "sprint": {
+              "start": "2027-04-03T01:00:00Z",
+              "end": null
+            },
+            "qualifying": {
+              "start": "2027-04-03T05:00:00Z",
+              "end": "2027-04-03T06:00:00Z"
+            },
+            "race": {
+              "start": "2027-04-04T05:00:00Z",
+              "end": null
+            }
           }
         }
       ]
@@ -65,23 +110,33 @@
       "color": "#004267",
       "events": [
         {
-          "round": 13,
-          "name": "Lusail F2",
-          "track": "Lusail International Circuit",
-          "location": "Lusail, Qatar",
-          "flag": "🇶🇦",
-          "start_date": "2026-11-27",
-          "end_date": "2026-11-29",
+          "round": 1,
+          "name": "Sakhir F2",
+          "track": "Bahrain International Circuit",
+          "location": "Sakhir",
+          "flag": "🇧🇭",
+          "start_date": "2027-03-12",
+          "end_date": "2027-03-14",
           "sessions": {}
         },
         {
-          "round": 14,
-          "name": "Yas Marina F2",
-          "track": "Yas Marina Circuit",
-          "location": "Abu Dhabi, UAE",
-          "flag": "🇦🇪",
-          "start_date": "2026-12-04",
-          "end_date": "2026-12-06",
+          "round": 2,
+          "name": "Jeddah F2",
+          "track": "Jeddah Corniche Circuit",
+          "location": "Jeddah",
+          "flag": "🇸🇦",
+          "start_date": "2027-03-19",
+          "end_date": "2027-03-21",
+          "sessions": {}
+        },
+        {
+          "round": 3,
+          "name": "Melbourne F2",
+          "track": "Albert Park Circuit",
+          "location": "Melbourne",
+          "flag": "🇦🇺",
+          "start_date": "2027-04-02",
+          "end_date": "2027-04-04",
           "sessions": {}
         }
       ]
@@ -91,7 +146,38 @@
       "short_name": "F3",
       "logo": "f3.png",
       "color": "#676767",
-      "events": []
+      "events": [
+        {
+          "round": 1,
+          "name": "Sakhir F3",
+          "track": "Bahrain International Circuit",
+          "location": "Sakhir",
+          "flag": "🇧🇭",
+          "start_date": "2027-03-12",
+          "end_date": "2027-03-14",
+          "sessions": {}
+        },
+        {
+          "round": 2,
+          "name": "Jeddah F3",
+          "track": "Jeddah Corniche Circuit",
+          "location": "Jeddah",
+          "flag": "🇸🇦",
+          "start_date": "2027-03-19",
+          "end_date": "2027-03-21",
+          "sessions": {}
+        },
+        {
+          "round": 3,
+          "name": "Melbourne F3",
+          "track": "Albert Park Circuit",
+          "location": "Melbourne",
+          "flag": "🇦🇺",
+          "start_date": "2027-04-02",
+          "end_date": "2027-04-04",
+          "sessions": {}
+        }
+      ]
     },
     "wrc": {
       "name": "World Rally Championship",
@@ -100,13 +186,33 @@
       "color": "#E0E0E0",
       "events": [
         {
-          "round": 13,
-          "name": "WRC Rally Italia Sardegna",
-          "track": "Varies",
-          "location": "Alghero, Italy",
-          "flag": "🇮🇹",
-          "start_date": "2026-10-01",
-          "end_date": "2026-10-04",
+          "round": 1,
+          "name": "Rallye Automobile Monte Carlo",
+          "track": "Rallye Automobile Monte Carlo",
+          "location": "Gap, Provence-Alpes-Côte d'Azur, France",
+          "flag": "🇲🇨",
+          "start_date": "2027-01-21",
+          "end_date": "2027-01-24",
+          "sessions": {}
+        },
+        {
+          "round": 2,
+          "name": "Rally Sweden",
+          "track": "Rally Sweden",
+          "location": "Umeå, Västerbotten County, Sweden",
+          "flag": "🇸🇪",
+          "start_date": "2027-02-18",
+          "end_date": "2027-02-21",
+          "sessions": {}
+        },
+        {
+          "round": 3,
+          "name": "Safari Rally Kenya",
+          "track": "Safari Rally Kenya",
+          "location": "Nairobi, Nairobi County, Kenya",
+          "flag": "🇰🇪",
+          "start_date": "2027-03-18",
+          "end_date": "2027-03-21",
           "sessions": {}
         }
       ]
@@ -118,27 +224,49 @@
       "color": "#00B9FF",
       "events": [
         {
-          "round": 8,
-          "name": "6 Hours of Barcelona",
-          "track": "Circuit de Barcelona-Catalunya",
-          "location": "Barcelona, Spain",
-          "flag": "🇪🇸",
-          "start_date": "2026-10-16",
-          "end_date": "2026-10-18",
+          "round": 1,
+          "name": "Qatar 1812km",
+          "track": "Lusail International Circuit",
+          "location": "Lusail, Qatar",
+          "flag": "🇶🇦",
+          "start_date": "2027-03-25",
+          "end_date": "2027-03-27",
           "sessions": {
-            "qualifying": { "start": "2026-10-17T09:50:00Z", "end": "2026-10-17T11:05:00Z" },
-            "race": { "start": "2026-10-18T10:00:00Z", "end": "2026-10-18T16:00:00Z" }
+            "race": {
+              "start": "2027-03-27T10:00:00Z",
+              "end": null
+            }
           }
         },
         {
-          "round": 9,
-          "name": "6 Hours of Monza",
-          "track": "Autodromo Nazionale Monza",
-          "location": "Monza, Italy",
+          "round": 2,
+          "name": "6 Hours of Imola",
+          "track": "Autodromo Enzo e Dino Ferrari",
+          "location": "Imola, Italy",
           "flag": "🇮🇹",
-          "start_date": "2026-11-06",
-          "end_date": "2026-11-08",
-          "sessions": {}
+          "start_date": "2027-04-09",
+          "end_date": "2027-04-11",
+          "sessions": {
+            "race": {
+              "start": "2027-04-11T11:00:00Z",
+              "end": "2027-04-11T17:00:00Z"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "name": "6 Hours of Silverstone",
+          "track": "Silverstone Circuit",
+          "location": "Silverstone, United Kingdom",
+          "flag": "🇬🇧",
+          "start_date": "2027-04-23",
+          "end_date": "2027-04-25",
+          "sessions": {
+            "race": {
+              "start": "2027-04-25T11:30:00Z",
+              "end": "2027-04-25T17:30:00Z"
+            }
+          }
         }
       ]
     },
@@ -147,7 +275,53 @@
       "short_name": "IndyCar",
       "logo": "indycar.png",
       "color": "#0072BC",
-      "events": []
+      "events": [
+        {
+          "round": 1,
+          "name": "Firestone Grand Prix of St. Petersburg",
+          "track": "Streets of St. Petersburg",
+          "location": "St. Petersburg, Florida, USA",
+          "flag": "🇺🇸",
+          "start_date": "2027-03-07",
+          "end_date": "2027-03-07",
+          "sessions": {
+            "race": {
+              "start": "2027-03-07T17:00:00Z",
+              "end": null
+            }
+          }
+        },
+        {
+          "round": 2,
+          "name": "Wurth 250",
+          "track": "Phoenix Raceway",
+          "location": "Avondale, Arizona, USA",
+          "flag": "🇺🇸",
+          "start_date": "2027-03-13",
+          "end_date": "2027-03-13",
+          "sessions": {
+            "race": {
+              "start": "2027-03-14T02:00:00Z",
+              "end": null
+            }
+          }
+        },
+        {
+          "round": 3,
+          "name": "Java House Grand Prix of Arlington",
+          "track": "Streets of Arlington",
+          "location": "Arlington, Texas, USA",
+          "flag": "🇺🇸",
+          "start_date": "2027-03-21",
+          "end_date": "2027-03-21",
+          "sessions": {
+            "race": {
+              "start": "2027-03-21T16:30:00Z",
+              "end": null
+            }
+          }
+        }
+      ]
     },
     "nascar": {
       "name": "NASCAR Cup Series",
@@ -156,40 +330,34 @@
       "color": "#FFD700",
       "events": [
         {
-          "round": 31,
-          "name": "South Point 400",
-          "track": "Las Vegas Motor Speedway",
-          "location": "Las Vegas, USA",
+          "round": 0,
+          "name": "Wheatley Vodka Clash",
+          "track": "Daytona International Speedway",
+          "location": "Daytona International Speedway",
           "flag": "🇺🇸",
-          "start_date": "2026-10-03",
-          "end_date": "2026-10-04",
-          "sessions": {
-            "race": { "start": "2026-10-04T21:30:00Z", "end": null }
-          }
+          "start_date": "2027-02-13",
+          "end_date": "2027-02-13",
+          "sessions": {}
         },
         {
-          "round": 32,
-          "name": "Bank of America 400",
-          "track": "Charlotte Motor Speedway",
-          "location": "Concord, USA",
+          "round": 1,
+          "name": "DAYTONA 500",
+          "track": "Daytona International Speedway",
+          "location": "Daytona International Speedway",
           "flag": "🇺🇸",
-          "start_date": "2026-10-10",
-          "end_date": "2026-10-11",
-          "sessions": {
-            "race": { "start": "2026-10-11T19:00:00Z", "end": null }
-          }
+          "start_date": "2027-02-18",
+          "end_date": "2027-02-21",
+          "sessions": {}
         },
         {
-          "round": 33,
-          "name": "Freeway Insurance 500",
-          "track": "Phoenix Raceway",
-          "location": "Avondale, USA",
+          "round": 2,
+          "name": "NASCAR Cup Series Race at Atlanta",
+          "track": "Atlanta Motor Speedway",
+          "location": "Atlanta Motor Speedway",
           "flag": "🇺🇸",
-          "start_date": "2026-10-17",
-          "end_date": "2026-10-18",
-          "sessions": {
-            "race": { "start": "2026-10-18T19:00:00Z", "end": null }
-          }
+          "start_date": "2027-02-28",
+          "end_date": "2027-02-28",
+          "sessions": {}
         }
       ]
     },
@@ -200,17 +368,76 @@
       "color": "#E51B24",
       "events": [
         {
-          "round": 11,
-          "name": "Motul Petit Le Mans",
-          "track": "Michelin Raceway Road Atlanta",
-          "location": "Braselton, USA",
+          "round": 0,
+          "name": "Roar Before the Rolex 24",
+          "track": "Daytona International Speedway",
+          "location": "Daytona Beach, Florida",
           "flag": "🇺🇸",
-          "start_date": "2026-10-01",
-          "end_date": "2026-10-03",
+          "start_date": "2027-01-23",
+          "end_date": "2027-01-24",
           "sessions": {
-            "qualifying": { "start": "2026-10-02T18:15:00Z", "end": "2026-10-02T19:35:00Z" },
-            "race": { "start": "2026-10-03T16:05:00Z", "end": "2026-10-04T02:10:00Z" }
+            "practice1": {
+              "start": "2027-01-23T14:55:00Z",
+              "end": "2027-01-23T17:10:00Z"
+            },
+            "practice2": {
+              "start": "2027-01-23T19:40:00Z",
+              "end": "2027-01-23T20:40:00Z"
+            },
+            "practice3": {
+              "start": "2027-01-23T23:15:00Z",
+              "end": "2027-01-24T01:15:00Z"
+            },
+            "practice4": {
+              "start": "2027-01-24T15:20:00Z",
+              "end": "2027-01-24T17:20:00Z"
+            },
+            "practice5": {
+              "start": "2027-01-24T19:30:00Z",
+              "end": "2027-01-24T20:30:00Z"
+            }
           }
+        },
+        {
+          "round": 1,
+          "name": "Rolex 24 at Daytona",
+          "track": "Daytona International Speedway",
+          "location": "Daytona Beach, Florida",
+          "flag": "🇺🇸",
+          "start_date": "2027-01-28",
+          "end_date": "2027-01-31",
+          "sessions": {
+            "practice1": {
+              "start": "2027-01-28T14:55:00Z",
+              "end": "2027-01-28T16:25:00Z"
+            },
+            "qualifying": {
+              "start": "2027-01-28T19:10:00Z",
+              "end": "2027-01-28T20:25:00Z"
+            },
+            "practice2": {
+              "start": "2027-01-28T23:15:00Z",
+              "end": "2027-01-29T00:45:00Z"
+            },
+            "practice3": {
+              "start": "2027-01-29T16:05:00Z",
+              "end": "2027-01-29T17:20:00Z"
+            },
+            "race": {
+              "start": "2027-01-30T18:40:00Z",
+              "end": "2027-01-31T18:40:00Z"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "name": "Mobil 1 Twelve Hours of Sebring",
+          "track": "Sebring International Raceway",
+          "location": "Sebring, Florida",
+          "flag": "🇺🇸",
+          "start_date": "2027-03-20",
+          "end_date": "2027-03-20",
+          "sessions": {}
         }
       ]
     },
@@ -219,61 +446,14 @@
       "short_name": "Supercars",
       "logo": "supercars.png",
       "color": "#EE3123",
-      "events": [
-        {
-          "round": 12,
-          "name": "Bathurst 1000",
-          "track": "Mount Panorama Circuit",
-          "location": "Bathurst, Australia",
-          "flag": "🇦🇺",
-          "start_date": "2026-10-08",
-          "end_date": "2026-10-11",
-          "sessions": {
-            "race": { "start": "2026-10-11T00:30:00Z", "end": null }
-          }
-        },
-        {
-          "round": 13,
-          "name": "Gold Coast 500",
-          "track": "Surfers Paradise Street Circuit",
-          "location": "Gold Coast, Australia",
-          "flag": "🇦🇺",
-          "start_date": "2026-10-23",
-          "end_date": "2026-10-25",
-          "sessions": {}
-        },
-        {
-          "round": 14,
-          "name": "Penrite Oil Sandown 500",
-          "track": "Sandown Raceway",
-          "location": "Melbourne, Australia",
-          "flag": "🇦🇺",
-          "start_date": "2026-11-06",
-          "end_date": "2026-11-08",
-          "sessions": {}
-        }
-      ]
+      "events": []
     },
     "btcc": {
       "name": "British Touring Car Championship",
       "short_name": "BTCC",
       "logo": "btcc.png",
       "color": "#0012FF",
-      "events": [
-        {
-          "round": 11,
-          "name": "BTCC Brands Hatch GP",
-          "track": "Brands Hatch Grand Prix Circuit",
-          "location": "Brands Hatch, UK",
-          "flag": "🇬🇧",
-          "start_date": "2026-10-10",
-          "end_date": "2026-10-11",
-          "sessions": {
-            "practice": { "start": "2026-10-10T09:10:00Z", "end": "2026-10-10T09:50:00Z" },
-            "qualifying": { "start": "2026-10-10T12:45:00Z", "end": "2026-10-10T13:20:00Z" }
-          }
-        }
-      ]
+      "events": []
     },
     "gtwce": {
       "name": "GT World Challenge Europe",
@@ -282,34 +462,34 @@
       "color": "#E31E12",
       "events": [
         {
-          "round": 9,
-          "name": "GTWCE Barcelona",
-          "track": "Circuit de Barcelona-Catalunya",
-          "location": "Montmeló, Spain",
-          "flag": "🇪🇸",
-          "start_date": "2026-10-02",
-          "end_date": "2026-10-04",
-          "sessions": {
-            "practice1": { "start": "2026-10-02T07:00:00Z", "end": "2026-10-02T08:20:00Z" },
-            "practice2": { "start": "2026-10-02T11:55:00Z", "end": "2026-10-02T13:15:00Z" },
-            "qualifying1": { "start": "2026-10-03T07:45:00Z", "end": "2026-10-03T08:10:00Z" },
-            "race1": { "start": "2026-10-03T12:00:00Z", "end": "2026-10-03T13:00:00Z" },
-            "qualifying2": { "start": "2026-10-04T09:10:00Z", "end": "2026-10-04T09:35:00Z" },
-            "race2": { "start": "2026-10-04T14:00:00Z", "end": "2026-10-04T15:00:00Z" }
-          }
+          "round": 1,
+          "name": "GTWCE Circuit Paul Ricard",
+          "track": "Circuit Paul Ricard",
+          "location": "Le Castellet, France",
+          "flag": "🇫🇷",
+          "start_date": "2027-04-15",
+          "end_date": "2027-04-18",
+          "sessions": {}
         },
         {
-          "round": 10,
-          "name": "GTWCE Portimão",
-          "track": "Algarve International Circuit",
-          "location": "Portimão, Portugal",
-          "flag": "🇵🇹",
-          "start_date": "2026-10-16",
-          "end_date": "2026-10-18",
-          "sessions": {
-            "qualifying": { "start": "2026-10-16T16:55:00Z", "end": null },
-            "race": { "start": "2026-10-17T16:00:00Z", "end": "2026-10-17T19:00:00Z" }
-          }
+          "round": 2,
+          "name": "GTWCE Brands Hatch",
+          "track": "Brands Hatch",
+          "location": "West Kingsdown, United Kingdom",
+          "flag": "🇬🇧",
+          "start_date": "2027-05-01",
+          "end_date": "2027-05-02",
+          "sessions": {}
+        },
+        {
+          "round": 3,
+          "name": "GTWCE Imola",
+          "track": "Autodromo Enzo e Dino Ferrari",
+          "location": "Imola, Italy",
+          "flag": "🇮🇹",
+          "start_date": "2027-05-21",
+          "end_date": "2027-05-23",
+          "sessions": {}
         }
       ]
     },
@@ -320,16 +500,48 @@
       "color": "#FF5F00",
       "events": [
         {
-          "round": 6,
-          "name": "4 Hours of Portimão",
-          "track": "Algarve International Circuit",
-          "location": "Portimão, Portugal",
-          "flag": "🇵🇹",
-          "start_date": "2026-10-08",
-          "end_date": "2026-10-10",
+          "round": 1,
+          "name": "4 Hours of Barcelona",
+          "track": "Circuit de Barcelona-Catalunya",
+          "location": "Montmeló, Spain",
+          "flag": "🇪🇸",
+          "start_date": "2027-03-13",
+          "end_date": "2027-03-13",
           "sessions": {
-            "qualifying": { "start": "2026-10-09T14:00:00Z", "end": "2026-10-09T15:00:00Z" },
-            "race": { "start": "2026-10-10T10:00:00Z", "end": "2026-10-10T14:00:00Z" }
+            "race": {
+              "start": "2027-03-13T11:00:00Z",
+              "end": "2027-03-13T15:00:00Z"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "name": "4 Hours of Le Castellet",
+          "track": "Circuit Paul Ricard",
+          "location": "Le Castellet, France",
+          "flag": "🇫🇷",
+          "start_date": "2027-05-01",
+          "end_date": "2027-05-01",
+          "sessions": {
+            "race": {
+              "start": "2027-05-01T15:00:00Z",
+              "end": "2027-05-01T19:00:00Z"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "name": "4 Hours of Imola",
+          "track": "Autodromo Enzo e Dino Ferrari",
+          "location": "Imola, Italy",
+          "flag": "🇮🇹",
+          "start_date": "2027-07-04",
+          "end_date": "2027-07-04",
+          "sessions": {
+            "race": {
+              "start": "2027-07-04T12:00:00Z",
+              "end": "2027-07-04T16:00:00Z"
+            }
           }
         }
       ]
@@ -341,17 +553,34 @@
       "color": "#067748",
       "events": [
         {
-          "round": 10,
-          "name": "2. NLS Sportwarte-Trophy",
+          "round": 1,
+          "name": "NLS 1",
           "track": "Nürburgring Nordschleife",
           "location": "Nürburg, Germany",
           "flag": "🇩🇪",
-          "start_date": "2026-10-10",
-          "end_date": "2026-10-10",
-          "sessions": {
-            "qualifying": { "start": "2026-10-10T06:30:00Z", "end": "2026-10-10T08:00:00Z" },
-            "race": { "start": "2026-10-10T10:00:00Z", "end": "2026-10-10T14:00:00Z" }
-          }
+          "start_date": "2027-03-20",
+          "end_date": "2027-03-20",
+          "sessions": {}
+        },
+        {
+          "round": 2,
+          "name": "NLS 2",
+          "track": "Nürburgring Nordschleife",
+          "location": "Nürburg, Germany",
+          "flag": "🇩🇪",
+          "start_date": "2027-04-17",
+          "end_date": "2027-04-17",
+          "sessions": {}
+        },
+        {
+          "round": 3,
+          "name": "NLS 3",
+          "track": "Nürburgring Nordschleife",
+          "location": "Nürburg, Germany",
+          "flag": "🇩🇪",
+          "start_date": "2027-07-03",
+          "end_date": "2027-07-03",
+          "sessions": {}
         }
       ]
     }

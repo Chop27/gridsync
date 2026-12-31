@@ -1,5 +1,16 @@
 # GridSync Schedule Fetcher — Claude Code Instructions
 
+> **The schedule now updates itself.** `.github/workflows/update-calendar.yml` runs
+> `tools/update_calendar.py`: daily for the whole season, every 6 hours Friday to Sunday for the
+> next events. It covers F1, F2, F3, WEC, ELMS, IndyCar, NASCAR, WRC, IMSA, GTWCE and NLS. IMSA and WRC dates
+> come from Wikipedia, because their sites refuse scripts; F2 and F3 do too until their own sites
+> publish the season. IMSA session times are typed into `tools/calendar_sync/imsa_sessions.json`
+> from IMSA's PDFs. Supercars and BTCC are no longer updated but must stay in the file,
+> because the validator requires all 13 series. Do not edit the JSON of an automated series by
+> hand: the next run overwrites it. Fix the reader in `tools/calendar_sync/sources.py` instead,
+> and run `python -m unittest discover -s tools/tests`. `tools/calendar_state.json` holds the
+> whole season between runs. The manual process below is kept for reference.
+
 This is the single source of truth for the schedule-update *process*. There is no separate
 `update.md`; if one resurfaces in the repo, treat this file as authoritative and delete it.
 

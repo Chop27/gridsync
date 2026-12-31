@@ -20,11 +20,10 @@ DEFAULT_REMOTE_URL = (
 STORAGE_KEY = "gridsync.schedule"
 STORAGE_VERSION = 1
 
-# The schedule is regenerated at most weekly, so fetch on a weekly anchor rather
-# than a rolling interval: the first update tick at or after 05:00 local on
-# Tuesday. Monday=0. A missed window (HA down) fetches on the next tick instead.
-FETCH_WEEKDAY = 1
-FETCH_HOUR = 5
+# How often to ask for a new schedule: daily, and more often while a selected series
+# is racing, when sessions are most likely to move. Unchanged files answer 304.
+FETCH_INTERVAL_HOURS = 24
+FETCH_INTERVAL_RACE_HOURS = 6
 
 FETCH_TIMEOUT_SECONDS = 30
 

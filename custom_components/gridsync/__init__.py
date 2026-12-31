@@ -39,7 +39,7 @@ def _async_register_services(hass: HomeAssistant) -> None:
         return
 
     async def _handle_refresh(_call: ServiceCall) -> None:
-        """Fetch the remote schedule now, bypassing the weekly anchor."""
+        """Fetch the remote schedule now, without waiting for the next check."""
         for coordinator in hass.data.get(DOMAIN, {}).values():
             await coordinator.async_fetch_remote(force=True)
             # Not async_request_refresh(): that debounces, and a hand-invoked

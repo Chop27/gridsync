@@ -199,6 +199,8 @@ One sensor per selected series, e.g. `sensor.gridsync_formula_1`
 
 ## Updating the Schedule
 
+The calendar updates itself daily from the official series sites. IMSA and WRC dates, and early F2 and F3 dates, come from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The steps below are only for a manual change.
+
 The calendar lives in `custom_components/gridsync/motorsport_schedule.json`. To update:
 
 1. Edit the JSON — add/remove events, fix session times

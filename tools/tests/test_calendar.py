@@ -1,0 +1,253 @@
+"""Tests for the calendar updater. No network: pages are small excerpts."""
+from __future__ import annotations
+
+import copy
+import sys
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "custom_components" / "gridsync")]
+
+import update_calendar as uc  # noqa: E402
+from calendar_sync import engine, sources  # noqa: E402
+from calendar_sync.common import NotPublished, SourceError  # noqa: E402
+
+NOW = datetime(2027, 4, 1, 6, tzinfo=timezone.utc)
+
+
+def event(start="2027-04-09", end="2027-04-11", race="2027-04-11T11:00:00Z", name="Imola", rnd=None, **sessions):
+    found = {k: {"start": v, "end": None} for k, v in sessions.items()}
+    if race:
+        found["race"] = {"start": race, "end": None}
+    return {
+        "round": rnd, "name": name, "track": "T", "location": "L", "flag": "F",
+        "start_date": start, "end_date": end, "sessions": found, "tz": "Europe/Rome",
+    }
+
+
+def merge(state, official, now=NOW, second=None, key="wec"):
+    log = []
+    engine.merge_series(key, state, copy.deepcopy(official), second, now, log)
+    return log
+
+
+def formula_page(start="2027-03-14T18:00:00", offset="+03:00", public="2027-03-14T15:00", desc="Race", end="2027-03-14T20:00:00"):
+    return (
+        '{"startDate":"' + public + ':00.000Z"} "race":{"meetingSessions":[{"description":"' + desc
+        + '","startTime":"' + start + '","endTime":"' + end + '","gmtOffset":"' + offset
+        + '","sessionType":"Race","timezone":"Asia/Bahrain"}]} "meetingNumber":"1" "meetingName":"Bahrain Grand Prix"'
+    )
+
+
+def aco_page(day="26", local="11:00 AM", stamp=1821924000):
+    return (
+        f'<div class="ff-normal fw-extrabold fs-5 mb-6">September {day}<sup>th</sup></div>'
+        '<div class="fw-bold lh-sm ">Free Practice 1</div> <div class="x"> <em>TBC</em></div>'
+        '<div class="fw-bold lh-sm ">Race</div> <div class="x"> '
+        f'<span data-local="{local}" data-timestamp="{stamp}">x</span></div>'
+        '"name": "WEC 6 Hours of Fuji 2027", "startDate": "2027-09-26T11:00:00+02:00"'
+    )
+
+
+class Readers(unittest.TestCase):
+    def test_formula_converts_track_time(self):
+        got = sources.parse_formula("f1", formula_page(), "bahrain")
+        self.assertEqual(got["sessions"]["race"], {"start": "2027-03-14T15:00:00Z", "end": None})
+        self.assertEqual((got["start_date"], got["round"]), ("2027-03-14", 1))
+
+    def test_formula_rejects_wrong_offset_and_contradiction(self):
+        with self.assertRaises(SourceError):
+            sources.parse_formula("f1", formula_page(offset="+01:00"), "bahrain")
+        with self.assertRaises(SourceError):
+            sources.parse_formula("f1", formula_page(public="2027-03-14T18:00"), "bahrain")
+
+    def test_formula_omits_tbc_and_impossible_end(self):
+        page = formula_page(start="2027-03-14T00:00:00", public="2027-03-13T21:00")
+        self.assertEqual(sources.parse_formula("f1", page, "x")["sessions"], {})
+        page = formula_page(desc="Practice 2", end="2027-03-14T18:00:00")
+        self.assertIsNone(sources.parse_formula("f1", page, "x")["sessions"]["practice2"]["end"])
+
+    def test_wec_uses_timestamp_not_the_wrong_hidden_offset(self):
+        got = sources.parse_aco("wec", aco_page(), "6-hours-of-fuji-2027", 2027)
+        self.assertEqual(got["sessions"], {
+            "race": {"start": "2027-09-26T02:00:00Z", "end": "2027-09-26T08:00:00Z"}})
+        with self.assertRaises(SourceError):
+            sources.parse_aco("wec", aco_page(local="01:00 PM"), "6-hours-of-fuji-2027", 2027)
+
+    def test_indycar_time_windows_and_double_header(self):
+        page = "Weekend Schedule Sunday, May 30 10:00AM ET NTT INDYCAR SERIES - Race 12:00PM ET NTT INDYCAR SERIES - Race Highlights Results Find Local Radio"
+        got = sources.parse_indycar(page, "Indianapolis-500", 2027)
+        self.assertEqual(got["sessions"]["race"]["start"], "2027-05-30T16:00:00Z")
+        page = "Weekend Schedule Saturday, Aug 28 3:30PM ET NTT INDYCAR SERIES - Race 1 Results Sunday, Aug 29 1:00PM ET NTT INDYCAR SERIES - Race 2 Results Find Local Radio"
+        for heat, start in (("1", "2027-08-28T19:30:00Z"), ("2", "2027-08-29T17:00:00Z")):
+            got = sources.parse_indycar(page, f"Milwaukee-Race{heat}", 2027)
+            self.assertEqual(got["sessions"]["race"]["start"], start)
+            self.assertEqual(got["start_date"], start[:10])
+        with self.assertRaises(SourceError):
+            sources.parse_indycar(page.replace(" ET ", " CT "), "Milwaukee-Race1", 2027)
+
+    def test_nls_double_header(self):
+        got = sources.parse_nls("NLS 4: 7 August 2027 (6-hour race) NLS 5 &amp; 6: 11/12 September 2027 (double-header)", 2027)
+        self.assertEqual([e["start_date"] for e in got.values()], ["2027-08-07", "2027-09-11", "2027-09-12"])
+
+    def test_nascar_placeholder_is_not_midnight(self):
+        race = {"race_id": 1, "race_type_id": 1, "race_name": "DAYTONA 500", "track_name": "D",
+                "date_scheduled": "2027-02-21T00:00:00", "schedule": []}
+        self.assertEqual(sources.parse_nascar([race], 2027)["2027-1"]["sessions"], {})
+
+    def test_fia_cancelled(self):
+        item = ('<div class="event-item past{}"><div class="day">12</div> <div class="month">Nov</div>'
+                '<div class="day">15</div> <div class="month">Nov</div><div class="event-name cell">Rally X</div>')
+        got = sources.parse_fia(item.format(" cancelled") + item.format(""), 2027)
+        self.assertEqual([e["cancelled"] for e in got], [True, False])
+
+
+class Wiki(unittest.TestCase):
+    F2 = ("{| class=x\n! Round\n! Circuit\n! nowrap| Sprint race\n! nowrap| Feature race\n|-\n! 1\n"
+          "| nowrap|{{flagicon|BHR}} [[Bahrain International Circuit]], [[Sakhir]]{{efn|x<ref>y</ref>}}\n"
+          "| 13 March\n| 14 March\n|}")
+    IMSA = ("{| class=x\n|-\n! {{Tooltip|Rnd.|Round}}\n! Race\n! Length\n! Classes\n! Circuit\n! Location\n! Date\n"
+            "|- style=y\n! 1\n| [[A|Rolex 24]]\n|align=center| 24 hours\n|align=center| All\n| [[Daytona]]\n| [[X, Florida]]\n| January %s\n|}")
+
+    def test_f2_dates(self):
+        got = sources.parse_wiki("f2", self.F2, 2027)["2027-round1"]
+        self.assertEqual((got["start_date"], got["end_date"], got["track"], got["flag"]),
+                         ("2027-03-12", "2027-03-14", "Bahrain International Circuit", "🇧🇭"))
+
+    def test_imsa_timetable_only_on_the_right_day(self):
+        got = sources.parse_wiki("imsa", self.IMSA % "30/31", 2027)
+        self.assertEqual(got["2027-round1"]["sessions"]["race"]["start"], "2027-01-30T18:40:00Z")
+        self.assertEqual(engine.check_event(got["2027-round1"]), [])
+        self.assertEqual(engine.check_event(got["2027-roar"]), [])
+        got = sources.parse_wiki("imsa", self.IMSA % "23/24", 2027)
+        self.assertEqual(got["2027-round1"]["sessions"], {})
+
+    def test_switch_to_official_site_and_never_back(self):
+        state = {}
+        wiki = {"r1": {**event(), "origin": "wikipedia"}}
+        merge(state, wiki, key="f2")
+        merge(state, {"monza": event()}, key="f2")
+        self.assertEqual(list(state["events"]), ["monza"])
+        with self.assertRaises(ValueError):
+            merge(state, wiki, key="f2")
+        self.assertEqual(list(state["events"]), ["monza"])
+
+    def test_f2_and_f3_only_on_f1_weekends(self):
+        f1 = {"imola": event(), "monza": event("2027-09-03", "2027-09-05", None)}
+        good, bad = event(), event("2027-04-16", "2027-04-18", None)
+        today, log = NOW.date(), []
+        official = {"a": {**good, "origin": "wikipedia"}, "b": {**bad, "origin": "wikipedia"}, "c": bad}
+        engine.hold_off_f1("f2", official, {}, f1, today, log)
+        self.assertEqual(list(official), ["a", "c"])  # its own site is believed, and reported
+        self.assertEqual(len(log), 2)
+        official = {"b": {**bad, "origin": "wikipedia"}}
+        engine.hold_off_f1("f2", official, {"b": good}, f1, today, log)
+        self.assertEqual(official, {"b": None})  # the stored date stays
+
+
+class Engine(unittest.TestCase):
+    def setUp(self):
+        self.state = {"events": {}}
+        merge(self.state, {"a": event(), "b": event("2027-04-23", "2027-04-25", "2027-04-25T11:30:00Z", "Silverstone")})
+
+    def test_reading_the_same_page_twice_changes_nothing(self):
+        before = copy.deepcopy(self.state)
+        self.assertEqual(merge(self.state, {"a": event(), "b": None}), [])
+        self.assertEqual(self.state, before)
+
+    def test_new_session_is_published_at_once(self):
+        merge(self.state, {"a": event(practice1="2027-04-09T09:00:00Z"), "b": None})
+        self.assertIn("practice1", self.state["events"]["a"]["sessions"])
+
+    def test_moved_race_needs_two_looks(self):
+        moved = {"a": event(race="2027-04-11T13:00:00Z"), "b": None}
+        race = lambda: self.state["events"]["a"]["sessions"]["race"]["start"]
+        merge(self.state, moved)
+        merge(self.state, moved, NOW + timedelta(minutes=10))
+        self.assertEqual(race(), "2027-04-11T11:00:00Z")
+        merge(self.state, moved, NOW + timedelta(hours=6))
+        self.assertEqual(race(), "2027-04-11T13:00:00Z")
+
+    def test_second_source_confirms_at_once_and_never_blocks(self):
+        moved = {"a": event(race="2027-04-11T13:00:00Z"), "b": None}
+        merge(self.state, moved, second={(4, 11, 13, 0)})
+        self.assertEqual(self.state["events"]["a"]["sessions"]["race"]["start"], "2027-04-11T13:00:00Z")
+        back = {"a": event(), "b": None}
+        for hours in (6, 12):
+            merge(self.state, back, NOW + timedelta(hours=hours), {(4, 11, 13, 0)})
+        self.assertEqual(self.state["events"]["a"]["sessions"]["race"]["start"], "2027-04-11T11:00:00Z")
+
+    def test_race_missing_for_three_days_is_removed(self):
+        for day in range(3):
+            self.assertIn("b", self.state["events"])
+            merge(self.state, {"a": None}, NOW + timedelta(days=day))
+        self.assertNotIn("b", self.state["events"])
+
+    def test_one_day_glitch_is_forgotten(self):
+        merge(self.state, {"a": None})
+        merge(self.state, {"a": None, "b": None}, NOW + timedelta(days=1))
+        self.assertNotIn("missing", self.state["events"]["b"])
+
+    def test_empty_list_is_a_broken_page(self):
+        with self.assertRaises(ValueError):
+            merge(self.state, {})
+
+    def test_cancelled_race_needs_two_looks(self):
+        gone = {"a": {**event(), "cancelled": True}, "b": None}
+        merge(self.state, gone)
+        self.assertIn("a", self.state["events"])
+        merge(self.state, gone, NOW + timedelta(hours=6))
+        self.assertNotIn("a", self.state["events"])
+        self.assertEqual(self.state["events"]["b"]["round"], 1)
+
+    def test_implausible_times_are_refused(self):
+        for bad in (event(race="2027-04-11T01:00:00Z"), event(race="2027-04-13T11:00:00Z"),
+                    event(practice1="2027-04-11T12:00:00Z")):
+            merge(self.state, {"a": bad, "b": None})
+            self.assertEqual(self.state["events"]["a"]["sessions"]["race"]["start"], "2027-04-11T11:00:00Z")
+
+
+class Run(unittest.TestCase):
+    def schedule(self):
+        return {"version": "2027.4.1.1", "last_updated": "2027-04-01T00:00:00Z", "series": {
+            k: {"name": k, "short_name": k, "logo": "l", "color": "c", "events": []} for k in uc.SERIES}}
+
+    def run_with(self, state, readers, now=NOW, schedule=None):
+        def missing(key, year, only=None):
+            raise NotPublished("none")
+        table = {k: readers.get(k, missing) for k in sources.READERS}
+        with mock.patch.object(sources, "READERS", table), \
+                mock.patch.object(sources, "read_second", lambda key: None), \
+                mock.patch.object(sources, "read_fia", side_effect=NotPublished("none")):
+            return uc.run(schedule or self.schedule(), state, now, True)
+
+    def test_publish_then_outage_keeps_data_and_alarms_after_three_days(self):
+        def good(key, year, only=None):
+            return {"a": event(end="2027-04-11")}
+
+        def down(key, year, only=None):
+            raise SourceError("HTTP 503")
+        state = {}
+        first, _, alarm = self.run_with(state, {"wec": good})
+        self.assertEqual(first["version"], "2027.4.1.2")
+        self.assertEqual(len(first["series"]["wec"]["events"]), 1)
+        self.assertFalse(alarm)
+        for day, expected in ((1, False), (2, False), (4, True)):
+            later, _, alarm = self.run_with(state, {"wec": down}, NOW + timedelta(days=day), first)
+            self.assertEqual(later, first)
+            self.assertEqual(alarm, expected)
+
+    def test_past_race_rolls_off_and_three_remain(self):
+        rows = {str(n): event(f"2027-04-{d:02}", f"2027-04-{d:02}", None, f"R{n}") for n, d in enumerate((2, 9, 16, 23, 30), 1)}
+        state = {}
+        read = {"wec": lambda key, year, only=None: copy.deepcopy(rows)}
+        first, _, _ = self.run_with(state, read)
+        later, _, _ = self.run_with(state, read, NOW + timedelta(days=3), first)
+        self.assertEqual([e["round"] for e in later["series"]["wec"]["events"]], [2, 3, 4])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -32,7 +32,7 @@
         },
         "data_description": {
           "days_filter": "Only show events starting within this many days. 0 = show all upcoming events.",
-          "remote_enabled": "Fetch the latest schedule once a week. When off, only the schedule bundled with the integration is used.",
+          "remote_enabled": "Fetch the latest schedule every day, and every 6 hours while one of your series is racing. When off, only the schedule bundled with the integration is used.",
           "remote_url": "Where the schedule is fetched from. Leave as-is unless you host your own copy."
         }
       }
@@ -44,7 +44,7 @@
   "services": {
     "refresh_schedule": {
       "name": "Refresh schedule",
-      "description": "Fetch the motorsport schedule from the remote URL immediately, instead of waiting for the weekly refresh."
+      "description": "Fetch the motorsport schedule from the remote URL immediately, instead of waiting for the next automatic check."
     }
   },
   "selector": {

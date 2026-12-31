@@ -24,9 +24,9 @@ from .const import (
     CONF_REMOTE_ENABLED,
     CONF_REMOTE_URL,
     DEFAULT_REMOTE_URL,
-    FETCH_HOUR,
+    FETCH_INTERVAL_HOURS,
+    FETCH_INTERVAL_RACE_HOURS,
     FETCH_TIMEOUT_SECONDS,
-    FETCH_WEEKDAY,
     SCHEDULE_FILE,
     STORAGE_KEY,
     STORAGE_VERSION,
@@ -35,22 +35,6 @@ from .const import (
 from .schedule_validation import validate_schedule
 
 _LOGGER = logging.getLogger(__name__)
-
-
-def _weekly_anchor(now_local: datetime) -> datetime:
-    """Most recent FETCH_WEEKDAY at FETCH_HOUR, at or before now (local time).
-
-    Anchoring to a weekday rather than counting hours means a restart never
-    re-triggers a fetch, and a window missed while HA was down is picked up on
-    the next update tick instead of being skipped.
-    """
-    days_since = (now_local.weekday() - FETCH_WEEKDAY) % 7
-    anchor = (now_local - timedelta(days=days_since)).replace(
-        hour=FETCH_HOUR, minute=0, second=0, microsecond=0
-    )
-    if anchor > now_local:
-        anchor -= timedelta(days=7)
-    return anchor
 
 
 def _schedule_timestamp(schedule: dict | None) -> datetime | None:
@@ -180,15 +164,37 @@ class GridSyncCoordinator(DataUpdateCoordinator):
         return bundled if bundled_at > cached_at else cached
 
     def _fetch_is_due(self) -> bool:
-        """True when no fetch has happened since the most recent weekly anchor."""
+        """True when the last successful check is older than the current interval.
+
+        The time is stored, so restarts do not trigger extra checks. A failed check
+        is not recorded and is retried on the next hourly tick.
+        """
         last_fetch = (self._cache or {}).get("last_fetch")
         if not last_fetch:
             return True
         try:
-            last = datetime.fromisoformat(last_fetch)
+            age = dt_util.now() - datetime.fromisoformat(last_fetch)
         except (ValueError, TypeError):
             return True
-        return last < _weekly_anchor(dt_util.now())
+        hours = FETCH_INTERVAL_RACE_HOURS if self._race_is_on() else FETCH_INTERVAL_HOURS
+        # Half a tick of slack, so jitter cannot stretch the interval by an hour. A
+        # clock that was set back must not block checks either.
+        return not timedelta(0) <= age < timedelta(hours=hours - 0.5)
+
+    def _race_is_on(self) -> bool:
+        """True from the day before a selected series' event until its last day."""
+        today = dt_util.utcnow().date()
+        series = (self._active_schedule() or {}).get("series", {})
+        for series_id in self.selected_series:
+            for event in (series.get(series_id) or {}).get("events", []):
+                try:
+                    start = date.fromisoformat(event["start_date"])
+                    end = date.fromisoformat(event["end_date"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if start - timedelta(days=1) <= today <= end:
+                    return True
+        return False
 
     async def async_fetch_remote(self, force: bool = False) -> bool:
         """Fetch, validate and adopt the remote schedule.
@@ -282,10 +288,10 @@ class GridSyncCoordinator(DataUpdateCoordinator):
         return True
 
     async def _async_record_fetch(self, etag: str | None = None) -> None:
-        """Mark a successful check so the weekly anchor isn't retried every hour.
+        """Mark a successful check so it isn't repeated every hour.
 
         The validator is stored even when the payload wasn't adopted, so a copy
-        already judged not-newer answers 304 next week instead of downloading again.
+        already judged not-newer answers 304 next time instead of downloading again.
         """
         if self._cache is None:
             self._cache = {}

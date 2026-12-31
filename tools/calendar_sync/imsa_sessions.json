@@ -1,0 +1,59 @@
+[
+  {
+    "source": "https://www.imsa.com/wp-content/uploads/sites/32/2026/11/18/2027-IMSA-Provisional-Schedule-and-SR-Daytona-ROAR-111826.pdf",
+    "test": "2027-roar",
+    "name": "Roar Before the Rolex 24",
+    "track": "Daytona International Speedway",
+    "location": "Daytona Beach, Florida",
+    "flag": "🇺🇸",
+    "tz": "America/New_York",
+    "sessions": {
+      "practice1": [
+        "2027-01-23T09:55",
+        "2027-01-23T12:10"
+      ],
+      "practice2": [
+        "2027-01-23T14:40",
+        "2027-01-23T15:40"
+      ],
+      "practice3": [
+        "2027-01-23T18:15",
+        "2027-01-23T20:15"
+      ],
+      "practice4": [
+        "2027-01-24T10:20",
+        "2027-01-24T12:20"
+      ],
+      "practice5": [
+        "2027-01-24T14:30",
+        "2027-01-24T15:30"
+      ]
+    }
+  },
+  {
+    "source": "https://www.imsa.com/wp-content/uploads/sites/32/2026/11/18/2027-IMSA-Provisional-Schedule-and-SR-Daytona-24H-111826.pdf",
+    "tz": "America/New_York",
+    "sessions": {
+      "practice1": [
+        "2027-01-28T09:55",
+        "2027-01-28T11:25"
+      ],
+      "qualifying": [
+        "2027-01-28T14:10",
+        "2027-01-28T15:25"
+      ],
+      "practice2": [
+        "2027-01-28T18:15",
+        "2027-01-28T19:45"
+      ],
+      "practice3": [
+        "2027-01-29T11:05",
+        "2027-01-29T12:20"
+      ],
+      "race": [
+        "2027-01-30T13:40",
+        "2027-01-31T13:40"
+      ]
+    }
+  }
+]
