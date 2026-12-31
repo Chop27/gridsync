@@ -293,7 +293,7 @@ class GridSyncListCard extends HTMLElement {
     const a = sensor.attributes;
     const sid = a.series_id || "";
     const color = (window.GRIDSYNC_SERIES_META || {})[sid]?.color || "#888";
-    const initials = (a.series_short || sid).substring(0, 3).toUpperCase();
+    const initials = ((window.GRIDSYNC_SERIES_META || {})[sid]?.badge || a.series_short || sid).substring(0, 3).toUpperCase();
     const now = new Date();
     const dateRange = this._fmtDateRange(a.start_date, a.end_date);
     const liveSession = this._getLiveSession(a.sessions || {});
@@ -367,7 +367,7 @@ class GridSyncListCard extends HTMLElement {
       const a = s.attributes;
       const sid = a.series_id || "";
       const color = (window.GRIDSYNC_SERIES_META || {})[sid]?.color || "#888";
-      const initials = (a.series_short || sid).substring(0, 3).toUpperCase();
+      const initials = ((window.GRIDSYNC_SERIES_META || {})[sid]?.badge || a.series_short || sid).substring(0, 3).toUpperCase();
       const dateRange = this._fmtDateRange(a.start_date, a.end_date);
       const status = this._listRowStatus(a);
 
