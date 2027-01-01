@@ -3,9 +3,9 @@ name: Update race calendars
 on:
   schedule:
     # Daily: the whole season, for moved, cancelled and newly announced races.
-    - cron: "17 4 * * *"
+    - cron: "23 4 * * *"
     # Friday to Sunday: the next events, every six hours.
-    - cron: "17 10,16,22 * * 5,6,0"
+    - cron: "23 10,16,22 * * 5,6,0"
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
       - name: Read the official calendars
         id: read
         continue-on-error: true
-        run: python tools/update_calendar.py ${{ github.event.schedule != '17 10,16,22 * * 5,6,0' && '--full' || '' }}
+        run: python tools/update_calendar.py ${{ github.event.schedule != '23 10,16,22 * * 5,6,0' && '--full' || '' }}
       - name: Validate the published file
         run: python tools/validate_schedule.py
       - name: Publish if something changed
