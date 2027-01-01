@@ -409,11 +409,17 @@ class Lengths(unittest.TestCase):
         e = event(race=None, practice1="2027-04-09T08:00:00Z")
         self.assertEqual(self.ends("indycar", e)["practice1"][0], None)
 
-    def test_a_rally_is_one_session_in_its_own_time_zone(self):
+    def test_a_rally_is_live_from_its_first_day_to_its_last(self):
         japan = {**event("2027-06-03", "2027-06-06", None), "flag": "🇯🇵", "tz": None}
-        self.assertEqual(lengths.with_ends("wrc", japan),
-                         {"race": {"start": "2027-06-02T15:00:00Z", "end": "2027-06-06T14:59:00Z"}})
-        self.assertEqual(lengths.with_ends("wrc", {**japan, "flag": "🏁"}), {})
+        self.assertEqual(lengths.live_window("wrc", japan),
+                         {"start": "2027-06-02T15:00:00Z", "end": "2027-06-06T14:59:00Z"})
+        self.assertIsNone(lengths.live_window("wrc", {**japan, "flag": "🏁"}))
+        self.assertIsNone(lengths.live_window("f1", japan))
+        japan["sessions"] = {k: {"start": f"2027-06-0{d}T01:00:00Z", "end": None}
+                             for d, k in ((3, "shakedown"), (4, "day1"), (6, "power_stage"))}
+        row = engine.upcoming({"x": japan}, NOW.date(), "wrc")[0]
+        self.assertEqual(list(row["sessions"]), ["shakedown", "day1", "power_stage"])
+        self.assertEqual(row["live_window"]["end"], "2027-06-06T14:59:00Z")
 
 
 class Run(unittest.TestCase):

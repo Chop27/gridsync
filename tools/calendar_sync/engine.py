@@ -343,6 +343,9 @@ def upcoming(events: dict, today: date, series: str = "") -> list[dict]:
             else event.get("status"))
         if status:
             row["status"] = status
+        window = lengths.live_window(series, event)
+        if window:
+            row["live_window"] = window
         sessions = lengths.with_ends(series, event)
         row["sessions"] = dict(sorted(sessions.items(), key=lambda kv: kv[1]["start"]))
         result.append(row)

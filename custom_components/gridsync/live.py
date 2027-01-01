@@ -4,6 +4,9 @@ Practice and timed races end on the clock, so their end in the schedule is enoug
 Everything else can be moved by red flags. For those the series' own timing is asked,
 from shortly before its usual end, every ten minutes, until it says the
 session is over. When it gives no answer, the planned end plus a margin is used.
+
+An event with a `live_window`, such as a rally, is live for that whole time. Its sessions
+then follow each other without a break.
 """
 from __future__ import annotations
 
@@ -72,24 +75,31 @@ class LiveTracker:
         self._http = http
         self._watched: dict[tuple[str, str, str], Watch] = {}
 
-    def describe(self, series: str, sessions: dict, now: datetime) -> dict[str, dict]:
+    def describe(
+        self, series: str, sessions: dict, now: datetime, window: dict | None = None
+    ) -> dict[str, dict]:
         """The sessions with their `state`, and `ended` where the source told us."""
         result = {}
         for key, session in (sessions or {}).items():
             row = dict(session) if isinstance(session, dict) else {"start": session, "end": None}
-            row["state"] = self.state(series, sessions, key, now)
+            row["state"] = self.state(series, sessions, key, now, window)
             watch = self._watched.get((series, key, str(row.get("start"))))
             if watch and watch.ended and row["state"] == "finished":
                 row["ended"] = watch.ended.isoformat()
             result[key] = row
         return result
 
-    def state(self, series: str, sessions: dict, key: str, now: datetime) -> str:
+    def state(
+        self, series: str, sessions: dict, key: str, now: datetime, window: dict | None = None
+    ) -> str:
         """`upcoming`, `live` or `finished`."""
         start, end = _times(sessions[key])
         if start is None or now < start:
             return "upcoming"
         later = [s for s, _ in map(_times, sessions.values()) if s and s > start]
+        until = _times(window)[1] if window else None
+        if until:
+            return "finished" if now >= until or (later and now >= min(later)) else "live"
         rule = OPEN_ENDED.get(series, {}).get(key)
         if rule is None:
             end = end or start + timedelta(minutes=DEFAULT_MINUTES.get(key, 90))
@@ -146,6 +156,12 @@ class LiveTracker:
         """Drop sessions that are long over."""
         for name in [n for n in self._watched if (t := parse_time(n[2])) is None or now - t > timedelta(days=2)]:
             del self._watched[name]
+
+
+def in_window(window: Any, now: datetime) -> bool:
+    """Whether an event that is live as a whole is on."""
+    start, end = _times(window) if isinstance(window, dict) else (None, None)
+    return bool(start and end and start <= now < end)
 
 
 def _start_text(session: Any) -> str:

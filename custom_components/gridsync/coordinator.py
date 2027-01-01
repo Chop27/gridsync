@@ -33,11 +33,13 @@ from .const import (
     STORAGE_VERSION,
     UPDATE_INTERVAL_HOURS,
 )
-from .live import LiveTracker
+from .live import LiveTracker, in_window
 from .logos import find_logos
 from .schedule_validation import validate_schedule
 
 _LOGGER = logging.getLogger(__name__)
+
+RALLY = "rally"  # live_session while a rally is on, before its first listed session
 
 
 def _schedule_timestamp(schedule: dict | None) -> datetime | None:
@@ -394,7 +396,7 @@ class GridSyncCoordinator(DataUpdateCoordinator):
                 days_until = (start_date - today).days
                 if today > end_date:
                     days_until = -1
-                elif today >= start_date:
+                elif today >= start_date or in_window(event.get("live_window"), now):
                     days_until = 0
 
                 if self.days_filter > 0 and days_until > self.days_filter:
@@ -418,10 +420,11 @@ class GridSyncCoordinator(DataUpdateCoordinator):
                     "end_date": end_date_str,
                     "calendar_status": event.get("status"),
                     "sessions": (sessions := self.live.describe(
-                        series_id, event.get("sessions", {}), now
+                        series_id, event.get("sessions", {}), now, event.get("live_window")
                     )),
                     "live_session": next(
-                        (k for k, s in sessions.items() if s["state"] == "live"), None
+                        (k for k, s in sessions.items() if s["state"] == "live"),
+                        RALLY if in_window(event.get("live_window"), now) else None,
                     ),
                     "days_until": days_until,
                     "next_session": next_session_name,
@@ -443,7 +446,10 @@ class GridSyncCoordinator(DataUpdateCoordinator):
             start = datetime.fromisoformat(event["start_date"]).date()
             end = datetime.fromisoformat(event["end_date"]).date()
             sessions = event.get("sessions", {})
-            states = [self.live.state(series_id, sessions, key, now) for key in sessions]
+            window = event.get("live_window")
+            states = [self.live.state(series_id, sessions, key, now, window) for key in sessions]
+            if in_window(window, now):
+                states.append("live")
             # Far from UTC a session can run outside the event's own dates.
             if "live" in states or start <= today <= end:
                 all_done = bool(states) and all(state == "finished" for state in states)

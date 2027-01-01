@@ -97,6 +97,24 @@ class States(unittest.TestCase):
         self.assertEqual(tracker.describe("f1", {}, at(0)), {})
 
 
+class Rally(unittest.TestCase):
+    """Live as a whole: the window is open from minute 0 to 7000."""
+
+    def test_sessions_follow_each_other_until_the_window_closes(self):
+        window = session(0, 7000)
+        sessions = {"shakedown": session(800), "day1": session(2300), "power_stage": session(6500)}
+        tracker = live.LiveTracker(None)
+        for minute, expected in (
+            (-1, (False, [])), (0, (True, [])), (1500, (True, ["shakedown"])), (2300, (True, ["day1"])),
+            (6999, (True, ["power_stage"])), (7000, (False, [])),
+        ):
+            rows = tracker.describe("wrc", sessions, at(minute), window)
+            on = [k for k, row in rows.items() if row["state"] == "live"]
+            self.assertEqual((live.in_window(window, at(minute)), on), expected, minute)
+        self.assertEqual({row["state"] for row in rows.values()}, {"finished"})
+        self.assertFalse(live.in_window(None, START))
+
+
 class Answers(unittest.TestCase):
     def test_f1(self):
         info = {"SessionStatus": "Finalised", "StartDate": "2027-03-14T18:00:00", "GmtOffset": "03:00:00"}

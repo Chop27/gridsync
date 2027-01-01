@@ -2,8 +2,8 @@
 
 A source's own end always wins. Practice and timed races run to a fixed length, so the
 usual length is used and marked `estimated`. Where red flags stop the clock there is no
-fixed end: races over a distance, IndyCar practice and most qualifying stay open. A rally is one
-session, from the first day to the last.
+fixed end: races over a distance, IndyCar practice and most qualifying stay open. A rally is on
+from its first day to its last, see `live_window`.
 """
 from __future__ import annotations
 
@@ -59,20 +59,20 @@ def _minutes(series: str, key: str, event: dict) -> int | None:
     return table.get(key)
 
 
-def rally(event: dict) -> dict[str, dict]:
-    """The whole rally: 00:00 on the first day to 23:59 on the last, in its own country."""
+def live_window(series: str, event: dict) -> dict[str, str] | None:
+    """When a rally counts as live: 00:00 on the first day to 23:59 on the last, in its own country."""
+    if series != "wrc":
+        return None
     zone = event.get("tz") or RALLY_ZONES.get(event["flag"])
     if not zone:
-        return event["sessions"]
+        return None
     first = datetime.combine(date.fromisoformat(event["start_date"]), time(0, 0), ZoneInfo(zone))
     last = datetime.combine(date.fromisoformat(event["end_date"]), time(23, 59), ZoneInfo(zone))
-    return {"race": {"start": iso(first), "end": iso(last)}}
+    return {"start": iso(first), "end": iso(last)}
 
 
 def with_ends(series: str, event: dict) -> dict[str, dict]:
     """The sessions to publish. The event itself is not changed."""
-    if series == "wrc":
-        return rally(event)
     ordered = sorted(event["sessions"].items(), key=lambda kv: kv[1]["start"])
     result = {}
     for index, (key, session) in enumerate(ordered):

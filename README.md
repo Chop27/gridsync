@@ -116,7 +116,7 @@ sessions:
 - `end: null` means the end is not fixed. `state` still works.
 - `estimated: true` marks an end based on the usual length of the session. It is not an official time.
 - `ended` is added when the series' own timing said the session was over.
-- A rally is one `race` session, from 00:00 on its first day to 23:59 on its last, in the rally's own time zone.
+- A rally lists its shakedown, days and Power Stage, and is live as a whole from 00:00 on its first day to 23:59 on its last, in the rally's own time zone. Before the first listed session, `live_session` is `rally`.
 
 ## Automation examples
 
@@ -271,6 +271,10 @@ title: Motorsport Schedule
 - [ ] HACS default store
 
 ## Version history
+
+### 2.1.1
+
+- The shakedown, days and Power Stage of a WRC rally are back. The rally is live as a whole, from 00:00 on its first day to 23:59 on its last
 
 ### 2.1.0
 

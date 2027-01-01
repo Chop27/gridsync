@@ -65,7 +65,7 @@ This is the situation for the 2027 season on 1 January 2027. It improves as seri
 | IndyCar | indycar.com | Dates and race times | Practice and qualifying, until the event page lists them |
 | NASCAR | The schedule feed behind nascar.com | Dates | Most start times, until the feed has them. For races within 60 days they come from motorsportscalendar.com or ESPN |
 | IMSA | motorsportscalendar.com, Wikipedia | Dates, and times close to the race | An official source a script can read. IMSA publishes timetables as PDF, and those are [typed in by hand](../tools/calendar_sync/imsa_sessions.json) |
-| WRC | motorsportscalendar.com, Wikipedia | Dates | An official source a script can read. A rally is shown as one session from its first day to its last |
+| WRC | motorsportscalendar.com, Wikipedia | Dates, and the start of each day, the shakedown and the Power Stage close to the rally | An official source a script can read |
 | GT World Challenge Europe | gt-world-challenge-europe.com | Dates | Session times |
 | NLS | nuerburgring-langstrecken-serie.de | Dates | Session times |
 | MotoGP, Moto2, Moto3 | The data service behind motogp.com | Dates, and session times of the next round | Times of later rounds, until they are published |
@@ -106,7 +106,8 @@ A session that runs to the clock is finished at its end time. For the others, Gr
 | NASCAR | The NASCAR live feed | ESPN, for races |
 | MotoGP, Moto2, Moto3 | MotoGP live timing | Planned end plus 20 minutes |
 | WEC, IMSA qualifying | None yet | Planned end plus 20 minutes |
-| WEC, IMSA races, ELMS, GT World Challenge Europe, NLS, WRC | Not needed, they run to the clock | |
+| WEC, IMSA races, ELMS, GT World Challenge Europe, NLS | Not needed, they run to the clock | |
+| WRC | Not needed. A rally is live from 00:00 on its first day to 23:59 on its last, in its own time zone | |
 
 If none of the sources answers, the planned end plus 20 minutes is always the fallback. This is new and has not been tested through a full season.
 
