@@ -33,6 +33,7 @@ from .const import (
     STORAGE_VERSION,
     UPDATE_INTERVAL_HOURS,
 )
+from .logos import find_logos
 from .schedule_validation import validate_schedule
 
 _LOGGER = logging.getLogger(__name__)
@@ -71,6 +72,7 @@ class GridSyncCoordinator(DataUpdateCoordinator):
         self._cache: dict | None = None
         self._cache_loaded = False
         self._bundled: dict | None = None
+        self.logos: dict[str, str] = {}
 
     @property
     def remote_enabled(self) -> bool:
@@ -121,6 +123,7 @@ class GridSyncCoordinator(DataUpdateCoordinator):
             self._bundled = await self.hass.async_add_executor_job(
                 self._load_bundled
             )
+            self.logos = await self.hass.async_add_executor_job(find_logos)
 
             if self.remote_enabled and self._fetch_is_due():
                 # Never fatal: a failed refresh leaves the previous copy in place.

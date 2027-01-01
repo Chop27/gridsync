@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant, ServiceCall
 
 from .const import SERVICE_REFRESH_SCHEDULE
 from .coordinator import GridSyncCoordinator
+from .logos import async_register_logos
 
 DOMAIN = "gridsync"
 PLATFORMS = [Platform.SENSOR]
@@ -18,6 +19,8 @@ SCAN_INTERVAL = timedelta(hours=1)
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up GridSync from a config entry."""
     hass.data.setdefault(DOMAIN, {})
+
+    await async_register_logos(hass)
 
     coordinator = GridSyncCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()

@@ -150,6 +150,7 @@ One sensor per selected series, e.g. `sensor.gridsync_formula_1`
 | `series_short` | Short label e.g. `F1` |
 | `series_color` | Brand hex color |
 | `series_logo` | Logo filename |
+| `series_logo_url` | Address of the series logo, for use in a card, e.g. `/gridsync/logos/f1.svg?v=…`; empty if there is none |
 | `event_name` | Full event name |
 | `track_name` | Circuit name |
 | `location` | City, Country |
@@ -198,6 +199,10 @@ One sensor per selected series, e.g. `sensor.gridsync_formula_1`
 | `moto3` | Moto3 World Championship | `#7B3FA0` |
 
 ---
+
+## Logos
+
+The logos in `custom_components/gridsync/logos` are served by Home Assistant at `/gridsync/logos/<series>.svg`. To change one, replace its file and refresh the schedule. The logos are trademarks of their owners and only identify the series; GridSync is not affiliated with them.
 
 ## Updating the Schedule
 
@@ -287,8 +292,8 @@ automation:
 
 ## Pending
 
-- [ ] Remote schedule updates — fetch `motorsport_schedule.json` from a hosted URL so calendars update automatically without touching the integration. Planned: GitHub-hosted JSON with hourly fetch and local file fallback for offline use.
-- [ ] Series logos
+- [x] Remote schedule updates
+- [x] Series logos
 - [ ] WorldSBK (Superbikes)
 - [ ] HACS official submission
 
