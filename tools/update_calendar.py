@@ -110,6 +110,8 @@ def stored_base(stored: dict, year: int, today: str) -> dict:
         row["origin"] = event.get("origin", "wikipedia")
         if event.get("provisional"):
             row["sessions"] = {}
+        if event.get("race_minutes"):
+            row["race_minutes"] = event["race_minutes"]
         if event.get("auto_round"):
             row["round"] = None
         base[slug] = row
@@ -184,7 +186,7 @@ def build(current: dict, state: dict, now: datetime, log: list[str]) -> dict:
         if key not in sources.READERS or not state["series"].get(key, {}).get("events"):
             series["events"] = kept
             continue
-        series["events"] = engine.upcoming(state["series"][key]["events"], today)
+        series["events"] = engine.upcoming(state["series"][key]["events"], today, key)
         errors, _ = validate_schedule(result, today=today)
         errors = [e for e in errors if e.startswith(key)]
         if errors:

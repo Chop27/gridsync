@@ -16,7 +16,7 @@ import re
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import others as unofficial
+from . import lengths, others as unofficial
 from .common import parse_iso
 
 EVENTS_PUBLISHED = 3
@@ -221,7 +221,7 @@ def merge_series(
             log.append(f"{label}: added")
         elif _core(old) == _core(event):
             old.pop("pending", None)
-            for field in ("status", "why", "tz", "provisional"):
+            for field in ("status", "why", "tz", "provisional", "race_minutes"):
                 old.pop(field, None)
                 if field in event:
                     old[field] = event[field]
@@ -329,7 +329,7 @@ def _cross_check_group(group: tuple[str, ...], state: dict, log: list[str]) -> N
             log.append(f"overlap at the track: {a} and {b}")
 
 
-def upcoming(events: dict, today: date) -> list[dict]:
+def upcoming(events: dict, today: date, series: str = "") -> list[dict]:
     """The next few events in the shape the integration reads."""
     rows = sorted(
         (e for e in events.values() if e["end_date"] >= today.isoformat()),
@@ -343,7 +343,8 @@ def upcoming(events: dict, today: date) -> list[dict]:
             else event.get("status"))
         if status:
             row["status"] = status
-        row["sessions"] = dict(sorted(row["sessions"].items(), key=lambda kv: kv[1]["start"]))
+        sessions = lengths.with_ends(series, event)
+        row["sessions"] = dict(sorted(sessions.items(), key=lambda kv: kv[1]["start"]))
         result.append(row)
     return result
 

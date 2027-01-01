@@ -6,6 +6,7 @@ from datetime import timedelta
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.helpers.event import async_track_time_interval
 
 from .const import SERVICE_REFRESH_SCHEDULE
 from .coordinator import GridSyncCoordinator
@@ -30,6 +31,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+
+    entry.async_on_unload(
+        async_track_time_interval(hass, coordinator.async_tick, timedelta(minutes=1))
+    )
 
     _async_register_services(hass)
 

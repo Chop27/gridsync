@@ -519,8 +519,11 @@ An entry is removed once the primary source publishes the missing data on a subs
   - Spa — 24 Hours of Spa (single `race` session, multi-day span; `end` = start + 24h, and
     `end_date` must cover the day the race finishes)
   - Sprint Cup rounds (Misano, Magny-Cours, Zandvoort, etc.) — `race1` + `race2`, ~1h each
-- **WRC:** `shakedown` has a fixed window and gets an `end`; `day1`/`day2`/`day3`/`power_stage`
-  always get `null`. Rally days start very early local time — check for UTC date rollover.
+- **WRC:** published as one `race` session, from 00:00 on the first day to 23:59 on the last, in
+  the rally's own time zone. The stage times stay in `calendar_state.json`.
+- **Session ends:** a source's own end always wins. Without one, practice and timed races get the
+  usual length from `calendar_sync/lengths.py`, marked `"estimated": true`. IndyCar practice, most qualifying and races
+  over a distance stay `null`.
 - **Supercars:** `qualifying1` + `race1` + `qualifying2` + `race2` (two race days). Australian
   venues span multiple zones (`Australia/Sydney`, `Australia/Adelaide` at +9:30/+10:30,
   `Australia/Perth` with no DST) — resolve per venue, and expect UTC dates to precede local ones.

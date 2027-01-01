@@ -158,7 +158,8 @@ One sensor per selected series, e.g. `sensor.gridsync_formula_1`
 | `round` | Round number |
 | `start_date` | Event start `YYYY-MM-DD` |
 | `end_date` | Event end `YYYY-MM-DD` |
-| `sessions` | Dict of session name → `{start, end}` UTC ISO datetimes |
+| `sessions` | Dict of session name → `{start, end, state}`. `state` is `upcoming`, `live` or `finished`; `ended` is added when the series' own timing said it was over |
+| `live_session` | Name of the session that is on now, or `null` |
 | `calendar_status` | `confirmed` (a second source agrees), `provisional` (times not from an official source), `to_check` (sources disagree), or empty |
 | `days_until` | Days until event starts (0 = this weekend) |
 | `next_session` | Name of next upcoming session |
@@ -257,7 +258,7 @@ All session times must be in **UTC**.
 }
 ```
 
-Sessions use `{start, end}` format. When `end` is `null`, the card uses fallback durations (90 min for most sessions, 180 min for races, whole day for WRC rally days).
+Sessions use `{start, end}` format. When `end` is `null`, the card uses fallback durations (90 min for most sessions, 180 min for races). `"estimated": true` marks an end that comes from the usual session length, not from the series. A rally is one `race` session, from 00:00 on its first day to 23:59 on its last, in the rally's own time zone.
 
 ---
 

@@ -33,6 +33,7 @@ from .const import (
     STORAGE_VERSION,
     UPDATE_INTERVAL_HOURS,
 )
+from .live import LiveTracker
 from .logos import find_logos
 from .schedule_validation import validate_schedule
 
@@ -73,6 +74,8 @@ class GridSyncCoordinator(DataUpdateCoordinator):
         self._cache_loaded = False
         self._bundled: dict | None = None
         self.logos: dict[str, str] = {}
+        self.live = LiveTracker(async_get_clientsession(hass))
+        self._ticking = False
 
     @property
     def remote_enabled(self) -> bool:
@@ -324,6 +327,27 @@ class GridSyncCoordinator(DataUpdateCoordinator):
             parsed = parsed.replace(tzinfo=timezone.utc)
         return parsed
 
+    async def async_tick(self, now: datetime) -> None:
+        """Every minute: move session states on, and ask a source when one is due.
+
+        Nothing is requested unless a session is close to its possible end.
+        """
+        if self._ticking or not self.data:
+            return
+        self._ticking = True
+        try:
+            now = dt_util.utcnow()
+            self.live.forget(now)
+            for series_id, data in self.data.items():
+                raw = data.get("sessions") or {}
+                if key := self.live.due(series_id, raw, now):
+                    await self.live.ask(series_id, raw, key, now)
+            schedule = self._active_schedule()
+            if schedule and (data := self._process_schedule(schedule)) != self.data:
+                self.async_set_updated_data(data)
+        finally:
+            self._ticking = False
+
     def _process_schedule(self, schedule: dict) -> dict[str, Any]:
         """Process schedule data and find next/current event for each selected series."""
         now = datetime.now(timezone.utc)
@@ -338,7 +362,7 @@ class GridSyncCoordinator(DataUpdateCoordinator):
 
             # Malformed data for one series must not take the others offline.
             try:
-                event_data = self._find_event(series_data["events"], now, today)
+                event_data = self._find_event(series_data["events"], now, today, series_id)
 
                 if event_data is None:
                     result[series_id] = {
@@ -393,7 +417,12 @@ class GridSyncCoordinator(DataUpdateCoordinator):
                     "start_date": start_date_str,
                     "end_date": end_date_str,
                     "calendar_status": event.get("status"),
-                    "sessions": event.get("sessions", {}),
+                    "sessions": (sessions := self.live.describe(
+                        series_id, event.get("sessions", {}), now
+                    )),
+                    "live_session": next(
+                        (k for k, s in sessions.items() if s["state"] == "live"), None
+                    ),
                     "days_until": days_until,
                     "next_session": next_session_name,
                     "next_session_time": next_session_time,
@@ -407,24 +436,17 @@ class GridSyncCoordinator(DataUpdateCoordinator):
         return result
 
     def _find_event(
-        self, events: list, now: datetime, today: date
+        self, events: list, now: datetime, today: date, series_id: str = ""
     ) -> tuple[dict, str] | None:
         """Find the relevant event."""
         for event in events:
             start = datetime.fromisoformat(event["start_date"]).date()
             end = datetime.fromisoformat(event["end_date"]).date()
-            if start <= today <= end:
-                sessions = event.get("sessions", {})
-                session_starts = [
-                    session_start
-                    for session_start in (
-                        self._parse_session_start(v) for v in sessions.values()
-                    )
-                    if session_start is not None
-                ]
-                all_done = bool(session_starts) and all(
-                    session_start < now for session_start in session_starts
-                )
+            sessions = event.get("sessions", {})
+            states = [self.live.state(series_id, sessions, key, now) for key in sessions]
+            # Far from UTC a session can run outside the event's own dates.
+            if "live" in states or start <= today <= end:
+                all_done = bool(states) and all(state == "finished" for state in states)
 
                 if all_done:
                     if today <= end:

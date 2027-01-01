@@ -665,6 +665,9 @@ def parse_wiki(series: str, raw: str, year: int) -> Events:
             "flag": emoji, "start_date": first.isoformat(), "end_date": last.isoformat(),
             "sessions": sessions, "tz": zone, "origin": "wikipedia",
         }
+        length = re.match(r"(?:(\d+) hours?)?,? ?(?:(\d+) minutes)?", row.get("Length", ""))
+        if length and length[0]:
+            events[f"{year}-round{number}"]["race_minutes"] = 60 * int(length[1] or 0) + int(length[2] or 0)
     if not events:
         raise NotPublished(f"wikipedia: no {year} calendar table for {series}")
     if series == "imsa":

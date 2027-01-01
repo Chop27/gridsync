@@ -68,6 +68,7 @@ ATTR_END_DATE = "end_date"
 ATTR_ROUND = "round"
 ATTR_CALENDAR_STATUS = "calendar_status"  # confirmed, provisional, to_check or None
 ATTR_SESSIONS = "sessions"
+ATTR_LIVE_SESSION = "live_session"
 ATTR_DAYS_UNTIL = "days_until"
 ATTR_NEXT_SESSION = "next_session"
 ATTR_NEXT_SESSION_TIME = "next_session_time"

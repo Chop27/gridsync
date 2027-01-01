@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "custom_components" / "gridsync")]
 
 import update_calendar as uc  # noqa: E402
-from calendar_sync import engine, others, sources  # noqa: E402
+from calendar_sync import engine, lengths, others, sources  # noqa: E402
 from calendar_sync.common import NotPublished, SourceError  # noqa: E402
 
 NOW = datetime(2027, 4, 1, 6, tzinfo=timezone.utc)
@@ -368,6 +368,52 @@ class Others(unittest.TestCase):
             engine.merge_series("f1", state, {"a": event()}, None, now, [], wrong)
             sent.append(engine.new_alerts("f1", state["events"], now, []))
         self.assertEqual(sent, [False, False, True, False])
+
+
+class Lengths(unittest.TestCase):
+    def ends(self, series, e):
+        return {k: (s["end"], s.get("estimated")) for k, s in lengths.with_ends(series, e).items()}
+
+    def test_practice_gets_the_usual_length_and_the_rest_stays_open(self):
+        e = event(practice1="2027-04-09T08:00:00Z", qualifying="2027-04-10T12:00:00Z")
+        before = copy.deepcopy(e)
+        self.assertEqual(self.ends("f1", e), {
+            "practice1": ("2027-04-09T09:00:00Z", True), "qualifying": (None, None), "race": (None, None)})
+        self.assertEqual(e, before)
+
+    def test_an_end_from_the_source_wins(self):
+        e = event(race=None, practice1="2027-04-09T08:00:00Z")
+        e["sessions"]["practice1"]["end"] = "2027-04-09T08:40:00Z"
+        self.assertEqual(self.ends("f1", e), {"practice1": ("2027-04-09T08:40:00Z", None)})
+
+    def test_an_estimate_never_runs_into_the_next_session(self):
+        e = event(race=None, practice1="2027-04-09T08:00:00Z", qualifying="2027-04-09T08:45:00Z")
+        self.assertEqual(self.ends("f1", e)["practice1"][0], "2027-04-09T08:45:00Z")
+
+    def test_timed_races(self):
+        for series, name, track, hours in (
+            ("wec", "Qatar 1812km", "T", 10), ("imsa", "Mobil 1 Twelve Hours of Sebring", "T", 12),
+            ("nls", "NLS 1", "T", 4), ("nls", "NLS 4 (6h)", "T", 6), ("gtwce", "24 Hours of Spa", "T", 24),
+            ("gtwce", "GTWCE Circuit Paul Ricard", "Circuit Paul Ricard", 6), ("imsa", "Chevrolet Grand Prix", "T", None),
+            ("nascar", "Pennzoil 400", "T", None), ("indycar", "Wurth 250", "T", None),
+        ):
+            e = {**event(name=name), "track": track}
+            end = (datetime(2027, 4, 11, 11) + timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ") if hours else None
+            self.assertEqual(self.ends(series, e)["race"][0], end, name)
+
+    def test_imsa_length_comes_with_the_list(self):
+        e = {**event(name="Chevrolet Grand Prix"), "race_minutes": 160}
+        self.assertEqual(self.ends("imsa", e)["race"], ("2027-04-11T13:40:00Z", True))
+
+    def test_indycar_practice_stays_open(self):
+        e = event(race=None, practice1="2027-04-09T08:00:00Z")
+        self.assertEqual(self.ends("indycar", e)["practice1"][0], None)
+
+    def test_a_rally_is_one_session_in_its_own_time_zone(self):
+        japan = {**event("2027-06-03", "2027-06-06", None), "flag": "🇯🇵", "tz": None}
+        self.assertEqual(lengths.with_ends("wrc", japan),
+                         {"race": {"start": "2027-06-02T15:00:00Z", "end": "2027-06-06T14:59:00Z"}})
+        self.assertEqual(lengths.with_ends("wrc", {**japan, "flag": "🏁"}), {})
 
 
 class Run(unittest.TestCase):
