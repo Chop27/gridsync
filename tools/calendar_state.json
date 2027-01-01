@@ -3127,7 +3127,8 @@
           "unconfirmed": true,
           "status": null,
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 1440
         },
         "2027-round2": {
           "round": 2,
@@ -3143,7 +3144,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 720
         },
         "2027-round3": {
           "round": 3,
@@ -3159,7 +3161,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 100
         },
         "2027-round4": {
           "round": 4,
@@ -3175,7 +3178,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 160
         },
         "2027-round5": {
           "round": 5,
@@ -3191,7 +3195,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 100
         },
         "2027-round6": {
           "round": 6,
@@ -3207,7 +3212,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 360
         },
         "2027-round7": {
           "round": 7,
@@ -3223,7 +3229,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 160
         },
         "2027-round8": {
           "round": 8,
@@ -3239,7 +3246,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 360
         },
         "2027-round9": {
           "round": 9,
@@ -3255,7 +3263,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 160
         },
         "2027-round10": {
           "round": 10,
@@ -3271,7 +3280,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 160
         },
         "2027-round11": {
           "round": 11,
@@ -3287,7 +3297,8 @@
           "unconfirmed": false,
           "status": "confirmed",
           "why": "",
-          "tz": "America/New_York"
+          "tz": "America/New_York",
+          "race_minutes": 600
         },
         "2027-roar": {
           "round": 0,
