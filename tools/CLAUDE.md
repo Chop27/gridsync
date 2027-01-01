@@ -22,6 +22,7 @@
 > and nobody agrees), or nothing. A race of the next two weeks that is newly `to_check` fails the run
 > once, which makes GitHub send a mail. WEC and ELMS times are never taken from
 > motorsportscalendar.com: it reads their local times as Paris time. The manual process below is kept for reference.
+> Its gap tracker `review.md` held only 2026 events and has been removed.
 
 This is the single source of truth for the schedule-update *process*. There is no separate
 `update.md`; if one resurfaces in the repo, treat this file as authoritative and delete it.

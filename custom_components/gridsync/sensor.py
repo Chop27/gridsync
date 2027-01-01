@@ -153,7 +153,7 @@ class GridSyncSensor(CoordinatorEntity[GridSyncCoordinator], SensorEntity):
             "name": "GridSync Motorsport Hub",
             "manufacturer": "GridSync",
             "model": "Motorsport Tracker",
-            "sw_version": "1.0.0",
+            "sw_version": "2.1.0",
         }
 
     @property
