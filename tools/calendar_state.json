@@ -114,7 +114,7 @@
           "round": 6,
           "name": "Miami Grand Prix",
           "track": "Miami International Autodrome",
-          "location": "Miami Gardens, Miami",
+          "location": "Miami",
           "flag": "🇺🇸",
           "start_date": "2027-04-30",
           "end_date": "2027-05-02",
@@ -140,11 +140,10 @@
               "end": null
             }
           },
+          "tz": "America/New_York",
           "auto_round": false,
-          "unconfirmed": true,
           "status": "confirmed",
-          "why": "",
-          "tz": "America/New_York"
+          "why": ""
         },
         "canada": {
           "round": 7,
@@ -474,7 +473,7 @@
           "round": 1,
           "name": "Bahrain Grand Prix",
           "track": "Bahrain International Circuit",
-          "location": "Bahrain",
+          "location": "Sakhir, Bahrain",
           "flag": "🇧🇭",
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
@@ -500,11 +499,10 @@
               "end": null
             }
           },
+          "tz": "Asia/Bahrain",
           "auto_round": false,
-          "unconfirmed": true,
           "status": "confirmed",
-          "why": "",
-          "tz": "Asia/Bahrain"
+          "why": ""
         },
         "singapore": {
           "round": 18,
@@ -580,7 +578,7 @@
         },
         "mexico": {
           "round": 20,
-          "name": "Mexican Grand Prix",
+          "name": "Mexico City Grand Prix",
           "track": "Autódromo Hermanos Rodríguez",
           "location": "Mexico City, Mexico",
           "flag": "🇲🇽",
@@ -608,11 +606,10 @@
               "end": null
             }
           },
+          "tz": "America/Mexico_City",
           "auto_round": false,
-          "unconfirmed": true,
           "status": "confirmed",
-          "why": "",
-          "tz": "America/Mexico_City"
+          "why": ""
         },
         "brazil": {
           "round": 21,
@@ -726,7 +723,7 @@
           "round": 24,
           "name": "Abu Dhabi Grand Prix",
           "track": "Yas Marina Circuit",
-          "location": "Yas Marina, Abu Dhabi",
+          "location": "Yas Island, Abu Dhabi",
           "flag": "🇦🇪",
           "start_date": "2027-12-10",
           "end_date": "2027-12-12",
@@ -752,11 +749,10 @@
               "end": null
             }
           },
+          "tz": "Asia/Dubai",
           "auto_round": false,
-          "unconfirmed": true,
           "status": "confirmed",
-          "why": "",
-          "tz": "Asia/Dubai"
+          "why": ""
         },
         "saudi-arabia": {
           "round": 2,

@@ -1,6 +1,6 @@
 {
-  "version": "2027.1.1.2",
-  "last_updated": "2027-01-01T19:14:50Z",
+  "version": "2027.1.2.1",
+  "last_updated": "2027-01-02T11:34:20Z",
   "series": {
     "f1": {
       "name": "Formula 1",
@@ -12,7 +12,7 @@
           "round": 1,
           "name": "Bahrain Grand Prix",
           "track": "Bahrain International Circuit",
-          "location": "Bahrain",
+          "location": "Sakhir, Bahrain",
           "flag": "🇧🇭",
           "start_date": "2027-03-12",
           "end_date": "2027-03-14",
