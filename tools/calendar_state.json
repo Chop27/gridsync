@@ -499,10 +499,10 @@
               "end": null
             }
           },
-          "tz": "Asia/Bahrain",
           "auto_round": false,
           "status": "confirmed",
-          "why": ""
+          "why": "",
+          "tz": "Asia/Bahrain"
         },
         "singapore": {
           "round": 18,
